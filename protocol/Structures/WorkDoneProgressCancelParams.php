@@ -1,0 +1,39 @@
+<?php
+
+/**
+ * This file is auto-generated from microsoft/lsprotocol/generator/lsp.json.
+ */
+
+declare(strict_types=1);
+
+namespace T3IDE\LanguageServerProtocol\Structures;
+
+use T3IDE\LanguageServerProtocol\Utility\Deserializer;
+
+readonly class WorkDoneProgressCancelParams
+{
+    public const PROPERTIES_DEFINITION = ['token' => []];
+
+    /**
+     * The token to be used to report progress.
+     *
+     * @var int|string
+     */
+    public int|string $token;
+
+    /**
+     * @param int|string $token the token to be used to report progress
+     */
+    public function __construct(int|string $token)
+    {
+        $this->token = $token;
+    }
+
+    /**
+     * @param array<string,mixed> $array
+     */
+    public static function fromArray(array $array, bool $allowUnknownKeys = false): self
+    {
+        return Deserializer::fromArray(self::class, $array, $allowUnknownKeys);
+    }
+}

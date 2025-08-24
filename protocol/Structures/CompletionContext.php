@@ -1,0 +1,58 @@
+<?php
+
+/**
+ * This file is auto-generated from microsoft/lsprotocol/generator/lsp.json.
+ */
+
+declare(strict_types=1);
+
+namespace T3IDE\LanguageServerProtocol\Structures;
+
+use T3IDE\LanguageServerProtocol\Enumerations\CompletionTriggerKind;
+use T3IDE\LanguageServerProtocol\Utility\Deserializer;
+
+/**
+ * Contains additional information about the context in which a completion request is triggered.
+ */
+readonly class CompletionContext
+{
+    public const PROPERTIES_DEFINITION = [
+        'triggerKind' => [
+            'enum' => CompletionTriggerKind::class,
+            'iterable' => false,
+        ],
+        'triggerCharacter' => [],
+    ];
+
+    /**
+     * How the completion was triggered.
+     */
+    public CompletionTriggerKind $triggerKind;
+
+    /**
+     * The trigger character (a single character) that has trigger code complete.
+     * Is undefined if `triggerKind !== CompletionTriggerKind.TriggerCharacter`.
+     */
+    public ?string $triggerCharacter;
+
+    /**
+     * @param CompletionTriggerKind $triggerKind how the completion was triggered
+     * @param string $triggerCharacter The trigger character (a single character) that has trigger code complete.
+     *                                 Is undefined if `triggerKind !== CompletionTriggerKind.TriggerCharacter`
+     */
+    public function __construct(
+        CompletionTriggerKind $triggerKind,
+        ?string $triggerCharacter = null,
+    ) {
+        $this->triggerKind = $triggerKind;
+        $this->triggerCharacter = $triggerCharacter;
+    }
+
+    /**
+     * @param array<string,mixed> $array
+     */
+    public static function fromArray(array $array, bool $allowUnknownKeys = false): self
+    {
+        return Deserializer::fromArray(self::class, $array, $allowUnknownKeys);
+    }
+}

@@ -1,0 +1,190 @@
+<?php
+
+declare(strict_types=1);
+
+namespace T3IDE\LanguageServerProtocol\Utility;
+
+/**
+ * @phpstan-type PropertiesDefinition array<string,array{types?: class-string[], enum?: class-string, iterable?: bool}>
+ */
+class Deserializer
+{
+    public const PROPERTIES_DEFINITION = 'PROPERTIES_DEFINITION';
+    public const PROPERTY_CANDIDATES = 'types';
+    public const PROPERTY_ENUMERATION = 'enum';
+    public const PROPERTY_ITERABLE = 'iterable';
+
+    /**
+     * @template T of object
+     *
+     * @param class-string<T> $className name of the class to instantiate,
+     *                                   must not be empty and not start with a backslash
+     * @param array<string,mixed> $array the array to deserialize
+     *
+     * @return T the created instance
+     */
+    public static function fromArray(string $className, array $array, bool $allowUnknownKeys = false): object
+    {
+        /** @var PropertiesDefinition $propertiesDefinition */
+        $propertiesDefinition = constant($className . '::' . self::PROPERTIES_DEFINITION);
+        if ($allowUnknownKeys) {
+            $array = array_intersect_key($array, $propertiesDefinition);
+        } elseif (($unknownParameters = array_diff_key($array, $propertiesDefinition))) {
+            throw new \RuntimeException(
+                sprintf(
+                    'Unknown parameter' . (count($unknownParameters) > 1 ? 's' : '') . ' "%s" on class "%s". Known parameters: %s',
+                    implode(', ', $unknownParameters),
+                    '\\' . $className,
+                    implode(', ', array_keys($propertiesDefinition))
+                )
+            );
+        }
+
+        return new $className(...static::mapArrayToProperties(
+            $array,
+            $propertiesDefinition,
+            $allowUnknownKeys
+        ));
+    }
+
+    /**
+     * @param array<string,mixed> $array
+     * @param PropertiesDefinition $propertiesDefinition
+     *
+     * @return array<string,mixed>
+     */
+    protected static function mapArrayToProperties(
+        array $array,
+        array $propertiesDefinition,
+        bool $allowUnknownKeys
+    ): array {
+        foreach ($array as $key => &$value) {
+            if (empty($propertiesDefinition[$key] ?? null)) {
+                continue;
+            }
+
+            // This should be mapped as enum
+            if ($propertiesDefinition[$key][self::PROPERTY_ENUMERATION] ?? null) {
+                $value = static::mapEnumeration(
+                    $propertiesDefinition[$key][self::PROPERTY_ENUMERATION],
+                    $value,
+                    $propertiesDefinition[$key][self::PROPERTY_ITERABLE] ?? false
+                );
+                continue;
+            }
+
+            // We are only interested in arrays which should be transformed into objects
+            if (
+                !is_array($value) ||
+                empty($propertiesDefinition[$key][self::PROPERTY_CANDIDATES] ?? null)
+            ) {
+                continue;
+            }
+
+            $candidates = $propertiesDefinition[$key][self::PROPERTY_CANDIDATES];
+
+            if ($propertiesDefinition[$key][self::PROPERTY_ITERABLE] ?? false) {
+                $value = array_map(function ($object) use ($candidates, $allowUnknownKeys) {
+                    if (!is_array($object)) {
+                        return $object;
+                    }
+
+                    return self::createFromCandidates(
+                        static::sortCandidatesByBestMatching($candidates, $object),
+                        $object,
+                        $allowUnknownKeys
+                    ) ?: $object;
+                }, $value);
+                continue;
+            }
+
+            $value = self::createFromCandidates(
+                static::sortCandidatesByBestMatching($candidates, $value),
+                $value,
+                $allowUnknownKeys
+            ) ?: $value;
+        }
+        return $array;
+    }
+
+    /**
+     * @param class-string $enumerationName
+     * @param int|int[]|string|string[] $value
+     *
+     * @phpstan-ignore missingType.return
+     */
+    protected static function mapEnumeration(
+        string $enumerationName,
+        array|string|int $value,
+        bool $iterable
+    ) {
+        if (!$iterable && !is_array($value)) {
+            // @phpstan-ignore argument.type
+            return call_user_func(['\\' . $enumerationName, 'tryFrom'], $value);
+        }
+
+        return array_map(
+            /**
+             * @param int|string $itemValue
+             */
+            function (string|int $itemValue) use ($enumerationName) {
+                return self::mapEnumeration($enumerationName, $itemValue, false);
+            },
+            // @phpstan-ignore argument.type
+            $value
+        );
+    }
+
+    /**
+     * @template T of object
+     *
+     * @param class-string<T>[] $classCandidates
+     * @param array<string,mixed> $object
+     */
+    protected static function createFromCandidates(array $classCandidates, array $object, bool $allowUnknownKeys): ?object
+    {
+        if (empty($classCandidates)) {
+            return null;
+        }
+        $lastException = null;
+        foreach ($classCandidates as $className) {
+            try {
+                return static::fromArray($className, $object, $allowUnknownKeys);
+            } catch (\Exception $exception) {
+                $lastException = $exception;
+                continue;
+            }
+        }
+        if ($lastException) {
+            throw $lastException;
+        }
+        return null;
+    }
+
+    /**
+     * @param class-string[] $candidates
+     * @param array<string,mixed> $object
+     *
+     * @return class-string[]
+     */
+    protected static function sortCandidatesByBestMatching(array $candidates, array $object): array
+    {
+        if (count($candidates) <= 1) {
+            return $candidates;
+        }
+        $propertiesDefinitions = array_map(fn($className) => constant($className . '::PROPERTIES_DEFINITION'), $candidates);
+        $valid = array_filter($candidates, function ($className) use ($propertiesDefinitions, $object) {
+            return empty(array_diff_key($object, $propertiesDefinitions[$className]));
+        });
+        if (count($valid) <= 1) {
+            return $valid;
+        }
+        usort(
+            $valid,
+            fn($a, $b) =>
+                count(array_intersect_key($object, $propertiesDefinitions[$a])) -
+                count(array_intersect_key($object, $propertiesDefinitions[$b]))
+        );
+        return $valid;
+    }
+}

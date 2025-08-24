@@ -1,0 +1,46 @@
+<?php
+
+/**
+ * This file is auto-generated from microsoft/lsprotocol/generator/lsp.json.
+ */
+
+declare(strict_types=1);
+
+namespace T3IDE\LanguageServerProtocol\Structures;
+
+use T3IDE\LanguageServerProtocol\Utility\Deserializer;
+
+/**
+ * @since 3.18.0
+ */
+readonly class ClientSignatureParameterInformationOptions
+{
+    public const PROPERTIES_DEFINITION = ['labelOffsetSupport' => []];
+
+    /**
+     * The client supports processing label offsets instead of a
+     * simple label string.
+     *
+     * @since 3.14.0
+     */
+    public ?bool $labelOffsetSupport;
+
+    /**
+     * @param bool $labelOffsetSupport the client supports processing label offsets instead of a
+     *                                 simple label string
+     *
+     * @since 3.14.0
+     */
+    public function __construct(?bool $labelOffsetSupport = null)
+    {
+        $this->labelOffsetSupport = $labelOffsetSupport;
+    }
+
+    /**
+     * @param array<string,mixed> $array
+     */
+    public static function fromArray(array $array, bool $allowUnknownKeys = false): self
+    {
+        return Deserializer::fromArray(self::class, $array, $allowUnknownKeys);
+    }
+}

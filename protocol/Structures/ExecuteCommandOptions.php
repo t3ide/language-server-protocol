@@ -1,0 +1,44 @@
+<?php
+
+/**
+ * This file is auto-generated from microsoft/lsprotocol/generator/lsp.json.
+ */
+
+declare(strict_types=1);
+
+namespace T3IDE\LanguageServerProtocol\Structures;
+
+use T3IDE\LanguageServerProtocol\Utility\Deserializer;
+
+/**
+ * The server capabilities of a {@link ExecuteCommandRequest}.
+ */
+readonly class ExecuteCommandOptions
+{
+    public const PROPERTIES_DEFINITION = ['commands' => [], 'workDoneProgress' => []];
+
+    /**
+     * The commands to be executed on the server.
+     *
+     * @var list<string>
+     */
+    public array $commands;
+    public ?bool $workDoneProgress;
+
+    /**
+     * @param list<string> $commands The commands to be executed on the server
+     */
+    public function __construct(array $commands, ?bool $workDoneProgress = null)
+    {
+        $this->commands = $commands;
+        $this->workDoneProgress = $workDoneProgress;
+    }
+
+    /**
+     * @param array<string,mixed> $array
+     */
+    public static function fromArray(array $array, bool $allowUnknownKeys = false): self
+    {
+        return Deserializer::fromArray(self::class, $array, $allowUnknownKeys);
+    }
+}

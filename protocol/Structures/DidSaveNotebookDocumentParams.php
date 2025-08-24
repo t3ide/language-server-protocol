@@ -1,0 +1,47 @@
+<?php
+
+/**
+ * This file is auto-generated from microsoft/lsprotocol/generator/lsp.json.
+ */
+
+declare(strict_types=1);
+
+namespace T3IDE\LanguageServerProtocol\Structures;
+
+use T3IDE\LanguageServerProtocol\Utility\Deserializer;
+
+/**
+ * The params sent in a save notebook document notification.
+ *
+ * @since 3.17.0
+ */
+readonly class DidSaveNotebookDocumentParams
+{
+    public const PROPERTIES_DEFINITION = [
+        'notebookDocument' => [
+            'types' => [NotebookDocumentIdentifier::class],
+            'iterable' => false,
+        ],
+    ];
+
+    /**
+     * The notebook document that got saved.
+     */
+    public NotebookDocumentIdentifier $notebookDocument;
+
+    /**
+     * @param NotebookDocumentIdentifier $notebookDocument the notebook document that got saved
+     */
+    public function __construct(NotebookDocumentIdentifier $notebookDocument)
+    {
+        $this->notebookDocument = $notebookDocument;
+    }
+
+    /**
+     * @param array<string,mixed> $array
+     */
+    public static function fromArray(array $array, bool $allowUnknownKeys = false): self
+    {
+        return Deserializer::fromArray(self::class, $array, $allowUnknownKeys);
+    }
+}
