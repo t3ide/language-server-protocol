@@ -15,7 +15,7 @@ class LspJsonLoader
         $commitTempFile = sys_get_temp_dir() . '/' . md5(GeneratorConfig::REPOSITORY);
         $commitContent = null;
         if (file_exists($commitTempFile) && filesize($commitTempFile) > 0 && filemtime($commitTempFile) > time() - 3600) {
-            $commitContent = json_decode(file_get_contents($commitTempFile), true);
+            $commitContent = json_decode(file_get_contents($commitTempFile) ?: '', true);
         }
         if (!$commitContent) {
             $latestRelease = json_decode($this->curlDownload(
@@ -44,9 +44,6 @@ class LspJsonLoader
                 'commit' => $tagInfo['object']['sha'],
             ];
             file_put_contents($commitTempFile, json_encode($commitContent));
-        }
-        if (!$commitContent) {
-            throw new \RuntimeException('Could not get commit info from GitHub.');
         }
         GeneratorConfig::setCommit($commitContent['commit']);
         GeneratorConfig::setTagName($commitContent['tagName']);

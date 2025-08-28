@@ -7,7 +7,7 @@ namespace T3IDE\LanguageServerProtocolGenerator\Generator;
 use Nette\PhpGenerator\PhpFile;
 use T3IDE\LanguageServerProtocolGenerator\GeneratorConfig;
 
-class VersionGenerator
+class VersionGenerator implements GeneratorInterface
 {
     public function __construct()
     {
@@ -23,7 +23,7 @@ class VersionGenerator
         GeneratorConfig::setSince($json['metaData']['version']);
     }
 
-    public function writeContentToFile(): void
+    public function writeContentToFiles(): void
     {
         file_put_contents(
             rtrim(GeneratorConfig::PATH_PROTOCOL, '/') . '/Version.php',
@@ -31,7 +31,7 @@ class VersionGenerator
         );
     }
 
-    public function generate(): string
+    private function generate(): string
     {
         $file = new PhpFile();
         $file->addComment(GeneratorConfig::AUTO_GENERATED_COMMENT);

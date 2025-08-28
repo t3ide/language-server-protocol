@@ -6,12 +6,17 @@ namespace T3IDE\LanguageServerProtocolGenerator\Types;
 
 readonly class Type
 {
+    protected string $phpType;
+    protected ?string $phpDocType;
+
     public function __construct(
-        protected string $phpType,
-        protected ?string $phpDocType = null,
+        string $phpType,
+        ?string $phpDocType = null,
         protected ?string $constructorCode = null,
         protected bool $isPromotedProperty = true,
     ) {
+        $this->phpType = implode('|', array_unique(explode('|', $phpType)));
+        $this->phpDocType = implode('|', array_unique(explode('|', $phpDocType ?? $phpType)));
     }
 
     public function getPhpType(): string

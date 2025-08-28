@@ -9,15 +9,21 @@ use T3IDE\LanguageServerProtocolGenerator\Dto\LspEnumeration;
 use T3IDE\LanguageServerProtocolGenerator\GeneratorConfig;
 use T3IDE\LanguageServerProtocolGenerator\Types\TypeFactory;
 
-class EnumGenerator
+class EnumGenerator implements GeneratorInterface
 {
+    private const PATH = GeneratorConfig::PATH_PROTOCOL . 'Enumeration';
+
+    /**
+     * @var array<string,LspEnumeration>
+     */
+    private array $enumerations = [];
     private TypeFactory $typeFactory;
 
     public function __construct()
     {
         $this->typeFactory = new TypeFactory();
-        if (!file_exists(GeneratorConfig::PATH_ENUMERATIONS)) {
-            mkdir(GeneratorConfig::PATH_ENUMERATIONS, 0o777, true);
+        if (!file_exists(self::PATH)) {
+            mkdir(self::PATH, 0o777, true);
         }
     }
 
@@ -27,19 +33,28 @@ class EnumGenerator
     public function load(array $json): void
     {
         foreach ($json['enumerations'] as $enumeration) {
-            GeneratorConfig::addEnumeration($enumeration['name'], new LspEnumeration(...$enumeration));
+            $enum = new LspEnumeration(...$enumeration);
+            GeneratorConfig::addEnumeration($enum->name, $enum);
+            $this->enumerations[$enum->name] = $enum;
         }
     }
 
-    public function writeContentToFile(LspEnumeration $enumeration): void
+    public function writeContentToFiles(): void
+    {
+        foreach ($this->enumerations as $enumeration) {
+            $this->writeContentToFile($enumeration);
+        }
+    }
+
+    private function writeContentToFile(LspEnumeration $enumeration): void
     {
         file_put_contents(
-            rtrim(GeneratorConfig::PATH_ENUMERATIONS, '/') . '/' . $enumeration->name . '.php',
+            rtrim(self::PATH, '/') . '/' . $enumeration->name . '.php',
             $this->generate($enumeration)
         );
     }
 
-    public function generate(LspEnumeration $enumeration): string
+    private function generate(LspEnumeration $enumeration): string
     {
         $file = new PhpFile();
         $file->addComment(GeneratorConfig::AUTO_GENERATED_COMMENT);
@@ -72,12 +87,7 @@ class EnumGenerator
             }
             $handled[] = $enumValue;
             $case = $enum->addCase($prefix . ucfirst($value->name), $enumValue);
-            if ($value->documentation) {
-                $case->addComment($value->documentation);
-            }
-            if ($value->since && !str_contains($value->documentation ?? '', '@since ' . $value->since)) {
-                $case->addComment('@since ' . $value->since);
-            }
+            GeneratorConfig::addDocumentation($case, $value);
         }
 
         return (string)$file;

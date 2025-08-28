@@ -1,0 +1,54 @@
+<?php
+
+/**
+ * This file is auto-generated from microsoft/lsprotocol/generator/lsp.json.
+ */
+
+declare(strict_types=1);
+
+namespace T3IDE\LanguageServerProtocol\Structure;
+
+use T3IDE\LanguageServerProtocol\Utility\Deserializer;
+
+/**
+ * General text document registration options.
+ */
+class TextDocumentRegistrationOptions
+{
+    public const PROPERTIES_DEFINITION = [
+        'documentSelector' => [
+            'types' => [
+                TextDocumentFilterLanguage::class,
+                TextDocumentFilterScheme::class,
+                TextDocumentFilterPattern::class,
+                NotebookCellTextDocumentFilter::class,
+            ],
+            'iterable' => true,
+        ],
+    ];
+
+    /**
+     * A document selector to identify the scope of the registration. If set to null
+     * the document selector provided on the client side will be used.
+     *
+     * @var list<NotebookCellTextDocumentFilter|TextDocumentFilterLanguage|TextDocumentFilterPattern|TextDocumentFilterScheme>
+     */
+    public array $documentSelector;
+
+    /**
+     * @param list<NotebookCellTextDocumentFilter|TextDocumentFilterLanguage|TextDocumentFilterPattern|TextDocumentFilterScheme> $documentSelector A document selector to identify the scope of the registration. If set to null
+     *                                                                                                                                             the document selector provided on the client side will be used.
+     */
+    public function __construct(array $documentSelector)
+    {
+        $this->documentSelector = $documentSelector;
+    }
+
+    /**
+     * @param array<string,mixed> $array
+     */
+    public static function fromArray(array $array, bool $allowUnknownKeys = false): self
+    {
+        return Deserializer::fromArray(self::class, $array, $allowUnknownKeys);
+    }
+}

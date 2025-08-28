@@ -32,6 +32,7 @@ class TypeFactory
             ),
             'tuple' => $this->getTupleType($type),
             'or' => $this->getOrType($type),
+            'and' => $this->getAndType($type),
             default => throw new \UnexpectedValueException('Unknown type kind: ' . $type->kind)
         };
     }
@@ -53,11 +54,15 @@ class TypeFactory
         if (!$enum && !$structure) {
             throw new \RuntimeException('Unknown type: ' . $type->name);
         }
-        return
-            $enum ?
-            new EnumType('\\' . GeneratorConfig::NAMESPACE_ENUMERATIONS . '\\' . $type->name) :
-            new StructureType('\\' . GeneratorConfig::NAMESPACE_STRUCTURES . '\\' . $type->name)
-        ;
+        if ($enum) {
+            $ret = new EnumType('\\' . GeneratorConfig::NAMESPACE_ENUMERATIONS . '\\' . $type->name);
+            if ($enum->supportsCustomValues) {
+                $enumType = $this->mapType($enum->type);
+                return new OrType([$enumType, $ret]);
+            }
+            return $ret;
+        }
+        return new StructureType('\\' . GeneratorConfig::NAMESPACE_STRUCTURES . '\\' . $type->name);
     }
 
     /**
@@ -85,6 +90,21 @@ class TypeFactory
         if ($subsetCount >= 2) {
             // TODO: check if literals?
             return new OrType($subset);
+        }
+
+        throw new \RuntimeException('Or type without subsets not implemented.');
+    }
+
+    private function getAndType(LspType $type): Type
+    {
+        $subset = array_map(fn(LspType $item) => $this->mapType($item), $this->filterNullBasedType($type->items));
+        $subsetCount = count($subset);
+        if ($subsetCount === 1) {
+            return $subset[0];
+        }
+        if ($subsetCount >= 2) {
+            // TODO: check if literals?
+            return new AndType($subset);
         }
 
         throw new \RuntimeException('Or type without subsets not implemented.');

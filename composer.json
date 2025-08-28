@@ -23,6 +23,11 @@
             "T3IDE\\LanguageServerProtocol\\": "protocol/"
         }
     },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.x-dev"
+        }
+    },
     "autoload-dev": {
         "psr-4": {
             "T3IDE\\LanguageServerProtocolGenerator\\": "generator/src/",
@@ -41,7 +46,7 @@
         ],
         "fix": "@php vendor/bin/php-cs-fixer fix protocol",
         "generate": [
-            "rm -Rf ./protocol/Structures ./protocol/Enumerations",
+            "rm -Rf ./protocol/Structure ./protocol/Enumeration",
             "@php generator/generate.php"
         ],
         "integrate": [

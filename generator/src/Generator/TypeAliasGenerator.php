@@ -9,7 +9,7 @@ use T3IDE\LanguageServerProtocolGenerator\GeneratorConfig;
 use T3IDE\LanguageServerProtocolGenerator\Types\Type;
 use T3IDE\LanguageServerProtocolGenerator\Types\TypeFactory;
 
-class TypeAliasGenerator
+class TypeAliasGenerator implements GeneratorInterface
 {
     private TypeFactory $typeFactory;
 
@@ -69,6 +69,10 @@ class TypeAliasGenerator
                     $typeAlias->setType($this->typeFactory->mapType($typeAlias->type));
             }
         }
+    }
+
+    public function writeContentToFiles(): void
+    {
     }
 
     /**

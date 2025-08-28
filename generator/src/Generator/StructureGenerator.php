@@ -19,15 +19,21 @@ use T3IDE\LanguageServerProtocolGenerator\Types\StructureType;
 use T3IDE\LanguageServerProtocolGenerator\Types\Type;
 use T3IDE\LanguageServerProtocolGenerator\Types\TypeFactory;
 
-class StructureGenerator
+class StructureGenerator implements GeneratorInterface
 {
+    private const PATH = GeneratorConfig::PATH_PROTOCOL . 'Structure';
+
+    /**
+     * @var array<string,LspStructure>
+     */
+    private array $structures = [];
     private TypeFactory $typeFactory;
 
     public function __construct()
     {
         $this->typeFactory = new TypeFactory();
-        if (!file_exists(GeneratorConfig::PATH_STRUCTURES)) {
-            mkdir(GeneratorConfig::PATH_STRUCTURES, 0o777, true);
+        if (!file_exists(self::PATH)) {
+            mkdir(self::PATH, 0o777, true);
         }
     }
 
@@ -37,37 +43,40 @@ class StructureGenerator
     public function load(array $json): void
     {
         foreach ($json['structures'] as $structure) {
-            GeneratorConfig::addStructure($structure['name'], new LspStructure(...$structure));
+            $struct = new LspStructure(...$structure);
+            if (str_starts_with($struct->name, '_')) {
+                continue;
+            }
+            GeneratorConfig::addStructure($struct->name, $struct);
+            $this->structures[$struct->name] = $struct;
         }
     }
 
-    public function writeContentToFile(LspStructure $structure): void
+    public function writeContentToFiles(): void
+    {
+        foreach ($this->structures as $structure) {
+            $this->writeContentToFile($structure);
+        }
+    }
+
+    private function writeContentToFile(LspStructure $structure): void
     {
         file_put_contents(
-            rtrim(GeneratorConfig::PATH_STRUCTURES, '/') . '/' . $structure->name . '.php',
+            rtrim(self::PATH, '/') . '/' . $structure->name . '.php',
             $this->generate($structure)
         );
     }
 
-    public function generate(LspStructure $structure): string
+    private function generate(LspStructure $structure): string
     {
         $file = new PhpFile();
         $file->addComment(GeneratorConfig::AUTO_GENERATED_COMMENT);
         $file->setStrictTypes();
 
         $namespace = $file->addNamespace(GeneratorConfig::NAMESPACE_STRUCTURES);
-        $class = $namespace->addClass($structure->name)
-            ->setReadOnly();
+        $class = $namespace->addClass($structure->name);
 
-        if ($structure->documentation) {
-            $class->addComment($structure->documentation);
-        }
-        if ($structure->since && !str_contains($structure->documentation ?? '', '@since ' . $structure->since)) {
-            $class->addComment('@since ' . $structure->since);
-        }
-        if ($structure->deprecated) {
-            $class->addComment('@deprecated');
-        }
+        GeneratorConfig::addDocumentation($class, $structure);
 
         $properties = $structure->properties;
 
@@ -126,9 +135,8 @@ class StructureGenerator
                     ->setDefaultValue(null);
             }
             $paramDocumentation = '';
-            if ($property->documentation) {
-                $classProperty->addComment($property->documentation);
-            }
+
+            GeneratorConfig::addDocumentation($classProperty, $property);
             if ($parameterType->getPhpDocType()) {
                 $comment = '@var ' . $parameterType->getPhpDocType();
                 if ($property->optional) {

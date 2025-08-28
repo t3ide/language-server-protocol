@@ -1,0 +1,114 @@
+<?php
+
+/**
+ * This file is auto-generated from microsoft/lsprotocol/generator/lsp.json.
+ */
+
+declare(strict_types=1);
+
+namespace T3IDE\LanguageServerProtocol\Structure;
+
+use T3IDE\LanguageServerProtocol\Utility\Deserializer;
+
+/**
+ * A workspace edit represents changes to many resources managed in the workspace. The edit
+ * should either provide `changes` or `documentChanges`. If documentChanges are present
+ * they are preferred over `changes` if the client can handle versioned document edits.
+ *
+ * Since version 3.13.0 a workspace edit can contain resource operations as well. If resource
+ * operations are present clients need to execute the operations in the order in which they
+ * are provided. So a workspace edit for example can consist of the following two changes:
+ * (1) a create file a.txt and (2) a text document edit which insert text into file a.txt.
+ *
+ * An invalid sequence (e.g. (1) delete file a.txt and (2) insert text into file a.txt) will
+ * cause failure of the operation. How the client recovers from the failure is described by
+ * the client capability: `workspace.workspaceEdit.failureHandling`
+ */
+class WorkspaceEdit
+{
+    public const PROPERTIES_DEFINITION = [
+        'changes' => ['types' => [TextEdit::class], 'iterable' => true],
+        'documentChanges' => [
+            'types' => [
+                TextDocumentEdit::class,
+                CreateFile::class,
+                RenameFile::class,
+                DeleteFile::class,
+            ],
+            'iterable' => true,
+        ],
+        'changeAnnotations' => [
+            'types' => [ChangeAnnotation::class],
+            'iterable' => true,
+        ],
+    ];
+
+    /**
+     * Holds changes to existing resources.
+     *
+     * @var array<string,list<TextEdit>>|null
+     */
+    public ?array $changes;
+
+    /**
+     * Depending on the client capability `workspace.workspaceEdit.resourceOperations` document changes
+     * are either an array of `TextDocumentEdit`s to express changes to n different text documents
+     * where each text document edit addresses a specific version of a text document. Or it can contain
+     * above `TextDocumentEdit`s mixed with create, rename and delete file / folder operations.
+     *
+     * Whether a client supports versioned document edits is expressed via
+     * `workspace.workspaceEdit.documentChanges` client capability.
+     *
+     * If a client neither supports `documentChanges` nor `workspace.workspaceEdit.resourceOperations` then
+     * only plain `TextEdit`s using the `changes` property are supported.
+     *
+     * @var list<CreateFile|DeleteFile|RenameFile|TextDocumentEdit>|null
+     */
+    public ?array $documentChanges;
+
+    /**
+     * A map of change annotations that can be referenced in `AnnotatedTextEdit`s or create, rename and
+     * delete file / folder operations.
+     *
+     * Whether clients honor this property depends on the client capability `workspace.changeAnnotationSupport`.
+     *
+     * @since 3.16.0
+     *
+     * @var array<string,ChangeAnnotation>|null
+     */
+    public ?array $changeAnnotations;
+
+    /**
+     * @param array<string,list<TextEdit>> $changes holds changes to existing resources
+     * @param list<CreateFile|DeleteFile|RenameFile|TextDocumentEdit> $documentChanges Depending on the client capability `workspace.workspaceEdit.resourceOperations` document changes
+     *                                                                                 are either an array of `TextDocumentEdit`s to express changes to n different text documents
+     *                                                                                 where each text document edit addresses a specific version of a text document. Or it can contain
+     *                                                                                 above `TextDocumentEdit`s mixed with create, rename and delete file / folder operations.
+     *
+     * Whether a client supports versioned document edits is expressed via
+     * `workspace.workspaceEdit.documentChanges` client capability.
+     *
+     * If a client neither supports `documentChanges` nor `workspace.workspaceEdit.resourceOperations` then
+     * only plain `TextEdit`s using the `changes` property are supported.
+     * @param array<string,ChangeAnnotation> $changeAnnotations A map of change annotations that can be referenced in `AnnotatedTextEdit`s or create, rename and
+     *                                                          delete file / folder operations.
+     *
+     * Whether clients honor this property depends on the client capability `workspace.changeAnnotationSupport`.
+     *
+     * @since 3.16.0
+     */
+    public function __construct(?array $changes = null, ?array $documentChanges = null, ?array $changeAnnotations = null)
+    {
+        $this->changes = $changes;
+        $this->documentChanges = $documentChanges;
+        $this->changeAnnotations = $changeAnnotations;
+    }
+
+    /**
+     * @param array<string,mixed> $array
+     */
+    public static function fromArray(array $array, bool $allowUnknownKeys = false): self
+    {
+        return Deserializer::fromArray(self::class, $array, $allowUnknownKeys);
+    }
+}

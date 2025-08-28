@@ -1,0 +1,47 @@
+<?php
+
+/**
+ * This file is auto-generated from microsoft/lsprotocol/generator/lsp.json.
+ */
+
+declare(strict_types=1);
+
+namespace T3IDE\LanguageServerProtocol\Structure;
+
+use T3IDE\LanguageServerProtocol\Utility\Deserializer;
+
+/**
+ * The parameters of a `workspace/didChangeWorkspaceFolders` notification.
+ */
+class DidChangeWorkspaceFoldersParams
+{
+    public const PROPERTIES_DEFINITION = [
+        'event' => [
+            'types' => [WorkspaceFoldersChangeEvent::class],
+            'iterable' => false,
+        ],
+    ];
+
+    /**
+     * The actual workspace folder change event.
+     *
+     * @var WorkspaceFoldersChangeEvent
+     */
+    public WorkspaceFoldersChangeEvent $event;
+
+    /**
+     * @param WorkspaceFoldersChangeEvent $event the actual workspace folder change event
+     */
+    public function __construct(WorkspaceFoldersChangeEvent $event)
+    {
+        $this->event = $event;
+    }
+
+    /**
+     * @param array<string,mixed> $array
+     */
+    public static function fromArray(array $array, bool $allowUnknownKeys = false): self
+    {
+        return Deserializer::fromArray(self::class, $array, $allowUnknownKeys);
+    }
+}
