@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * The client capabilities of a {@link DocumentLinkRequest}.
  */
-class DocumentLinkClientCapabilities
+class DocumentLinkClientCapabilities extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = ['dynamicRegistration' => [], 'tooltipSupport' => []];
 

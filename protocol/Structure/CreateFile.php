@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * Create file operation.
  */
-class CreateFile
+class CreateFile extends ResourceOperation
 {
     public const PROPERTIES_DEFINITION = [
         'kind' => [],

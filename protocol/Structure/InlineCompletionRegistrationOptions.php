@@ -19,7 +19,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  *
  * @todo is proposed and may be changed
  */
-class InlineCompletionRegistrationOptions
+class InlineCompletionRegistrationOptions extends InlineCompletionOptions
 {
     public const PROPERTIES_DEFINITION = [
         'documentSelector' => [

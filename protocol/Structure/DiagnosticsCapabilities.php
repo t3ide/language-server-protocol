@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * General diagnostics capabilities for pull and push model.
  */
-class DiagnosticsCapabilities
+class DiagnosticsCapabilities extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'relatedInformation' => [],

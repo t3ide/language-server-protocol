@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * Registration options for a {@link ExecuteCommandRequest}.
  */
-class ExecuteCommandRegistrationOptions
+class ExecuteCommandRegistrationOptions extends ExecuteCommandOptions
 {
     public const PROPERTIES_DEFINITION = ['commands' => [], 'workDoneProgress' => []];
 

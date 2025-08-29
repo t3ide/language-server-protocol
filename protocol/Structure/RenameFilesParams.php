@@ -16,7 +16,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  *
  * @since 3.16.0
  */
-class RenameFilesParams
+class RenameFilesParams extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'files' => ['types' => [FileRename::class], 'iterable' => true],

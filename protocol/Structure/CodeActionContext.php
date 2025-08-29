@@ -16,7 +16,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  * Contains additional diagnostic information about the context in which
  * a {@link CodeActionProvider.provideCodeActions code action} is run.
  */
-class CodeActionContext
+class CodeActionContext extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'diagnostics' => ['types' => [Diagnostic::class], 'iterable' => true],

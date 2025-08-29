@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * Completion parameters.
  */
-class CompletionParams
+class CompletionParams extends TextDocumentPositionParams
 {
     public const PROPERTIES_DEFINITION = [
         'textDocument' => [

@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * Workspace specific client capabilities.
  */
-class WorkspaceClientCapabilities
+class WorkspaceClientCapabilities extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'applyEdit' => [],

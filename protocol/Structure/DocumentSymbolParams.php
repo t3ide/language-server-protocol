@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * Parameters for a {@link DocumentSymbolRequest}.
  */
-class DocumentSymbolParams
+class DocumentSymbolParams extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'textDocument' => [

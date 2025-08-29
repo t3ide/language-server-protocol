@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * The parameters of a `workspace/didChangeWorkspaceFolders` notification.
  */
-class DidChangeWorkspaceFoldersParams
+class DidChangeWorkspaceFoldersParams extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'event' => [

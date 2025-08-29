@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * Client capabilities of a {@link DocumentOnTypeFormattingRequest}.
  */
-class DocumentOnTypeFormattingClientCapabilities
+class DocumentOnTypeFormattingClientCapabilities extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = ['dynamicRegistration' => []];
 

@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * Parameters for a {@link DocumentColorRequest}.
  */
-class DocumentColorParams
+class DocumentColorParams extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'textDocument' => [

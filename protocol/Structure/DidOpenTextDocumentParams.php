@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * The parameters sent in an open text document notification.
  */
-class DidOpenTextDocumentParams
+class DidOpenTextDocumentParams extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'textDocument' => [

@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * Registration options for a {@link DocumentSymbolRequest}.
  */
-class DocumentSymbolRegistrationOptions
+class DocumentSymbolRegistrationOptions extends TextDocumentRegistrationOptions
 {
     public const PROPERTIES_DEFINITION = [
         'documentSelector' => [

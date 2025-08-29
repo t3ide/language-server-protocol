@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * The publish diagnostic notification's parameters.
  */
-class PublishDiagnosticsParams
+class PublishDiagnosticsParams extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'uri' => [],

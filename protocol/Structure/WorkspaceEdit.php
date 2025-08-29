@@ -24,7 +24,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  * cause failure of the operation. How the client recovers from the failure is described by
  * the client capability: `workspace.workspaceEdit.failureHandling`
  */
-class WorkspaceEdit
+class WorkspaceEdit extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'changes' => ['types' => [TextEdit::class], 'iterable' => true],

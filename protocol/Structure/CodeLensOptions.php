@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * Code Lens provider options of a {@link CodeLensRequest}.
  */
-class CodeLensOptions
+class CodeLensOptions extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = ['resolveProvider' => [], 'workDoneProgress' => []];
 

@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * The client capabilities  of a {@link CodeLensRequest}.
  */
-class CodeLensClientCapabilities
+class CodeLensClientCapabilities extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'dynamicRegistration' => [],

@@ -14,7 +14,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * Describe options to be used when registered for text document change events.
  */
-class TextDocumentChangeRegistrationOptions
+class TextDocumentChangeRegistrationOptions extends TextDocumentRegistrationOptions
 {
     public const PROPERTIES_DEFINITION = [
         'syncKind' => [

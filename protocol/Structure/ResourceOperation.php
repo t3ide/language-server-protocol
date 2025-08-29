@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * A generic resource operation.
  */
-class ResourceOperation
+class ResourceOperation extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = ['kind' => [], 'annotationId' => []];
 

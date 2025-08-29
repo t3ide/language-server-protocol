@@ -19,7 +19,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  *
  * @todo is proposed and may be changed
  */
-class TextDocumentContentRefreshParams
+class TextDocumentContentRefreshParams extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = ['uri' => []];
 

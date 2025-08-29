@@ -14,7 +14,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * @since 3.18.0
  */
-class ClientSymbolKindOptions
+class ClientSymbolKindOptions extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = ['valueSet' => []];
 

@@ -15,7 +15,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  *
  * @since 3.17 renamed from ApplyWorkspaceEditResponse
  */
-class ApplyWorkspaceEditResult
+class ApplyWorkspaceEditResult extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = ['applied' => [], 'failureReason' => [], 'failedChange' => []];
 

@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * The result returned from an initialize request.
  */
-class InitializeResult
+class InitializeResult extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'capabilities' => [

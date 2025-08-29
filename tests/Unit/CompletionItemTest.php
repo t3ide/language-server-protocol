@@ -5,14 +5,14 @@ declare(strict_types=1);
 namespace T3IDE\LanguageServerProtocol\Tests\Unit;
 
 use PHPUnit\Framework\TestCase;
-use T3IDE\LanguageServerProtocol\Enumerations\CompletionItemKind;
-use T3IDE\LanguageServerProtocol\Enumerations\MarkupKind;
-use T3IDE\LanguageServerProtocol\Structures\Command;
-use T3IDE\LanguageServerProtocol\Structures\CompletionItem;
-use T3IDE\LanguageServerProtocol\Structures\MarkupContent;
-use T3IDE\LanguageServerProtocol\Structures\Position;
-use T3IDE\LanguageServerProtocol\Structures\Range;
-use T3IDE\LanguageServerProtocol\Structures\TextEdit;
+use T3IDE\LanguageServerProtocol\Enumeration\CompletionItemKind;
+use T3IDE\LanguageServerProtocol\Enumeration\MarkupKind;
+use T3IDE\LanguageServerProtocol\Structure\Command;
+use T3IDE\LanguageServerProtocol\Structure\CompletionItem;
+use T3IDE\LanguageServerProtocol\Structure\MarkupContent;
+use T3IDE\LanguageServerProtocol\Structure\Position;
+use T3IDE\LanguageServerProtocol\Structure\Range;
+use T3IDE\LanguageServerProtocol\Structure\TextEdit;
 
 class CompletionItemTest extends TestCase
 {

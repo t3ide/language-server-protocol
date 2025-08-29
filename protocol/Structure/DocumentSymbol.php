@@ -18,7 +18,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  * have two ranges: one that encloses its definition and one that points to
  * its most interesting range, e.g. the range of an identifier.
  */
-class DocumentSymbol
+class DocumentSymbol extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'name' => [],

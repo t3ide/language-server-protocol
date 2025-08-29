@@ -14,7 +14,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * Completion client capabilities.
  */
-class CompletionClientCapabilities
+class CompletionClientCapabilities extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'dynamicRegistration' => [],

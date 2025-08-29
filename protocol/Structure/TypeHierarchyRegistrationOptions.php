@@ -15,7 +15,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  *
  * @since 3.17.0
  */
-class TypeHierarchyRegistrationOptions
+class TypeHierarchyRegistrationOptions extends TextDocumentRegistrationOptions
 {
     public const PROPERTIES_DEFINITION = [
         'documentSelector' => [

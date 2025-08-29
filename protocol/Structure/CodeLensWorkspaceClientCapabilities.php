@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * @since 3.16.0
  */
-class CodeLensWorkspaceClientCapabilities
+class CodeLensWorkspaceClientCapabilities extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = ['refreshSupport' => []];
 

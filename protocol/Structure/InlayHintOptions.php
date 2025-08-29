@@ -15,7 +15,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  *
  * @since 3.17.0
  */
-class InlayHintOptions
+class InlayHintOptions extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = ['resolveProvider' => [], 'workDoneProgress' => []];
 

@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace T3IDE\LanguageServerProtocol\Tests\Unit;
 
 use PHPUnit\Framework\TestCase;
-use T3IDE\LanguageServerProtocol\Structures\ApplyWorkspaceEditParams;
-use T3IDE\LanguageServerProtocol\Structures\WorkspaceEdit;
+use T3IDE\LanguageServerProtocol\Structure\ApplyWorkspaceEditParams;
+use T3IDE\LanguageServerProtocol\Structure\WorkspaceEdit;
 
 class ApplyWorkspaceEditParamsTest extends TestCase
 {

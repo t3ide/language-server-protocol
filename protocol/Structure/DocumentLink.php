@@ -14,7 +14,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  * A document link is a range in a text document that links to an internal or external resource, like another
  * text document or a web site.
  */
-class DocumentLink
+class DocumentLink extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'range' => ['types' => [Range::class], 'iterable' => false],

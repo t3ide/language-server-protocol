@@ -16,7 +16,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  * @since 3.15.0
  * @since 3.18.0 ClientInfo type name added.
  */
-class ClientInfo
+class ClientInfo extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = ['name' => [], 'version' => []];
 

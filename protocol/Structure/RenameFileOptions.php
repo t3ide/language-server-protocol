@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * Rename file options.
  */
-class RenameFileOptions
+class RenameFileOptions extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = ['overwrite' => [], 'ignoreIfExists' => []];
 

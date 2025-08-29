@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * Delete file operation.
  */
-class DeleteFile
+class DeleteFile extends ResourceOperation
 {
     public const PROPERTIES_DEFINITION = [
         'kind' => [],

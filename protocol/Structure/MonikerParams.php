@@ -10,7 +10,7 @@ namespace T3IDE\LanguageServerProtocol\Structure;
 
 use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 
-class MonikerParams
+class MonikerParams extends TextDocumentPositionParams
 {
     public const PROPERTIES_DEFINITION = [
         'textDocument' => [

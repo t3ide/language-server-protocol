@@ -14,7 +14,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * An event describing a file change.
  */
-class FileEvent
+class FileEvent extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'uri' => [],

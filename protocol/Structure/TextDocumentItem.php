@@ -15,7 +15,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  * An item to transfer a text document from the client to the
  * server.
  */
-class TextDocumentItem
+class TextDocumentItem extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = ['uri' => [], 'languageId' => [], 'version' => [], 'text' => []];
 

@@ -15,7 +15,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  * callable. There can be multiple signature but only one
  * active and only one active parameter.
  */
-class SignatureHelp
+class SignatureHelp extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'signatures' => [

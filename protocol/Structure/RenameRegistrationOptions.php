@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * Registration options for a {@link RenameRequest}.
  */
-class RenameRegistrationOptions
+class RenameRegistrationOptions extends TextDocumentRegistrationOptions
 {
     public const PROPERTIES_DEFINITION = [
         'documentSelector' => [

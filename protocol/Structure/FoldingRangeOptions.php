@@ -10,7 +10,7 @@ namespace T3IDE\LanguageServerProtocol\Structure;
 
 use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 
-class FoldingRangeOptions
+class FoldingRangeOptions extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = ['workDoneProgress' => []];
 

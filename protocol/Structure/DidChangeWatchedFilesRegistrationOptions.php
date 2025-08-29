@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * Describe options to be used when registered for text document change events.
  */
-class DidChangeWatchedFilesRegistrationOptions
+class DidChangeWatchedFilesRegistrationOptions extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'watchers' => ['types' => [FileSystemWatcher::class], 'iterable' => true],

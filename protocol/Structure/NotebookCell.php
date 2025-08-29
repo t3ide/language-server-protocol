@@ -20,7 +20,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  *
  * @since 3.17.0
  */
-class NotebookCell
+class NotebookCell extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'kind' => ['enum' => NotebookCellKind::class, 'iterable' => false],

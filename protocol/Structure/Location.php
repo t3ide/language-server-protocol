@@ -14,7 +14,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  * Represents a location inside a resource, such as a line
  * inside a text file.
  */
-class Location
+class Location extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'uri' => [],

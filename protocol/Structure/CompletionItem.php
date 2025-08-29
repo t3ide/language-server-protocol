@@ -18,7 +18,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  * A completion item represents a text snippet that is
  * proposed to complete text that is being typed.
  */
-class CompletionItem
+class CompletionItem extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'label' => [],

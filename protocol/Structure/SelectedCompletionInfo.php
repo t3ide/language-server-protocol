@@ -19,7 +19,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  *
  * @todo is proposed and may be changed
  */
-class SelectedCompletionInfo
+class SelectedCompletionInfo extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'range' => ['types' => [Range::class], 'iterable' => false],

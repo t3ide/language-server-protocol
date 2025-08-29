@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * @since 3.18.0
  */
-class ClientSymbolResolveOptions
+class ClientSymbolResolveOptions extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = ['properties' => []];
 

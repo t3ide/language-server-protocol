@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * Parameters for a {@link DocumentHighlightRequest}.
  */
-class DocumentHighlightParams
+class DocumentHighlightParams extends TextDocumentPositionParams
 {
     public const PROPERTIES_DEFINITION = [
         'textDocument' => [

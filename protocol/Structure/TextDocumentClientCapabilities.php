@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * Text document specific client capabilities.
  */
-class TextDocumentClientCapabilities
+class TextDocumentClientCapabilities extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'synchronization' => [

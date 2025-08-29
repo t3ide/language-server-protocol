@@ -10,7 +10,7 @@ namespace T3IDE\LanguageServerProtocol\Structure;
 
 use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 
-class InitializeParams
+class InitializeParams extends WorkspaceFoldersInitializeParams
 {
     public const PROPERTIES_DEFINITION = [
         'workspaceFolders' => [

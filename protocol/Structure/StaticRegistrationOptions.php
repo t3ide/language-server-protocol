@@ -14,7 +14,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  * Static registration options to be returned in the initialize
  * request.
  */
-class StaticRegistrationOptions
+class StaticRegistrationOptions extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = ['id' => []];
 

@@ -10,7 +10,7 @@ namespace T3IDE\LanguageServerProtocol\Structure;
 
 use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 
-class SelectionRangeRegistrationOptions
+class SelectionRangeRegistrationOptions extends SelectionRangeOptions
 {
     public const PROPERTIES_DEFINITION = [
         'documentSelector' => [

@@ -10,7 +10,7 @@ namespace T3IDE\LanguageServerProtocol\Structure;
 
 use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 
-class DeclarationOptions
+class DeclarationOptions extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = ['workDoneProgress' => []];
 

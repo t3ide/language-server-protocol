@@ -10,7 +10,7 @@ namespace T3IDE\LanguageServerProtocol\Structure;
 
 use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 
-class ImplementationParams
+class ImplementationParams extends TextDocumentPositionParams
 {
     public const PROPERTIES_DEFINITION = [
         'textDocument' => [

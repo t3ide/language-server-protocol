@@ -10,7 +10,7 @@ namespace T3IDE\LanguageServerProtocol\Structure;
 
 use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 
-class WindowClientCapabilities
+class WindowClientCapabilities extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'workDoneProgress' => [],

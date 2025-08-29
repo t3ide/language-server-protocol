@@ -15,7 +15,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * A base for all symbol information.
  */
-class BaseSymbolInformation
+class BaseSymbolInformation extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'name' => [],

@@ -15,7 +15,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  *
  * @since 3.17.0
  */
-class RelatedUnchangedDocumentDiagnosticReport
+class RelatedUnchangedDocumentDiagnosticReport extends UnchangedDocumentDiagnosticReport
 {
     public const PROPERTIES_DEFINITION = [
         'kind' => [],

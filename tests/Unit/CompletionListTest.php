@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace T3IDE\LanguageServerProtocol\Tests\Unit;
 
 use PHPUnit\Framework\TestCase;
-use T3IDE\LanguageServerProtocol\Structures\CompletionItem;
-use T3IDE\LanguageServerProtocol\Structures\CompletionList;
+use T3IDE\LanguageServerProtocol\Structure\CompletionItem;
+use T3IDE\LanguageServerProtocol\Structure\CompletionList;
 
 class CompletionListTest extends TestCase
 {

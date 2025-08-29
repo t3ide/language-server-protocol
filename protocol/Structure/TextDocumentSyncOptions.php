@@ -11,7 +11,7 @@ namespace T3IDE\LanguageServerProtocol\Structure;
 use T3IDE\LanguageServerProtocol\Enumeration\TextDocumentSyncKind;
 use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 
-class TextDocumentSyncOptions
+class TextDocumentSyncOptions extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'openClose' => [],

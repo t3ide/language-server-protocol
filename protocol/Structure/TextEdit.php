@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * A text edit applicable to a text document.
  */
-class TextEdit
+class TextEdit extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'range' => ['types' => [Range::class], 'iterable' => false],

@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * The result of a hover request.
  */
-class Hover
+class Hover extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'contents' => [

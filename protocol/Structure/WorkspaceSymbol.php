@@ -19,7 +19,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  *
  * @since 3.17.0
  */
-class WorkspaceSymbol
+class WorkspaceSymbol extends BaseSymbolInformation
 {
     public const PROPERTIES_DEFINITION = [
         'location' => [

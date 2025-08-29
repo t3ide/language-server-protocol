@@ -14,7 +14,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  * Value-object that contains additional information when
  * requesting references.
  */
-class ReferenceContext
+class ReferenceContext extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = ['includeDeclaration' => []];
 

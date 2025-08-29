@@ -35,7 +35,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  * *Please Note* that clients might sanitize the return markdown. A client could decide to
  * remove HTML from the markdown to avoid script execution.
  */
-class MarkupContent
+class MarkupContent extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'kind' => ['enum' => MarkupKind::class, 'iterable' => false],

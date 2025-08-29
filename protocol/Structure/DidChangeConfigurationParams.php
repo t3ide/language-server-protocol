@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * The parameters of a change configuration notification.
  */
-class DidChangeConfigurationParams
+class DidChangeConfigurationParams extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = ['settings' => []];
 

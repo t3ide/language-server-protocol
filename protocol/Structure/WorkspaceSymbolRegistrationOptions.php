@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * Registration options for a {@link WorkspaceSymbolRequest}.
  */
-class WorkspaceSymbolRegistrationOptions
+class WorkspaceSymbolRegistrationOptions extends WorkspaceSymbolOptions
 {
     public const PROPERTIES_DEFINITION = ['resolveProvider' => [], 'workDoneProgress' => []];
 

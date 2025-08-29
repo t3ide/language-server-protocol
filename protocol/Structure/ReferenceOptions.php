@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * Reference options.
  */
-class ReferenceOptions
+class ReferenceOptions extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = ['workDoneProgress' => []];
 

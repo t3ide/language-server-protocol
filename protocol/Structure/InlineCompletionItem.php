@@ -19,7 +19,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  *
  * @todo is proposed and may be changed
  */
-class InlineCompletionItem
+class InlineCompletionItem extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'insertText' => ['types' => [StringValue::class], 'iterable' => false],

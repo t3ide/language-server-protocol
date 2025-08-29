@@ -11,7 +11,7 @@ namespace T3IDE\LanguageServerProtocol\Structure;
 use T3IDE\LanguageServerProtocol\Enumeration\PrepareSupportDefaultBehavior;
 use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 
-class RenameClientCapabilities
+class RenameClientCapabilities extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'dynamicRegistration' => [],

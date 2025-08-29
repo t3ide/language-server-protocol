@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * Parameters for a {@link SignatureHelpRequest}.
  */
-class SignatureHelpParams
+class SignatureHelpParams extends TextDocumentPositionParams
 {
     public const PROPERTIES_DEFINITION = [
         'textDocument' => [

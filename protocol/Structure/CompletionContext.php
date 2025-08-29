@@ -14,7 +14,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * Contains additional information about the context in which a completion request is triggered.
  */
-class CompletionContext
+class CompletionContext extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'triggerKind' => [

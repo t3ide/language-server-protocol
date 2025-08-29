@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * General text document registration options.
  */
-class TextDocumentRegistrationOptions
+class TextDocumentRegistrationOptions extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'documentSelector' => [

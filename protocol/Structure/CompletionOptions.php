@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * Completion options.
  */
-class CompletionOptions
+class CompletionOptions extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'triggerCharacters' => [],

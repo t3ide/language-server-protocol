@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * Server Capabilities for a {@link DefinitionRequest}.
  */
-class DefinitionOptions
+class DefinitionOptions extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = ['workDoneProgress' => []];
 

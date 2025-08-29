@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * Client capabilities of a {@link DocumentRangeFormattingRequest}.
  */
-class DocumentRangeFormattingClientCapabilities
+class DocumentRangeFormattingClientCapabilities extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = ['dynamicRegistration' => [], 'rangesSupport' => []];
 

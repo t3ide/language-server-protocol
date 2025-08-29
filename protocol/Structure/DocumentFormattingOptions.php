@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * Provider options for a {@link DocumentFormattingRequest}.
  */
-class DocumentFormattingOptions
+class DocumentFormattingOptions extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = ['workDoneProgress' => []];
 

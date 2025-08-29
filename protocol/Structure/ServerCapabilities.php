@@ -16,7 +16,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  * Defines the capabilities provided by a language
  * server.
  */
-class ServerCapabilities
+class ServerCapabilities extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'positionEncoding' => [],

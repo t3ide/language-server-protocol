@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * A workspace folder inside a client.
  */
-class WorkspaceFolder
+class WorkspaceFolder extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = ['uri' => [], 'name' => []];
 

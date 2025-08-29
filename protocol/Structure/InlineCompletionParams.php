@@ -19,7 +19,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  *
  * @todo is proposed and may be changed
  */
-class InlineCompletionParams
+class InlineCompletionParams extends TextDocumentPositionParams
 {
     public const PROPERTIES_DEFINITION = [
         'context' => [

@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * The publish diagnostic client capabilities.
  */
-class PublishDiagnosticsClientCapabilities
+class PublishDiagnosticsClientCapabilities extends DiagnosticsCapabilities
 {
     public const PROPERTIES_DEFINITION = [
         'versionSupport' => [],

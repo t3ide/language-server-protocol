@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * Provider options for a {@link DocumentLinkRequest}.
  */
-class DocumentLinkOptions
+class DocumentLinkOptions extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = ['resolveProvider' => [], 'workDoneProgress' => []];
 

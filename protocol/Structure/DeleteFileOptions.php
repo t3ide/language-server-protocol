@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * Delete file options.
  */
-class DeleteFileOptions
+class DeleteFileOptions extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = ['recursive' => [], 'ignoreIfNotExists' => []];
 

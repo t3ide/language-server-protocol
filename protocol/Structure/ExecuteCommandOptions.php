@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * The server capabilities of a {@link ExecuteCommandRequest}.
  */
-class ExecuteCommandOptions
+class ExecuteCommandOptions extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = ['commands' => [], 'workDoneProgress' => []];
 

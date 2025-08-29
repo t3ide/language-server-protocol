@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * Options to create a file.
  */
-class CreateFileOptions
+class CreateFileOptions extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = ['overwrite' => [], 'ignoreIfExists' => []];
 

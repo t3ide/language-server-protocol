@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * Client Capabilities for a {@link SignatureHelpRequest}.
  */
-class SignatureHelpClientCapabilities
+class SignatureHelpClientCapabilities extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'dynamicRegistration' => [],

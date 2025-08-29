@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * The Client Capabilities of a {@link CodeActionRequest}.
  */
-class CodeActionClientCapabilities
+class CodeActionClientCapabilities extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'dynamicRegistration' => [],

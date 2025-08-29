@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * Server capabilities for a {@link WorkspaceSymbolRequest}.
  */
-class WorkspaceSymbolOptions
+class WorkspaceSymbolOptions extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = ['resolveProvider' => [], 'workDoneProgress' => []];
 

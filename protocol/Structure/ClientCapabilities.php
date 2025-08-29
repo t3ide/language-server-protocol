@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * Defines the capabilities provided by the client.
  */
-class ClientCapabilities
+class ClientCapabilities extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'workspace' => [

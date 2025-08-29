@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * The parameters passed via an apply workspace edit request.
  */
-class ApplyWorkspaceEditParams
+class ApplyWorkspaceEditParams extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'edit' => ['types' => [WorkspaceEdit::class], 'iterable' => false],

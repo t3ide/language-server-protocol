@@ -14,7 +14,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * The log message parameters.
  */
-class LogMessageParams
+class LogMessageParams extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'type' => ['enum' => MessageType::class, 'iterable' => false],

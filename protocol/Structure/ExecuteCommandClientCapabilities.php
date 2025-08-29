@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * The client capabilities of a {@link ExecuteCommandRequest}.
  */
-class ExecuteCommandClientCapabilities
+class ExecuteCommandClientCapabilities extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = ['dynamicRegistration' => []];
 

@@ -14,7 +14,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * The parameters of a notification message.
  */
-class ShowMessageParams
+class ShowMessageParams extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'type' => ['enum' => MessageType::class, 'iterable' => false],

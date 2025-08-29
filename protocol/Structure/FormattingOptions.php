@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * Value-object describing what options formatting should use.
  */
-class FormattingOptions
+class FormattingOptions extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'tabSize' => [],

@@ -15,7 +15,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  *
  * @since 3.17.0
  */
-class NotebookDocumentSyncRegistrationOptions
+class NotebookDocumentSyncRegistrationOptions extends NotebookDocumentSyncOptions
 {
     public const PROPERTIES_DEFINITION = [
         'notebookSelector' => [

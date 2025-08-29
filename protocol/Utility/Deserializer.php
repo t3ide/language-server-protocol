@@ -33,7 +33,7 @@ class Deserializer
             throw new \RuntimeException(
                 sprintf(
                     'Unknown parameter' . (count($unknownParameters) > 1 ? 's' : '') . ' "%s" on class "%s". Known parameters: %s',
-                    implode(', ', $unknownParameters),
+                    implode(', ', array_keys($unknownParameters)),
                     '\\' . $className,
                     implode(', ', array_keys($propertiesDefinition))
                 )

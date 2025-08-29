@@ -17,7 +17,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  *
  * @since 3.17.0
  */
-class RelativePattern
+class RelativePattern extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'baseUri' => ['types' => [WorkspaceFolder::class], 'iterable' => false],

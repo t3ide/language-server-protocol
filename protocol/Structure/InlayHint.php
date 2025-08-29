@@ -16,7 +16,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  *
  * @since 3.17.0
  */
-class InlayHint
+class InlayHint extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'position' => ['types' => [Position::class], 'iterable' => false],

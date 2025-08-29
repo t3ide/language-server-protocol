@@ -15,7 +15,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  *
  * @since 3.17.0
  */
-class TypeHierarchySubtypesParams
+class TypeHierarchySubtypesParams extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'item' => ['types' => [TypeHierarchyItem::class], 'iterable' => false],

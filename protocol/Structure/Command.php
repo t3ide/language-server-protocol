@@ -16,7 +16,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  * an array of arguments which will be passed to the command handler
  * function when invoked.
  */
-class Command
+class Command extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = ['title' => [], 'command' => [], 'tooltip' => [], 'arguments' => []];
 

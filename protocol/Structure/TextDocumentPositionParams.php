@@ -14,7 +14,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  * A parameter literal used in requests to pass a text document and a position inside that
  * document.
  */
-class TextDocumentPositionParams
+class TextDocumentPositionParams extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'textDocument' => [

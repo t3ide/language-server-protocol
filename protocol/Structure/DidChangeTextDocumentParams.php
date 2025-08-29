@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * The change text document notification's parameters.
  */
-class DidChangeTextDocumentParams
+class DidChangeTextDocumentParams extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'textDocument' => [

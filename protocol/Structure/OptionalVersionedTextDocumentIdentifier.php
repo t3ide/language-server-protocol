@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * A text document identifier to optionally denote a specific version of a text document.
  */
-class OptionalVersionedTextDocumentIdentifier
+class OptionalVersionedTextDocumentIdentifier extends TextDocumentIdentifier
 {
     public const PROPERTIES_DEFINITION = ['version' => [], 'uri' => []];
 

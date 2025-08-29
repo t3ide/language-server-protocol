@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace T3IDE\LanguageServerProtocol\Tests\Unit;
 
 use PHPUnit\Framework\TestCase;
-use T3IDE\LanguageServerProtocol\Structures\ClientCapabilities;
+use T3IDE\LanguageServerProtocol\Structure\ClientCapabilities;
 
 class ClientCapabilitiesTest extends TestCase
 {

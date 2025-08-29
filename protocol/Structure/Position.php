@@ -39,7 +39,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  *
  * @since 3.17.0 - support for negotiated position encoding.
  */
-class Position
+class Position extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = ['line' => [], 'character' => []];
 

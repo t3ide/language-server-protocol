@@ -16,7 +16,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  *
  * @since 3.16.0
  */
-class GeneralClientCapabilities
+class GeneralClientCapabilities extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'staleRequestSupport' => [

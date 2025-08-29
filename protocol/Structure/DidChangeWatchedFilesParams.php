@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * The watched files change notification's parameters.
  */
-class DidChangeWatchedFilesParams
+class DidChangeWatchedFilesParams extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'changes' => ['types' => [FileEvent::class], 'iterable' => true],

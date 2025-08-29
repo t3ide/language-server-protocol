@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * Client Capabilities for a {@link DocumentHighlightRequest}.
  */
-class DocumentHighlightClientCapabilities
+class DocumentHighlightClientCapabilities extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = ['dynamicRegistration' => []];
 

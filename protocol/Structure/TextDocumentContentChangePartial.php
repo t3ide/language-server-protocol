@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * @since 3.18.0
  */
-class TextDocumentContentChangePartial
+class TextDocumentContentChangePartial extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'range' => ['types' => [Range::class], 'iterable' => false],

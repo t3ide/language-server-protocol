@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * Parameters for a {@link ReferencesRequest}.
  */
-class ReferenceParams
+class ReferenceParams extends TextDocumentPositionParams
 {
     public const PROPERTIES_DEFINITION = [
         'context' => ['types' => [ReferenceContext::class], 'iterable' => false],

@@ -30,7 +30,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  *
  * @since 3.18.0
  */
-class CompletionItemApplyKinds
+class CompletionItemApplyKinds extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'commitCharacters' => ['enum' => ApplyKind::class, 'iterable' => false],

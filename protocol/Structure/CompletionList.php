@@ -14,7 +14,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  * Represents a collection of {@link CompletionItem completion items} to be presented
  * in the editor.
  */
-class CompletionList
+class CompletionList extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'isIncomplete' => [],

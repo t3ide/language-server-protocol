@@ -16,7 +16,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  * Represents a diagnostic, such as a compiler error or warning. Diagnostic objects
  * are only valid in the scope of a resource.
  */
-class Diagnostic
+class Diagnostic extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'range' => ['types' => [Range::class], 'iterable' => false],

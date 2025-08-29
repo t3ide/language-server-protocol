@@ -15,7 +15,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  *
  * @since 3.16.0
  */
-class InsertReplaceEdit
+class InsertReplaceEdit extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'newText' => [],

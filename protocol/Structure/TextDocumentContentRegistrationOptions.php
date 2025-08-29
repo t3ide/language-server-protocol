@@ -19,7 +19,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  *
  * @todo is proposed and may be changed
  */
-class TextDocumentContentRegistrationOptions
+class TextDocumentContentRegistrationOptions extends TextDocumentContentOptions
 {
     public const PROPERTIES_DEFINITION = ['schemes' => [], 'id' => []];
 

@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * Server Capabilities for a {@link SignatureHelpRequest}.
  */
-class SignatureHelpOptions
+class SignatureHelpOptions extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = ['triggerCharacters' => [], 'retriggerCharacters' => [], 'workDoneProgress' => []];
 

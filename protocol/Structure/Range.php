@@ -23,7 +23,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  * }
  * ```
  */
-class Range
+class Range extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'start' => ['types' => [Position::class], 'iterable' => false],

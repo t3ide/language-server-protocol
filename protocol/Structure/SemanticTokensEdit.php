@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * @since 3.16.0
  */
-class SemanticTokensEdit
+class SemanticTokensEdit extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = ['start' => [], 'deleteCount' => [], 'data' => []];
 

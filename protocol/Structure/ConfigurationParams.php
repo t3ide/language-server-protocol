@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * The parameters of a configuration request.
  */
-class ConfigurationParams
+class ConfigurationParams extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'items' => ['types' => [ConfigurationItem::class], 'iterable' => true],

@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * General parameters to register for a notification or to register a provider.
  */
-class Registration
+class Registration extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = ['id' => [], 'method' => [], 'registerOptions' => []];
 

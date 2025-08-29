@@ -14,7 +14,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * The parameters sent in a will save text document notification.
  */
-class WillSaveTextDocumentParams
+class WillSaveTextDocumentParams extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'textDocument' => [

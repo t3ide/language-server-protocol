@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * The workspace folder change event.
  */
-class WorkspaceFoldersChangeEvent
+class WorkspaceFoldersChangeEvent extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'added' => ['types' => [WorkspaceFolder::class], 'iterable' => true],

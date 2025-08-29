@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * Provider options for a {@link DocumentHighlightRequest}.
  */
-class DocumentHighlightOptions
+class DocumentHighlightOptions extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = ['workDoneProgress' => []];
 

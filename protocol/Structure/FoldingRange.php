@@ -15,7 +15,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  * Represents a folding range. To be valid, start and end line must be bigger than zero and smaller
  * than the number of lines in the document. Clients are free to ignore invalid ranges.
  */
-class FoldingRange
+class FoldingRange extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'startLine' => [],

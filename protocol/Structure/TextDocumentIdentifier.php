@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * A literal to identify a text document in the client.
  */
-class TextDocumentIdentifier
+class TextDocumentIdentifier extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = ['uri' => []];
 

@@ -11,7 +11,7 @@ namespace T3IDE\LanguageServerProtocol\Structure;
 use T3IDE\LanguageServerProtocol\Enumeration\MarkupKind;
 use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 
-class HoverClientCapabilities
+class HoverClientCapabilities extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = ['dynamicRegistration' => [], 'contentFormat' => []];
 

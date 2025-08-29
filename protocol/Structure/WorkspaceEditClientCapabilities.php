@@ -12,7 +12,7 @@ use T3IDE\LanguageServerProtocol\Enumeration\FailureHandlingKind;
 use T3IDE\LanguageServerProtocol\Enumeration\ResourceOperationKind;
 use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 
-class WorkspaceEditClientCapabilities
+class WorkspaceEditClientCapabilities extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'documentChanges' => [],

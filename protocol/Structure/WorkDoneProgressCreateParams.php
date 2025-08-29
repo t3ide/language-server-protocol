@@ -10,7 +10,7 @@ namespace T3IDE\LanguageServerProtocol\Structure;
 
 use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 
-class WorkDoneProgressCreateParams
+class WorkDoneProgressCreateParams extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = ['token' => []];
 

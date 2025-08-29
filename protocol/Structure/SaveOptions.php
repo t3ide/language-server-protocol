@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * Save options.
  */
-class SaveOptions
+class SaveOptions extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = ['includeText' => []];
 

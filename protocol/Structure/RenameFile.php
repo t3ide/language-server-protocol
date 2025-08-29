@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * Rename file operation.
  */
-class RenameFile
+class RenameFile extends ResourceOperation
 {
     public const PROPERTIES_DEFINITION = [
         'kind' => [],

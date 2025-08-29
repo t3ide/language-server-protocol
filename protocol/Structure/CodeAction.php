@@ -18,7 +18,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  *
  * A CodeAction must set either `edit` and/or a `command`. If both are supplied, the `edit` is applied first, then the `command` is executed.
  */
-class CodeAction
+class CodeAction extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'title' => [],

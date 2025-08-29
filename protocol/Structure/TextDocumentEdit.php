@@ -16,7 +16,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  * So the creator of a TextDocumentEdit doesn't need to sort the array of edits or do any
  * kind of ordering. However the edits must be non overlapping.
  */
-class TextDocumentEdit
+class TextDocumentEdit extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'textDocument' => [

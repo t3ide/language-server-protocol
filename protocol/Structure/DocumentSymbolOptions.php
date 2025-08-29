@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * Provider options for a {@link DocumentSymbolRequest}.
  */
-class DocumentSymbolOptions
+class DocumentSymbolOptions extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = ['label' => [], 'workDoneProgress' => []];
 

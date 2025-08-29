@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * Show message request client capabilities.
  */
-class ShowMessageRequestClientCapabilities
+class ShowMessageRequestClientCapabilities extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'messageActionItem' => [

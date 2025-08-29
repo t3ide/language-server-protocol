@@ -16,7 +16,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  *
  * @since 3.15.0
  */
-class SignatureHelpContext
+class SignatureHelpContext extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'triggerKind' => [

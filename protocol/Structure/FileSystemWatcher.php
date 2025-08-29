@@ -11,7 +11,7 @@ namespace T3IDE\LanguageServerProtocol\Structure;
 use T3IDE\LanguageServerProtocol\Enumeration\WatchKind;
 use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 
-class FileSystemWatcher
+class FileSystemWatcher extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'globPattern' => ['types' => [RelativePattern::class], 'iterable' => false],

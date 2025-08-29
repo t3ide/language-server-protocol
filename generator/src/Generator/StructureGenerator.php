@@ -22,6 +22,7 @@ use T3IDE\LanguageServerProtocolGenerator\Types\TypeFactory;
 class StructureGenerator implements GeneratorInterface
 {
     private const PATH = GeneratorConfig::PATH_PROTOCOL . 'Structure';
+    private const BASE_TYPE = 'LspBaseStructure';
 
     /**
      * @var array<string,LspStructure>
@@ -54,6 +55,7 @@ class StructureGenerator implements GeneratorInterface
 
     public function writeContentToFiles(): void
     {
+        $this->writeLspBaseType();
         foreach ($this->structures as $structure) {
             $this->writeContentToFile($structure);
         }
@@ -67,6 +69,19 @@ class StructureGenerator implements GeneratorInterface
         );
     }
 
+    private function writeLspBaseType(): void
+    {
+        $file = new PhpFile();
+        $file->addComment(GeneratorConfig::AUTO_GENERATED_COMMENT);
+        $file->setStrictTypes();
+
+        $namespace = $file->addNamespace(GeneratorConfig::NAMESPACE_STRUCTURES);
+        $namespace->addClass(self::BASE_TYPE)
+            ->addComment('Base type for all auto generated structures');
+
+        file_put_contents(rtrim(self::PATH, '/') . '/' . self::BASE_TYPE . '.php', (string)$file);
+    }
+
     private function generate(LspStructure $structure): string
     {
         $file = new PhpFile();
@@ -78,15 +93,26 @@ class StructureGenerator implements GeneratorInterface
 
         GeneratorConfig::addDocumentation($class, $structure);
 
+        // Not so clever inheritance
+        // use first configured extending class as base class
+        // if non, use self::BASE_TYPE
+        $extendingClass = '\\' . GeneratorConfig::NAMESPACE_STRUCTURES . '\\' . self::BASE_TYPE;
+        foreach ($structure->extends ?? [] as $extend) {
+            if ($extend->name === null || !isset($this->structures[$extend->name])) {
+                continue;
+            }
+            $extendingType = $this->typeFactory->mapType($extend);
+            $extendingClass = $extendingType->getPhpType();
+            break;
+        }
+        $class->setExtends($extendingClass);
+
         $properties = $structure->properties;
 
         foreach ($this->resolveBaseClasses($structure) as $name => $struct) {
             $properties = array_merge($properties, $struct->properties);
         }
 
-        if ($structure->name === 'SemanticTokensOptions') {
-            // die();
-        }
         usort(
             $properties,
             fn(LspProperty $propertyA, LspProperty $propertyB) => $propertyA->optional - $propertyB->optional

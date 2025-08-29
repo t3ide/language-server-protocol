@@ -16,7 +16,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  * Represents information about programming constructs like variables, classes,
  * interfaces etc.
  */
-class SymbolInformation
+class SymbolInformation extends BaseSymbolInformation
 {
     public const PROPERTIES_DEFINITION = [
         'location' => ['types' => [Location::class], 'iterable' => false],

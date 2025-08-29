@@ -14,7 +14,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  * The data type of the ResponseError if the
  * initialize request fails.
  */
-class InitializeError
+class InitializeError extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = ['retry' => []];
 

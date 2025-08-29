@@ -16,7 +16,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  *
  * @since 3.17.0
  */
-class CompletionListCapabilities
+class CompletionListCapabilities extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = ['itemDefaults' => [], 'applyKindSupport' => []];
 

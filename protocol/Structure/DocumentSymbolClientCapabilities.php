@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * Client Capabilities for a {@link DocumentSymbolRequest}.
  */
-class DocumentSymbolClientCapabilities
+class DocumentSymbolClientCapabilities extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'dynamicRegistration' => [],

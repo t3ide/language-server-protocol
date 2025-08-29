@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * @since 3.16.0
  */
-class SemanticTokensDeltaPartialResult
+class SemanticTokensDeltaPartialResult extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'edits' => ['types' => [SemanticTokensEdit::class], 'iterable' => true],

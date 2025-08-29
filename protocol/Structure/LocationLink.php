@@ -14,7 +14,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  * Represents the connection of two locations. Provides additional metadata over normal {@link Location locations},
  * including an origin range.
  */
-class LocationLink
+class LocationLink extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'targetUri' => [],

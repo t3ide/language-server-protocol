@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * Represents a color in RGBA space.
  */
-class Color
+class Color extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = ['red' => [], 'green' => [], 'blue' => [], 'alpha' => []];
 

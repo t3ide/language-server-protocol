@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * The parameters of a {@link DocumentOnTypeFormattingRequest}.
  */
-class DocumentOnTypeFormattingParams
+class DocumentOnTypeFormattingParams extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'textDocument' => [

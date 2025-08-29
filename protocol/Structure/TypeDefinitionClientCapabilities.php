@@ -13,7 +13,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 /**
  * Since 3.6.0.
  */
-class TypeDefinitionClientCapabilities
+class TypeDefinitionClientCapabilities extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = ['dynamicRegistration' => [], 'linkSupport' => []];
 

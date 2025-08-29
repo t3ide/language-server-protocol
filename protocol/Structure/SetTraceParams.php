@@ -11,7 +11,7 @@ namespace T3IDE\LanguageServerProtocol\Structure;
 use T3IDE\LanguageServerProtocol\Enumeration\TraceValue;
 use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 
-class SetTraceParams
+class SetTraceParams extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'value' => ['enum' => TraceValue::class, 'iterable' => false],
