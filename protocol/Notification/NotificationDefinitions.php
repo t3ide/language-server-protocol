@@ -44,71 +44,39 @@ use T3IDE\LanguageServerProtocol\Structure\WorkDoneProgressCancelParams;
 class NotificationDefinitions
 {
     /**
-     * Maps notification request methods to class constants.
+     * Maps request methods to class constants.
      */
     public const REQUESTS_MAPPING = [
-        'exit' => self::EXIT_NOTIFICATION,
-        'initialized' => self::INITIALIZED_NOTIFICATION,
-        '$/cancelRequest' => self::CANCEL_NOTIFICATION,
-        '$/logTrace' => self::LOG_TRACE_NOTIFICATION,
-        '$/progress' => self::PROGRESS_NOTIFICATION,
-        '$/setTrace' => self::SET_TRACE_NOTIFICATION,
-        'notebookDocument/didChange' => self::DID_CHANGE_NOTEBOOK_DOCUMENT_NOTIFICATION,
-        'notebookDocument/didClose' => self::DID_CLOSE_NOTEBOOK_DOCUMENT_NOTIFICATION,
-        'notebookDocument/didOpen' => self::DID_OPEN_NOTEBOOK_DOCUMENT_NOTIFICATION,
-        'notebookDocument/didSave' => self::DID_SAVE_NOTEBOOK_DOCUMENT_NOTIFICATION,
-        'telemetry/event' => self::TELEMETRY_EVENT_NOTIFICATION,
-        'textDocument/didChange' => self::DID_CHANGE_TEXT_DOCUMENT_NOTIFICATION,
-        'textDocument/didClose' => self::DID_CLOSE_TEXT_DOCUMENT_NOTIFICATION,
-        'textDocument/didOpen' => self::DID_OPEN_TEXT_DOCUMENT_NOTIFICATION,
-        'textDocument/didSave' => self::DID_SAVE_TEXT_DOCUMENT_NOTIFICATION,
-        'textDocument/publishDiagnostics' => self::PUBLISH_DIAGNOSTICS_NOTIFICATION,
-        'textDocument/willSave' => self::WILL_SAVE_TEXT_DOCUMENT_NOTIFICATION,
-        'window/logMessage' => self::LOG_MESSAGE_NOTIFICATION,
-        'window/showMessage' => self::SHOW_MESSAGE_NOTIFICATION,
-        'window/workDoneProgress/cancel' => self::WORK_DONE_PROGRESS_CANCEL_NOTIFICATION,
-        'workspace/didChangeConfiguration' => self::DID_CHANGE_CONFIGURATION_NOTIFICATION,
-        'workspace/didChangeWatchedFiles' => self::DID_CHANGE_WATCHED_FILES_NOTIFICATION,
-        'workspace/didChangeWorkspaceFolders' => self::DID_CHANGE_WORKSPACE_FOLDERS_NOTIFICATION,
-        'workspace/didCreateFiles' => self::DID_CREATE_FILES_NOTIFICATION,
-        'workspace/didDeleteFiles' => self::DID_DELETE_FILES_NOTIFICATION,
-        'workspace/didRenameFiles' => self::DID_RENAME_FILES_NOTIFICATION,
+        NotificationMethods::EXIT_NOTIFICATION => static::EXIT_NOTIFICATION,
+        NotificationMethods::INITIALIZED_NOTIFICATION => static::INITIALIZED_NOTIFICATION,
+        NotificationMethods::CANCEL_NOTIFICATION => static::CANCEL_NOTIFICATION,
+        NotificationMethods::LOG_TRACE_NOTIFICATION => static::LOG_TRACE_NOTIFICATION,
+        NotificationMethods::PROGRESS_NOTIFICATION => static::PROGRESS_NOTIFICATION,
+        NotificationMethods::SET_TRACE_NOTIFICATION => static::SET_TRACE_NOTIFICATION,
+        NotificationMethods::DID_CHANGE_NOTEBOOK_DOCUMENT_NOTIFICATION => static::DID_CHANGE_NOTEBOOK_DOCUMENT_NOTIFICATION,
+        NotificationMethods::DID_CLOSE_NOTEBOOK_DOCUMENT_NOTIFICATION => static::DID_CLOSE_NOTEBOOK_DOCUMENT_NOTIFICATION,
+        NotificationMethods::DID_OPEN_NOTEBOOK_DOCUMENT_NOTIFICATION => static::DID_OPEN_NOTEBOOK_DOCUMENT_NOTIFICATION,
+        NotificationMethods::DID_SAVE_NOTEBOOK_DOCUMENT_NOTIFICATION => static::DID_SAVE_NOTEBOOK_DOCUMENT_NOTIFICATION,
+        NotificationMethods::TELEMETRY_EVENT_NOTIFICATION => static::TELEMETRY_EVENT_NOTIFICATION,
+        NotificationMethods::DID_CHANGE_TEXT_DOCUMENT_NOTIFICATION => static::DID_CHANGE_TEXT_DOCUMENT_NOTIFICATION,
+        NotificationMethods::DID_CLOSE_TEXT_DOCUMENT_NOTIFICATION => static::DID_CLOSE_TEXT_DOCUMENT_NOTIFICATION,
+        NotificationMethods::DID_OPEN_TEXT_DOCUMENT_NOTIFICATION => static::DID_OPEN_TEXT_DOCUMENT_NOTIFICATION,
+        NotificationMethods::DID_SAVE_TEXT_DOCUMENT_NOTIFICATION => static::DID_SAVE_TEXT_DOCUMENT_NOTIFICATION,
+        NotificationMethods::PUBLISH_DIAGNOSTICS_NOTIFICATION => static::PUBLISH_DIAGNOSTICS_NOTIFICATION,
+        NotificationMethods::WILL_SAVE_TEXT_DOCUMENT_NOTIFICATION => static::WILL_SAVE_TEXT_DOCUMENT_NOTIFICATION,
+        NotificationMethods::LOG_MESSAGE_NOTIFICATION => static::LOG_MESSAGE_NOTIFICATION,
+        NotificationMethods::SHOW_MESSAGE_NOTIFICATION => static::SHOW_MESSAGE_NOTIFICATION,
+        NotificationMethods::WORK_DONE_PROGRESS_CANCEL_NOTIFICATION => static::WORK_DONE_PROGRESS_CANCEL_NOTIFICATION,
+        NotificationMethods::DID_CHANGE_CONFIGURATION_NOTIFICATION => static::DID_CHANGE_CONFIGURATION_NOTIFICATION,
+        NotificationMethods::DID_CHANGE_WATCHED_FILES_NOTIFICATION => static::DID_CHANGE_WATCHED_FILES_NOTIFICATION,
+        NotificationMethods::DID_CHANGE_WORKSPACE_FOLDERS_NOTIFICATION => static::DID_CHANGE_WORKSPACE_FOLDERS_NOTIFICATION,
+        NotificationMethods::DID_CREATE_FILES_NOTIFICATION => static::DID_CREATE_FILES_NOTIFICATION,
+        NotificationMethods::DID_DELETE_FILES_NOTIFICATION => static::DID_DELETE_FILES_NOTIFICATION,
+        NotificationMethods::DID_RENAME_FILES_NOTIFICATION => static::DID_RENAME_FILES_NOTIFICATION,
     ];
 
     /**
-     * Maps notification request type names to class constants.
-     */
-    public const TYPENAMES_MAPPING = [
-        'ExitNotification' => self::EXIT_NOTIFICATION,
-        'InitializedNotification' => self::INITIALIZED_NOTIFICATION,
-        'CancelNotification' => self::CANCEL_NOTIFICATION,
-        'LogTraceNotification' => self::LOG_TRACE_NOTIFICATION,
-        'ProgressNotification' => self::PROGRESS_NOTIFICATION,
-        'SetTraceNotification' => self::SET_TRACE_NOTIFICATION,
-        'DidChangeNotebookDocumentNotification' => self::DID_CHANGE_NOTEBOOK_DOCUMENT_NOTIFICATION,
-        'DidCloseNotebookDocumentNotification' => self::DID_CLOSE_NOTEBOOK_DOCUMENT_NOTIFICATION,
-        'DidOpenNotebookDocumentNotification' => self::DID_OPEN_NOTEBOOK_DOCUMENT_NOTIFICATION,
-        'DidSaveNotebookDocumentNotification' => self::DID_SAVE_NOTEBOOK_DOCUMENT_NOTIFICATION,
-        'TelemetryEventNotification' => self::TELEMETRY_EVENT_NOTIFICATION,
-        'DidChangeTextDocumentNotification' => self::DID_CHANGE_TEXT_DOCUMENT_NOTIFICATION,
-        'DidCloseTextDocumentNotification' => self::DID_CLOSE_TEXT_DOCUMENT_NOTIFICATION,
-        'DidOpenTextDocumentNotification' => self::DID_OPEN_TEXT_DOCUMENT_NOTIFICATION,
-        'DidSaveTextDocumentNotification' => self::DID_SAVE_TEXT_DOCUMENT_NOTIFICATION,
-        'PublishDiagnosticsNotification' => self::PUBLISH_DIAGNOSTICS_NOTIFICATION,
-        'WillSaveTextDocumentNotification' => self::WILL_SAVE_TEXT_DOCUMENT_NOTIFICATION,
-        'LogMessageNotification' => self::LOG_MESSAGE_NOTIFICATION,
-        'ShowMessageNotification' => self::SHOW_MESSAGE_NOTIFICATION,
-        'WorkDoneProgressCancelNotification' => self::WORK_DONE_PROGRESS_CANCEL_NOTIFICATION,
-        'DidChangeConfigurationNotification' => self::DID_CHANGE_CONFIGURATION_NOTIFICATION,
-        'DidChangeWatchedFilesNotification' => self::DID_CHANGE_WATCHED_FILES_NOTIFICATION,
-        'DidChangeWorkspaceFoldersNotification' => self::DID_CHANGE_WORKSPACE_FOLDERS_NOTIFICATION,
-        'DidCreateFilesNotification' => self::DID_CREATE_FILES_NOTIFICATION,
-        'DidDeleteFilesNotification' => self::DID_DELETE_FILES_NOTIFICATION,
-        'DidRenameFilesNotification' => self::DID_RENAME_FILES_NOTIFICATION,
-    ];
-
-    /**
-     * Notification request "exit".
+     * Request "exit".
      *
      * The exit event is sent from the client to the server to
      * ask the server to exit its process.
@@ -120,7 +88,7 @@ class NotificationDefinitions
     ];
 
     /**
-     * Notification request "initialized".
+     * Request "initialized".
      *
      * The initialized notification is sent from the client to the
      * server after the client is fully initialized and the server
@@ -134,7 +102,7 @@ class NotificationDefinitions
     ];
 
     /**
-     * Notification request "$/cancelRequest".
+     * Request "$/cancelRequest".
      */
     public const CANCEL_NOTIFICATION = [
         'method' => '$/cancelRequest',
@@ -144,7 +112,7 @@ class NotificationDefinitions
     ];
 
     /**
-     * Notification request "$/logTrace".
+     * Request "$/logTrace".
      */
     public const LOG_TRACE_NOTIFICATION = [
         'method' => '$/logTrace',
@@ -154,7 +122,7 @@ class NotificationDefinitions
     ];
 
     /**
-     * Notification request "$/progress".
+     * Request "$/progress".
      */
     public const PROGRESS_NOTIFICATION = [
         'method' => '$/progress',
@@ -164,7 +132,7 @@ class NotificationDefinitions
     ];
 
     /**
-     * Notification request "$/setTrace".
+     * Request "$/setTrace".
      */
     public const SET_TRACE_NOTIFICATION = [
         'method' => '$/setTrace',
@@ -174,7 +142,7 @@ class NotificationDefinitions
     ];
 
     /**
-     * Notification request "notebookDocument/didChange".
+     * Request "notebookDocument/didChange".
      */
     public const DID_CHANGE_NOTEBOOK_DOCUMENT_NOTIFICATION = [
         'method' => 'notebookDocument/didChange',
@@ -186,7 +154,7 @@ class NotificationDefinitions
     ];
 
     /**
-     * Notification request "notebookDocument/didClose".
+     * Request "notebookDocument/didClose".
      *
      * A notification sent when a notebook closes.
      *
@@ -202,7 +170,7 @@ class NotificationDefinitions
     ];
 
     /**
-     * Notification request "notebookDocument/didOpen".
+     * Request "notebookDocument/didOpen".
      *
      * A notification sent when a notebook opens.
      *
@@ -218,7 +186,7 @@ class NotificationDefinitions
     ];
 
     /**
-     * Notification request "notebookDocument/didSave".
+     * Request "notebookDocument/didSave".
      *
      * A notification sent when a notebook document is saved.
      *
@@ -234,7 +202,7 @@ class NotificationDefinitions
     ];
 
     /**
-     * Notification request "telemetry/event".
+     * Request "telemetry/event".
      *
      * The telemetry event notification is sent from the server to the client to ask
      * the client to log telemetry data.
@@ -247,7 +215,7 @@ class NotificationDefinitions
     ];
 
     /**
-     * Notification request "textDocument/didChange".
+     * Request "textDocument/didChange".
      *
      * The document change notification is sent from the client to the server to signal
      * changes to a text document.
@@ -263,7 +231,7 @@ class NotificationDefinitions
     ];
 
     /**
-     * Notification request "textDocument/didClose".
+     * Request "textDocument/didClose".
      *
      * The document close notification is sent from the client to the server when
      * the document got closed in the client. The document's truth now exists where
@@ -284,7 +252,7 @@ class NotificationDefinitions
     ];
 
     /**
-     * Notification request "textDocument/didOpen".
+     * Request "textDocument/didOpen".
      *
      * The document open notification is sent from the client to the server to signal
      * newly opened text documents. The document's truth is now managed by the client
@@ -306,7 +274,7 @@ class NotificationDefinitions
     ];
 
     /**
-     * Notification request "textDocument/didSave".
+     * Request "textDocument/didSave".
      *
      * The document save notification is sent from the client to the server when
      * the document got saved in the client.
@@ -322,7 +290,7 @@ class NotificationDefinitions
     ];
 
     /**
-     * Notification request "textDocument/publishDiagnostics".
+     * Request "textDocument/publishDiagnostics".
      *
      * Diagnostics notification are sent from the server to the client to signal
      * results of validation runs.
@@ -336,7 +304,7 @@ class NotificationDefinitions
     ];
 
     /**
-     * Notification request "textDocument/willSave".
+     * Request "textDocument/willSave".
      *
      * A document will save notification is sent from the client to the server before
      * the document is actually saved.
@@ -352,7 +320,7 @@ class NotificationDefinitions
     ];
 
     /**
-     * Notification request "window/logMessage".
+     * Request "window/logMessage".
      *
      * The log message notification is sent from the server to the client to ask
      * the client to log a particular message.
@@ -365,7 +333,7 @@ class NotificationDefinitions
     ];
 
     /**
-     * Notification request "window/showMessage".
+     * Request "window/showMessage".
      *
      * The show message notification is sent from a server to a client to ask
      * the client to display a particular message in the user interface.
@@ -379,7 +347,7 @@ class NotificationDefinitions
     ];
 
     /**
-     * Notification request "window/workDoneProgress/cancel".
+     * Request "window/workDoneProgress/cancel".
      *
      * The `window/workDoneProgress/cancel` notification is sent from  the client to the server to cancel a progress
      * initiated on the server side.
@@ -392,7 +360,7 @@ class NotificationDefinitions
     ];
 
     /**
-     * Notification request "workspace/didChangeConfiguration".
+     * Request "workspace/didChangeConfiguration".
      *
      * The configuration change notification is sent from the client to the server
      * when the client's configuration has changed. The notification contains
@@ -408,7 +376,7 @@ class NotificationDefinitions
     ];
 
     /**
-     * Notification request "workspace/didChangeWatchedFiles".
+     * Request "workspace/didChangeWatchedFiles".
      *
      * The watched files notification is sent from the client to the server when
      * the client detects changes to file watched by the language client.
@@ -423,7 +391,7 @@ class NotificationDefinitions
     ];
 
     /**
-     * Notification request "workspace/didChangeWorkspaceFolders".
+     * Request "workspace/didChangeWorkspaceFolders".
      *
      * The `workspace/didChangeWorkspaceFolders` notification is sent from the client to the server when the workspace
      * folder configuration changes.
@@ -437,7 +405,7 @@ class NotificationDefinitions
     ];
 
     /**
-     * Notification request "workspace/didCreateFiles".
+     * Request "workspace/didCreateFiles".
      *
      * The did create files notification is sent from the client to the server when
      * files were created from within the client.
@@ -455,7 +423,7 @@ class NotificationDefinitions
     ];
 
     /**
-     * Notification request "workspace/didDeleteFiles".
+     * Request "workspace/didDeleteFiles".
      *
      * The will delete files request is sent from the client to the server before files are actually
      * deleted as long as the deletion is triggered from within the client.
@@ -473,7 +441,7 @@ class NotificationDefinitions
     ];
 
     /**
-     * Notification request "workspace/didRenameFiles".
+     * Request "workspace/didRenameFiles".
      *
      * The did rename files notification is sent from the client to the server when
      * files were renamed from within the client.

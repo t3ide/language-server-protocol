@@ -21,15 +21,42 @@ class Deserializer
      *                                   must not be empty and not start with a backslash
      * @param array<string,mixed> $array the array to deserialize
      *
+     * @return array<string,mixed>|T the created instance or the original array
+     */
+    public static function tryFromArray(string $className, array $array, bool $allowUnknownKeys = false): object|array
+    {
+        if (!class_exists($className)) {
+            return $array;
+        }
+        /** @var PropertiesDefinition $propertiesDefinition */
+        $propertiesDefinition = constant($className . '::' . self::PROPERTIES_DEFINITION);
+        if ($allowUnknownKeys) {
+            $array = array_intersect_key($array, $propertiesDefinition);
+        } elseif (array_diff_key($array, $propertiesDefinition)) {
+            return $array;
+        }
+
+        return new $className(...static::mapArrayToProperties(
+            $array,
+            $propertiesDefinition,
+            $allowUnknownKeys
+        ));
+    }
+
+    /**
+     * @template T of object
+     *
+     * @param class-string<T> $className name of the class to instantiate,
+     *                                   must not be empty and not start with a backslash
+     * @param array<string,mixed> $array the array to deserialize
+     *
      * @return T the created instance
      */
     public static function fromArray(string $className, array $array, bool $allowUnknownKeys = false): object
     {
         /** @var PropertiesDefinition $propertiesDefinition */
         $propertiesDefinition = constant($className . '::' . self::PROPERTIES_DEFINITION);
-        if ($allowUnknownKeys) {
-            $array = array_intersect_key($array, $propertiesDefinition);
-        } elseif (($unknownParameters = array_diff_key($array, $propertiesDefinition))) {
+        if (!$allowUnknownKeys && ($unknownParameters = array_diff_key($array, $propertiesDefinition))) {
             throw new \RuntimeException(
                 sprintf(
                     'Unknown parameter' . (count($unknownParameters) > 1 ? 's' : '') . ' "%s" on class "%s". Known parameters: %s',
@@ -40,11 +67,11 @@ class Deserializer
             );
         }
 
-        return new $className(...static::mapArrayToProperties(
-            $array,
-            $propertiesDefinition,
-            $allowUnknownKeys
-        ));
+        $instance = static::tryFromArray($className, $array, $allowUnknownKeys);
+        if ($instance instanceof $className) {
+            return $instance;
+        }
+        throw new \RuntimeException(sprintf('Could not create instance of class "%s"', '\\' . $className));
     }
 
     /**
