@@ -10,7 +10,7 @@ $config
     ->setRules([
         '@PSR12' => true,
         '@DoctrineAnnotation' => true,
-        '@PHP84Migration' => true,
+        '@PHP81Migration' => true,
         // @todo: Switch to @PER-CS2.0 once php-cs-fixer's todo list is done: https://github.com/PHP-CS-Fixer/PHP-CS-Fixer/issues/7247
         '@PER-CS1.0' => true,
         'array_indentation' => true,
