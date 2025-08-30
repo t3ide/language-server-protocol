@@ -95,7 +95,7 @@ abstract class AbstractRequestGenerator implements GeneratorInterface
 
         foreach ($this->requests as $request) {
             $requestConstant = $this->getRequestConstant($request);
-            $requests[] = new Literal($this->methodsClass . '::' . $requestConstant . ' => static::' . $requestConstant);
+            $requests[] = new Literal($this->methodsClass . '::' . $requestConstant . ' => self::' . $requestConstant);
             $constant = $class->addConstant($requestConstant, array_filter($this->requestToArray($request)));
             $constant->addComment(sprintf('Request "%s"' . PHP_EOL, $request->method));
             GeneratorConfig::addDocumentation($constant, $request);

@@ -45,9 +45,6 @@ class StructureGenerator implements GeneratorInterface
     {
         foreach ($json['structures'] as $structure) {
             $struct = new LspStructure(...$structure);
-            if (str_starts_with($struct->name, '_')) {
-                continue;
-            }
             GeneratorConfig::addStructure($struct->name, $struct);
             $this->structures[$struct->name] = $struct;
         }
@@ -57,6 +54,9 @@ class StructureGenerator implements GeneratorInterface
     {
         $this->writeLspBaseType();
         foreach ($this->structures as $structure) {
+            if (str_starts_with($structure->name, '_')) {
+                continue;
+            }
             $this->writeContentToFile($structure);
         }
     }
@@ -98,7 +98,11 @@ class StructureGenerator implements GeneratorInterface
         // if non, use self::BASE_TYPE
         $extendingClass = '\\' . GeneratorConfig::NAMESPACE_STRUCTURES . '\\' . self::BASE_TYPE;
         foreach ($structure->extends ?? [] as $extend) {
-            if ($extend->name === null || !isset($this->structures[$extend->name])) {
+            if (
+                $extend->name === null ||
+                !isset($this->structures[$extend->name]) ||
+                str_starts_with($extend->name, '_')
+            ) {
                 continue;
             }
             $extendingType = $this->typeFactory->mapType($extend);
