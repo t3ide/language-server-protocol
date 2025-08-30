@@ -13,7 +13,11 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class RegistrationParams extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'registrations' => ['types' => [Registration::class], 'iterable' => true],
+        'registrations' => [
+            'types' => [Registration::class],
+            'iterable' => true,
+            'required' => true,
+        ],
     ];
 
     /**

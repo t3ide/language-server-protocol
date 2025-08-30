@@ -24,6 +24,7 @@ class WorkspaceDiagnosticReportPartialResult extends LspBaseStructure
                 WorkspaceUnchangedDocumentDiagnosticReport::class,
             ],
             'iterable' => true,
+            'required' => true,
         ],
     ];
 

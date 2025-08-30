@@ -17,10 +17,22 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class LocationLink extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'targetUri' => [],
-        'targetRange' => ['types' => [Range::class], 'iterable' => false],
-        'targetSelectionRange' => ['types' => [Range::class], 'iterable' => false],
-        'originSelectionRange' => ['types' => [Range::class], 'iterable' => false],
+        'targetUri' => ['required' => true],
+        'targetRange' => [
+            'types' => [Range::class],
+            'iterable' => false,
+            'required' => true,
+        ],
+        'targetSelectionRange' => [
+            'types' => [Range::class],
+            'iterable' => false,
+            'required' => true,
+        ],
+        'originSelectionRange' => [
+            'types' => [Range::class],
+            'iterable' => false,
+            'required' => false,
+        ],
     ];
 
     /**

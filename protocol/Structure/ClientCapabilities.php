@@ -19,22 +19,27 @@ class ClientCapabilities extends LspBaseStructure
         'workspace' => [
             'types' => [WorkspaceClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
         'textDocument' => [
             'types' => [TextDocumentClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
         'notebookDocument' => [
             'types' => [NotebookDocumentClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
         'window' => [
             'types' => [WindowClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
         'general' => [
             'types' => [GeneralClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
         'experimental' => [],
     ];

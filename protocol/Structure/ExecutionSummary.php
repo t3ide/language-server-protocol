@@ -12,7 +12,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 
 class ExecutionSummary extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['executionOrder' => [], 'success' => []];
+    public const PROPERTIES_DEFINITION = ['executionOrder' => ['required' => true], 'success' => []];
 
     /**
      * A strict monotonically increasing value

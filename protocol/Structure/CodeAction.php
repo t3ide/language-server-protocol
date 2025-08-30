@@ -21,13 +21,29 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class CodeAction extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'title' => [],
+        'title' => ['required' => true],
         'kind' => [],
-        'diagnostics' => ['types' => [Diagnostic::class], 'iterable' => true],
+        'diagnostics' => [
+            'types' => [Diagnostic::class],
+            'iterable' => true,
+            'required' => false,
+        ],
         'isPreferred' => [],
-        'disabled' => ['types' => [CodeActionDisabled::class], 'iterable' => false],
-        'edit' => ['types' => [WorkspaceEdit::class], 'iterable' => false],
-        'command' => ['types' => [Command::class], 'iterable' => false],
+        'disabled' => [
+            'types' => [CodeActionDisabled::class],
+            'iterable' => false,
+            'required' => false,
+        ],
+        'edit' => [
+            'types' => [WorkspaceEdit::class],
+            'iterable' => false,
+            'required' => false,
+        ],
+        'command' => [
+            'types' => [Command::class],
+            'iterable' => false,
+            'required' => false,
+        ],
         'data' => [],
         'tags' => [],
     ];

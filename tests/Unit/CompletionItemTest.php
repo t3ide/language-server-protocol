@@ -19,7 +19,7 @@ class CompletionItemTest extends TestCase
     public function testExeptionOnUnknownKey(): void
     {
         $this->expectException(\RuntimeException::class);
-        $this->expectExceptionMessage('Unknown parameter "barfoo"');
+        $this->expectExceptionMessage('Unknown parameter "foobar"');
         CompletionItem::fromArray([
             'label' => 'Barfoo',
             'foobar' => 'barfoo',

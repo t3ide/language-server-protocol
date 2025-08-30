@@ -24,6 +24,7 @@ class DocumentDiagnosticReportPartialResult extends LspBaseStructure
                 UnchangedDocumentDiagnosticReport::class,
             ],
             'iterable' => true,
+            'required' => true,
         ],
     ];
 

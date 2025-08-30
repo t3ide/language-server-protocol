@@ -21,6 +21,7 @@ class NotebookDocumentCellContentChanges extends LspBaseStructure
         'document' => [
             'types' => [VersionedTextDocumentIdentifier::class],
             'iterable' => false,
+            'required' => true,
         ],
         'changes' => [
             'types' => [
@@ -28,6 +29,7 @@ class NotebookDocumentCellContentChanges extends LspBaseStructure
                 TextDocumentContentChangeWholeDocument::class,
             ],
             'iterable' => true,
+            'required' => true,
         ],
     ];
 

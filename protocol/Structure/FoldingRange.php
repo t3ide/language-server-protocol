@@ -18,8 +18,8 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class FoldingRange extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'startLine' => [],
-        'endLine' => [],
+        'startLine' => ['required' => true],
+        'endLine' => ['required' => true],
         'startCharacter' => [],
         'endCharacter' => [],
         'kind' => [],

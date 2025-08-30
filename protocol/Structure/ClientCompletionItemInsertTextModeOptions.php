@@ -16,7 +16,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class ClientCompletionItemInsertTextModeOptions extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['valueSet' => []];
+    public const PROPERTIES_DEFINITION = ['valueSet' => ['required' => true]];
 
     /**
      * @var list<InsertTextMode>

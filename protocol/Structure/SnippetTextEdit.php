@@ -22,8 +22,16 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class SnippetTextEdit extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'range' => ['types' => [Range::class], 'iterable' => false],
-        'snippet' => ['types' => [StringValue::class], 'iterable' => false],
+        'range' => [
+            'types' => [Range::class],
+            'iterable' => false,
+            'required' => true,
+        ],
+        'snippet' => [
+            'types' => [StringValue::class],
+            'iterable' => false,
+            'required' => true,
+        ],
         'annotationId' => [],
     ];
 

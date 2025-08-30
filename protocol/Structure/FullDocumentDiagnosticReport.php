@@ -18,8 +18,12 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class FullDocumentDiagnosticReport extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'kind' => [],
-        'items' => ['types' => [Diagnostic::class], 'iterable' => true],
+        'kind' => ['required' => true],
+        'items' => [
+            'types' => [Diagnostic::class],
+            'iterable' => true,
+            'required' => true,
+        ],
         'resultId' => [],
     ];
 

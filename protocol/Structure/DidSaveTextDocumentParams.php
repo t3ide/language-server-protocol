@@ -19,6 +19,7 @@ class DidSaveTextDocumentParams extends LspBaseStructure
         'textDocument' => [
             'types' => [TextDocumentIdentifier::class],
             'iterable' => false,
+            'required' => true,
         ],
         'text' => [],
     ];

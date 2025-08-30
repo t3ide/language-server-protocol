@@ -15,7 +15,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class SemanticTokens extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['data' => [], 'resultId' => []];
+    public const PROPERTIES_DEFINITION = ['data' => ['required' => true], 'resultId' => []];
 
     /**
      * The actual tokens.

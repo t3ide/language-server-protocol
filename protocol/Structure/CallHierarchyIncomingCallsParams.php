@@ -18,7 +18,11 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class CallHierarchyIncomingCallsParams extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'item' => ['types' => [CallHierarchyItem::class], 'iterable' => false],
+        'item' => [
+            'types' => [CallHierarchyItem::class],
+            'iterable' => false,
+            'required' => true,
+        ],
         'workDoneToken' => [],
         'partialResultToken' => [],
     ];

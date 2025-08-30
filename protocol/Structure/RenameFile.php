@@ -16,10 +16,14 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class RenameFile extends ResourceOperation
 {
     public const PROPERTIES_DEFINITION = [
-        'kind' => [],
-        'oldUri' => [],
-        'newUri' => [],
-        'options' => ['types' => [RenameFileOptions::class], 'iterable' => false],
+        'kind' => ['required' => true],
+        'oldUri' => ['required' => true],
+        'newUri' => ['required' => true],
+        'options' => [
+            'types' => [RenameFileOptions::class],
+            'iterable' => false,
+            'required' => false,
+        ],
         'annotationId' => [],
     ];
 

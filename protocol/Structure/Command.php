@@ -18,7 +18,12 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class Command extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['title' => [], 'command' => [], 'tooltip' => [], 'arguments' => []];
+    public const PROPERTIES_DEFINITION = [
+        'title' => ['required' => true],
+        'command' => ['required' => true],
+        'tooltip' => [],
+        'arguments' => [],
+    ];
 
     /**
      * Title of the command, like `save`.

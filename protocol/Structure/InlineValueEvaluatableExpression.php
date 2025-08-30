@@ -20,7 +20,11 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class InlineValueEvaluatableExpression extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'range' => ['types' => [Range::class], 'iterable' => false],
+        'range' => [
+            'types' => [Range::class],
+            'iterable' => false,
+            'required' => true,
+        ],
         'expression' => [],
     ];
 

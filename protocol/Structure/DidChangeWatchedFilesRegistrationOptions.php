@@ -16,7 +16,11 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class DidChangeWatchedFilesRegistrationOptions extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'watchers' => ['types' => [FileSystemWatcher::class], 'iterable' => true],
+        'watchers' => [
+            'types' => [FileSystemWatcher::class],
+            'iterable' => true,
+            'required' => true,
+        ],
     ];
 
     /**

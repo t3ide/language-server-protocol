@@ -21,6 +21,7 @@ class LinkedEditingRangeRegistrationOptions extends TextDocumentRegistrationOpti
                 NotebookCellTextDocumentFilter::class,
             ],
             'iterable' => true,
+            'required' => true,
         ],
         'id' => [],
         'workDoneProgress' => [],

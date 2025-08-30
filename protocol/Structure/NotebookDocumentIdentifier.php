@@ -17,7 +17,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class NotebookDocumentIdentifier extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['uri' => []];
+    public const PROPERTIES_DEFINITION = ['uri' => ['required' => true]];
 
     /**
      * The notebook document's uri.

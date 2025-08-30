@@ -25,15 +25,18 @@ class ClientCompletionItemOptions extends LspBaseStructure
         'tagSupport' => [
             'types' => [CompletionItemTagOptions::class],
             'iterable' => false,
+            'required' => false,
         ],
         'insertReplaceSupport' => [],
         'resolveSupport' => [
             'types' => [ClientCompletionItemResolveOptions::class],
             'iterable' => false,
+            'required' => false,
         ],
         'insertTextModeSupport' => [
             'types' => [ClientCompletionItemInsertTextModeOptions::class],
             'iterable' => false,
+            'required' => false,
         ],
         'labelDetailsSupport' => [],
     ];

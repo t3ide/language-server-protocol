@@ -21,6 +21,7 @@ class PublishDiagnosticsClientCapabilities extends DiagnosticsCapabilities
         'tagSupport' => [
             'types' => [ClientDiagnosticsTagOptions::class],
             'iterable' => false,
+            'required' => false,
         ],
         'codeDescriptionSupport' => [],
         'dataSupport' => [],

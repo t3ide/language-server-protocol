@@ -258,9 +258,14 @@ class StructureGenerator implements GeneratorInterface
                 $candidates = $this->getPropertyCandidatesFromType($parameterType);
             }
 
-            $definition[$property->name] = empty($candidates) ? [] : [
+            $definition[$property->name] = empty($candidates) ? (
+                $property->optional ? [] : [
+                    Deserializer::PROPERTY_REQUIRED => !$property->optional,
+                ]
+            ) : [
                 $candidateKey => $candidates,
                 Deserializer::PROPERTY_ITERABLE => $parameterType instanceof ListType || $parameterType instanceof MapType,
+                Deserializer::PROPERTY_REQUIRED => !$property->optional,
             ];
         }
         $class->addConstant(Deserializer::PROPERTIES_DEFINITION, $definition);

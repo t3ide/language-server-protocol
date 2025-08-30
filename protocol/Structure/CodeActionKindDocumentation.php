@@ -23,8 +23,12 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class CodeActionKindDocumentation extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'kind' => [],
-        'command' => ['types' => [Command::class], 'iterable' => false],
+        'kind' => ['required' => true],
+        'command' => [
+            'types' => [Command::class],
+            'iterable' => false,
+            'required' => true,
+        ],
     ];
 
     /**

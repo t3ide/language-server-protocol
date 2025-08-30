@@ -20,6 +20,7 @@ class SignatureHelpClientCapabilities extends LspBaseStructure
         'signatureInformation' => [
             'types' => [ClientSignatureInformationOptions::class],
             'iterable' => false,
+            'required' => false,
         ],
         'contextSupport' => [],
     ];

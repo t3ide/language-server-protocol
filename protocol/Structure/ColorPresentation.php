@@ -13,9 +13,17 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class ColorPresentation extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'label' => [],
-        'textEdit' => ['types' => [TextEdit::class], 'iterable' => false],
-        'additionalTextEdits' => ['types' => [TextEdit::class], 'iterable' => true],
+        'label' => ['required' => true],
+        'textEdit' => [
+            'types' => [TextEdit::class],
+            'iterable' => false,
+            'required' => false,
+        ],
+        'additionalTextEdits' => [
+            'types' => [TextEdit::class],
+            'iterable' => true,
+            'required' => false,
+        ],
     ];
 
     /**

@@ -17,7 +17,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class ApplyWorkspaceEditResult extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['applied' => [], 'failureReason' => [], 'failedChange' => []];
+    public const PROPERTIES_DEFINITION = ['applied' => ['required' => true], 'failureReason' => [], 'failedChange' => []];
 
     /**
      * Indicates whether the edit was applied or not.

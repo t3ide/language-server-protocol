@@ -17,7 +17,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class MarkdownClientCapabilities extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['parser' => [], 'version' => [], 'allowedTags' => []];
+    public const PROPERTIES_DEFINITION = ['parser' => ['required' => true], 'version' => [], 'allowedTags' => []];
 
     /**
      * The name of the parser.

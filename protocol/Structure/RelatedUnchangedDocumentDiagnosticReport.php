@@ -18,14 +18,15 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class RelatedUnchangedDocumentDiagnosticReport extends UnchangedDocumentDiagnosticReport
 {
     public const PROPERTIES_DEFINITION = [
-        'kind' => [],
-        'resultId' => [],
+        'kind' => ['required' => true],
+        'resultId' => ['required' => true],
         'relatedDocuments' => [
             'types' => [
                 FullDocumentDiagnosticReport::class,
                 UnchangedDocumentDiagnosticReport::class,
             ],
             'iterable' => true,
+            'required' => false,
         ],
     ];
 

@@ -17,10 +17,12 @@ class WindowClientCapabilities extends LspBaseStructure
         'showMessage' => [
             'types' => [ShowMessageRequestClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
         'showDocument' => [
             'types' => [ShowDocumentClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
     ];
 

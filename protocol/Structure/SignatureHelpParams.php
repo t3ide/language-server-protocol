@@ -19,11 +19,17 @@ class SignatureHelpParams extends TextDocumentPositionParams
         'textDocument' => [
             'types' => [TextDocumentIdentifier::class],
             'iterable' => false,
+            'required' => true,
         ],
-        'position' => ['types' => [Position::class], 'iterable' => false],
+        'position' => [
+            'types' => [Position::class],
+            'iterable' => false,
+            'required' => true,
+        ],
         'context' => [
             'types' => [SignatureHelpContext::class],
             'iterable' => false,
+            'required' => false,
         ],
         'workDoneToken' => [],
     ];

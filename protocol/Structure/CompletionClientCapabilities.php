@@ -21,19 +21,23 @@ class CompletionClientCapabilities extends LspBaseStructure
         'completionItem' => [
             'types' => [ClientCompletionItemOptions::class],
             'iterable' => false,
+            'required' => false,
         ],
         'completionItemKind' => [
             'types' => [ClientCompletionItemOptionsKind::class],
             'iterable' => false,
+            'required' => false,
         ],
         'insertTextMode' => [
             'enum' => InsertTextMode::class,
             'iterable' => false,
+            'required' => false,
         ],
         'contextSupport' => [],
         'completionList' => [
             'types' => [CompletionListCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
     ];
 

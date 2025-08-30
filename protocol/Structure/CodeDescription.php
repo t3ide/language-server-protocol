@@ -17,7 +17,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class CodeDescription extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['href' => []];
+    public const PROPERTIES_DEFINITION = ['href' => ['required' => true]];
 
     /**
      * An URI to open with more information about the diagnostic error.

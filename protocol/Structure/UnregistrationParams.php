@@ -16,6 +16,7 @@ class UnregistrationParams extends LspBaseStructure
         'unregisterations' => [
             'types' => [Unregistration::class],
             'iterable' => true,
+            'required' => true,
         ],
     ];
 

@@ -18,9 +18,13 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class NotebookDocumentFilterNotebookType extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'notebookType' => [],
+        'notebookType' => ['required' => true],
         'scheme' => [],
-        'pattern' => ['types' => [RelativePattern::class], 'iterable' => false],
+        'pattern' => [
+            'types' => [RelativePattern::class],
+            'iterable' => false,
+            'required' => false,
+        ],
     ];
 
     /**

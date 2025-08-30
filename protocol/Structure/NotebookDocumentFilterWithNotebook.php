@@ -23,8 +23,13 @@ class NotebookDocumentFilterWithNotebook extends LspBaseStructure
                 NotebookDocumentFilterPattern::class,
             ],
             'iterable' => false,
+            'required' => true,
         ],
-        'cells' => ['types' => [NotebookCellLanguage::class], 'iterable' => true],
+        'cells' => [
+            'types' => [NotebookCellLanguage::class],
+            'iterable' => true,
+            'required' => false,
+        ],
     ];
 
     /**

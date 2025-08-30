@@ -15,7 +15,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class ExecuteCommandOptions extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['commands' => [], 'workDoneProgress' => []];
+    public const PROPERTIES_DEFINITION = ['commands' => ['required' => true], 'workDoneProgress' => []];
 
     /**
      * The commands to be executed on the server.

@@ -17,7 +17,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class CodeActionDisabled extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['reason' => []];
+    public const PROPERTIES_DEFINITION = ['reason' => ['required' => true]];
 
     /**
      * Human readable description of why the code action is currently disabled.

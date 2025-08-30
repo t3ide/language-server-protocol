@@ -20,6 +20,7 @@ class ClientSemanticTokensRequestOptions extends LspBaseStructure
         'full' => [
             'types' => [ClientSemanticTokensRequestFullDelta::class],
             'iterable' => false,
+            'required' => false,
         ],
     ];
 

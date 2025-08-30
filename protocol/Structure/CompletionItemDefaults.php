@@ -39,14 +39,17 @@ class CompletionItemDefaults extends LspBaseStructure
                 EditRangeWithInsertReplace::class,
             ],
             'iterable' => false,
+            'required' => false,
         ],
         'insertTextFormat' => [
             'enum' => InsertTextFormat::class,
             'iterable' => false,
+            'required' => false,
         ],
         'insertTextMode' => [
             'enum' => InsertTextMode::class,
             'iterable' => false,
+            'required' => false,
         ],
         'data' => [],
     ];

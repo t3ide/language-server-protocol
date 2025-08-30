@@ -16,7 +16,11 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class ConfigurationParams extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'items' => ['types' => [ConfigurationItem::class], 'iterable' => true],
+        'items' => [
+            'types' => [ConfigurationItem::class],
+            'iterable' => true,
+            'required' => true,
+        ],
     ];
 
     /**

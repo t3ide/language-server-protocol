@@ -12,7 +12,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 
 class MessageActionItem extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['title' => []];
+    public const PROPERTIES_DEFINITION = ['title' => ['required' => true]];
 
     /**
      * A short title like 'Retry', 'Open Log' etc.

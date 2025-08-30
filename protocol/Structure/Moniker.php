@@ -20,10 +20,18 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class Moniker extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'scheme' => [],
-        'identifier' => [],
-        'unique' => ['enum' => UniquenessLevel::class, 'iterable' => false],
-        'kind' => ['enum' => MonikerKind::class, 'iterable' => false],
+        'scheme' => ['required' => true],
+        'identifier' => ['required' => true],
+        'unique' => [
+            'enum' => UniquenessLevel::class,
+            'iterable' => false,
+            'required' => true,
+        ],
+        'kind' => [
+            'enum' => MonikerKind::class,
+            'iterable' => false,
+            'required' => false,
+        ],
     ];
 
     /**

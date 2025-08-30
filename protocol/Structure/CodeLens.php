@@ -20,8 +20,16 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class CodeLens extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'range' => ['types' => [Range::class], 'iterable' => false],
-        'command' => ['types' => [Command::class], 'iterable' => false],
+        'range' => [
+            'types' => [Range::class],
+            'iterable' => false,
+            'required' => true,
+        ],
+        'command' => [
+            'types' => [Command::class],
+            'iterable' => false,
+            'required' => false,
+        ],
         'data' => [],
     ];
 

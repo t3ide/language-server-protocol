@@ -22,10 +22,22 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class InlineCompletionItem extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'insertText' => ['types' => [StringValue::class], 'iterable' => false],
+        'insertText' => [
+            'types' => [StringValue::class],
+            'iterable' => false,
+            'required' => true,
+        ],
         'filterText' => [],
-        'range' => ['types' => [Range::class], 'iterable' => false],
-        'command' => ['types' => [Command::class], 'iterable' => false],
+        'range' => [
+            'types' => [Range::class],
+            'iterable' => false,
+            'required' => false,
+        ],
+        'command' => [
+            'types' => [Command::class],
+            'iterable' => false,
+            'required' => false,
+        ],
     ];
 
     /**

@@ -24,6 +24,7 @@ class DocumentSymbolRegistrationOptions extends TextDocumentRegistrationOptions
                 NotebookCellTextDocumentFilter::class,
             ],
             'iterable' => true,
+            'required' => true,
         ],
         'label' => [],
         'workDoneProgress' => [],

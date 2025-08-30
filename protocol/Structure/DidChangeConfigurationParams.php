@@ -15,7 +15,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class DidChangeConfigurationParams extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['settings' => []];
+    public const PROPERTIES_DEFINITION = ['settings' => ['required' => true]];
 
     /**
      * The actual changed settings.

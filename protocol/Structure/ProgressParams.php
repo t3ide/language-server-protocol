@@ -12,7 +12,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 
 class ProgressParams extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['token' => [], 'value' => []];
+    public const PROPERTIES_DEFINITION = ['token' => ['required' => true], 'value' => ['required' => true]];
 
     /**
      * The progress token provided by the client or server.

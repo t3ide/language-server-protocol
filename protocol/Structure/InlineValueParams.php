@@ -21,9 +21,18 @@ class InlineValueParams extends LspBaseStructure
         'textDocument' => [
             'types' => [TextDocumentIdentifier::class],
             'iterable' => false,
+            'required' => true,
         ],
-        'range' => ['types' => [Range::class], 'iterable' => false],
-        'context' => ['types' => [InlineValueContext::class], 'iterable' => false],
+        'range' => [
+            'types' => [Range::class],
+            'iterable' => false,
+            'required' => true,
+        ],
+        'context' => [
+            'types' => [InlineValueContext::class],
+            'iterable' => false,
+            'required' => true,
+        ],
         'workDoneToken' => [],
     ];
 

@@ -14,9 +14,17 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class ShowMessageRequestParams extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'type' => ['enum' => MessageType::class, 'iterable' => false],
-        'message' => [],
-        'actions' => ['types' => [MessageActionItem::class], 'iterable' => true],
+        'type' => [
+            'enum' => MessageType::class,
+            'iterable' => false,
+            'required' => true,
+        ],
+        'message' => ['required' => true],
+        'actions' => [
+            'types' => [MessageActionItem::class],
+            'iterable' => true,
+            'required' => false,
+        ],
     ];
 
     /**

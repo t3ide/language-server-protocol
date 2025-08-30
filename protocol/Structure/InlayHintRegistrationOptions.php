@@ -26,6 +26,7 @@ class InlayHintRegistrationOptions extends InlayHintOptions
                 NotebookCellTextDocumentFilter::class,
             ],
             'iterable' => true,
+            'required' => true,
         ],
         'id' => [],
         'resolveProvider' => [],

@@ -21,6 +21,7 @@ class SelectionRangeRegistrationOptions extends SelectionRangeOptions
                 NotebookCellTextDocumentFilter::class,
             ],
             'iterable' => true,
+            'required' => true,
         ],
         'id' => [],
         'workDoneProgress' => [],

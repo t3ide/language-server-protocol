@@ -26,10 +26,12 @@ class InlineCompletionContext extends LspBaseStructure
         'triggerKind' => [
             'enum' => InlineCompletionTriggerKind::class,
             'iterable' => false,
+            'required' => true,
         ],
         'selectedCompletionInfo' => [
             'types' => [SelectedCompletionInfo::class],
             'iterable' => false,
+            'required' => false,
         ],
     ];
 

@@ -22,6 +22,7 @@ class TextDocumentEdit extends LspBaseStructure
         'textDocument' => [
             'types' => [OptionalVersionedTextDocumentIdentifier::class],
             'iterable' => false,
+            'required' => true,
         ],
         'edits' => [
             'types' => [
@@ -30,6 +31,7 @@ class TextDocumentEdit extends LspBaseStructure
                 SnippetTextEdit::class,
             ],
             'iterable' => true,
+            'required' => true,
         ],
     ];
 

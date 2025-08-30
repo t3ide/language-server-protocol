@@ -15,7 +15,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class ExecuteCommandParams extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['command' => [], 'arguments' => [], 'workDoneToken' => []];
+    public const PROPERTIES_DEFINITION = ['command' => ['required' => true], 'arguments' => [], 'workDoneToken' => []];
 
     /**
      * The identifier of the actual command handler.

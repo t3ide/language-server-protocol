@@ -18,9 +18,13 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class AnnotatedTextEdit extends TextEdit
 {
     public const PROPERTIES_DEFINITION = [
-        'annotationId' => [],
-        'range' => ['types' => [Range::class], 'iterable' => false],
-        'newText' => [],
+        'annotationId' => ['required' => true],
+        'range' => [
+            'types' => [Range::class],
+            'iterable' => false,
+            'required' => true,
+        ],
+        'newText' => ['required' => true],
     ];
 
     /**

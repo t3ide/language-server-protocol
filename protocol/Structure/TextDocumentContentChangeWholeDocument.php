@@ -15,7 +15,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class TextDocumentContentChangeWholeDocument extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['text' => []];
+    public const PROPERTIES_DEFINITION = ['text' => ['required' => true]];
 
     /**
      * The new text of the whole document.

@@ -17,8 +17,12 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class FileEvent extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'uri' => [],
-        'type' => ['enum' => FileChangeType::class, 'iterable' => false],
+        'uri' => ['required' => true],
+        'type' => [
+            'enum' => FileChangeType::class,
+            'iterable' => false,
+            'required' => true,
+        ],
     ];
 
     /**

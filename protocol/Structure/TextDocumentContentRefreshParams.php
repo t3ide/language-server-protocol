@@ -21,7 +21,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class TextDocumentContentRefreshParams extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['uri' => []];
+    public const PROPERTIES_DEFINITION = ['uri' => ['required' => true]];
 
     /**
      * The uri of the text document to refresh.

@@ -20,11 +20,13 @@ class DocumentSymbolClientCapabilities extends LspBaseStructure
         'symbolKind' => [
             'types' => [ClientSymbolKindOptions::class],
             'iterable' => false,
+            'required' => false,
         ],
         'hierarchicalDocumentSymbolSupport' => [],
         'tagSupport' => [
             'types' => [ClientSymbolTagOptions::class],
             'iterable' => false,
+            'required' => false,
         ],
         'labelSupport' => [],
     ];

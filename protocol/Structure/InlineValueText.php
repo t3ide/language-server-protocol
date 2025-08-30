@@ -18,8 +18,12 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class InlineValueText extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'range' => ['types' => [Range::class], 'iterable' => false],
-        'text' => [],
+        'range' => [
+            'types' => [Range::class],
+            'iterable' => false,
+            'required' => true,
+        ],
+        'text' => ['required' => true],
     ];
 
     /**

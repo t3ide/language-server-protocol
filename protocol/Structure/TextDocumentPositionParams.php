@@ -20,8 +20,13 @@ class TextDocumentPositionParams extends LspBaseStructure
         'textDocument' => [
             'types' => [TextDocumentIdentifier::class],
             'iterable' => false,
+            'required' => true,
         ],
-        'position' => ['types' => [Position::class], 'iterable' => false],
+        'position' => [
+            'types' => [Position::class],
+            'iterable' => false,
+            'required' => true,
+        ],
     ];
 
     /**

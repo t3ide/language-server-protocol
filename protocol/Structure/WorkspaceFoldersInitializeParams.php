@@ -16,6 +16,7 @@ class WorkspaceFoldersInitializeParams extends LspBaseStructure
         'workspaceFolders' => [
             'types' => [WorkspaceFolder::class],
             'iterable' => true,
+            'required' => false,
         ],
     ];
 

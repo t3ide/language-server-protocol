@@ -34,6 +34,7 @@ class NotebookDocumentSyncOptions extends LspBaseStructure
                 NotebookDocumentFilterWithCells::class,
             ],
             'iterable' => true,
+            'required' => true,
         ],
         'save' => [],
     ];

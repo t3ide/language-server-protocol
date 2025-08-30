@@ -17,7 +17,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class ShowDocumentResult extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['success' => []];
+    public const PROPERTIES_DEFINITION = ['success' => ['required' => true]];
 
     /**
      * A boolean indicating if the show was successful.

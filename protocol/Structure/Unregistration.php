@@ -15,7 +15,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class Unregistration extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['id' => [], 'method' => []];
+    public const PROPERTIES_DEFINITION = ['id' => ['required' => true], 'method' => ['required' => true]];
 
     /**
      * The id used to unregister the request or notification. Usually an id

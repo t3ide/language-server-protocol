@@ -15,7 +15,12 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class Color extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['red' => [], 'green' => [], 'blue' => [], 'alpha' => []];
+    public const PROPERTIES_DEFINITION = [
+        'red' => ['required' => true],
+        'green' => ['required' => true],
+        'blue' => ['required' => true],
+        'alpha' => ['required' => true],
+    ];
 
     /**
      * The red component of this color in the range [0-1].

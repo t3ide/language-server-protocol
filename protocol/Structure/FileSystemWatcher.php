@@ -14,7 +14,11 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class FileSystemWatcher extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'globPattern' => ['types' => [RelativePattern::class], 'iterable' => false],
+        'globPattern' => [
+            'types' => [RelativePattern::class],
+            'iterable' => false,
+            'required' => true,
+        ],
         'kind' => [],
     ];
 

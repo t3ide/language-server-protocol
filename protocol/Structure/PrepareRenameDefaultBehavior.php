@@ -15,7 +15,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class PrepareRenameDefaultBehavior extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['defaultBehavior' => []];
+    public const PROPERTIES_DEFINITION = ['defaultBehavior' => ['required' => true]];
 
     /**
      * @var bool

@@ -25,9 +25,18 @@ class DocumentRangesFormattingParams extends LspBaseStructure
         'textDocument' => [
             'types' => [TextDocumentIdentifier::class],
             'iterable' => false,
+            'required' => true,
         ],
-        'ranges' => ['types' => [Range::class], 'iterable' => true],
-        'options' => ['types' => [FormattingOptions::class], 'iterable' => false],
+        'ranges' => [
+            'types' => [Range::class],
+            'iterable' => true,
+            'required' => true,
+        ],
+        'options' => [
+            'types' => [FormattingOptions::class],
+            'iterable' => false,
+            'required' => true,
+        ],
         'workDoneToken' => [],
     ];
 

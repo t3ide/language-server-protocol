@@ -17,7 +17,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class RegularExpressionsClientCapabilities extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['engine' => [], 'version' => []];
+    public const PROPERTIES_DEFINITION = ['engine' => ['required' => true], 'version' => []];
 
     /**
      * The engine's name.

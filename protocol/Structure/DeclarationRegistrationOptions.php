@@ -21,6 +21,7 @@ class DeclarationRegistrationOptions extends DeclarationOptions
                 NotebookCellTextDocumentFilter::class,
             ],
             'iterable' => true,
+            'required' => true,
         ],
         'id' => [],
         'workDoneProgress' => [],

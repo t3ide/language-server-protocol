@@ -22,14 +22,17 @@ class GeneralClientCapabilities extends LspBaseStructure
         'staleRequestSupport' => [
             'types' => [StaleRequestSupportOptions::class],
             'iterable' => false,
+            'required' => false,
         ],
         'regularExpressions' => [
             'types' => [RegularExpressionsClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
         'markdown' => [
             'types' => [MarkdownClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
         'positionEncodings' => [],
     ];

@@ -19,9 +19,14 @@ class RenameParams extends LspBaseStructure
         'textDocument' => [
             'types' => [TextDocumentIdentifier::class],
             'iterable' => false,
+            'required' => true,
         ],
-        'position' => ['types' => [Position::class], 'iterable' => false],
-        'newName' => [],
+        'position' => [
+            'types' => [Position::class],
+            'iterable' => false,
+            'required' => true,
+        ],
+        'newName' => ['required' => true],
         'workDoneToken' => [],
     ];
 

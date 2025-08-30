@@ -18,7 +18,11 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class LinkedEditingRanges extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'ranges' => ['types' => [Range::class], 'iterable' => true],
+        'ranges' => [
+            'types' => [Range::class],
+            'iterable' => true,
+            'required' => true,
+        ],
         'wordPattern' => [],
     ];
 

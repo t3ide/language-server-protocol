@@ -19,9 +19,13 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class NotebookCellArrayChange extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'start' => [],
-        'deleteCount' => [],
-        'cells' => ['types' => [NotebookCell::class], 'iterable' => true],
+        'start' => ['required' => true],
+        'deleteCount' => ['required' => true],
+        'cells' => [
+            'types' => [NotebookCell::class],
+            'iterable' => true,
+            'required' => false,
+        ],
     ];
 
     /**

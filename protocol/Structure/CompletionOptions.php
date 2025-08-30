@@ -22,6 +22,7 @@ class CompletionOptions extends LspBaseStructure
         'completionItem' => [
             'types' => [ServerCompletionItemOptions::class],
             'iterable' => false,
+            'required' => false,
         ],
         'workDoneProgress' => [],
     ];

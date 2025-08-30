@@ -18,11 +18,16 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class SignatureInformation extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'label' => [],
-        'documentation' => ['types' => [MarkupContent::class], 'iterable' => false],
+        'label' => ['required' => true],
+        'documentation' => [
+            'types' => [MarkupContent::class],
+            'iterable' => false,
+            'required' => false,
+        ],
         'parameters' => [
             'types' => [ParameterInformation::class],
             'iterable' => true,
+            'required' => false,
         ],
         'activeParameter' => [],
     ];

@@ -16,7 +16,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class ClientCodeActionKindOptions extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['valueSet' => []];
+    public const PROPERTIES_DEFINITION = ['valueSet' => ['required' => true]];
 
     /**
      * The code action kind values the client supports. When this

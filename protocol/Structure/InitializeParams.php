@@ -14,21 +14,31 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class InitializeParams extends WorkspaceFoldersInitializeParams
 {
     public const PROPERTIES_DEFINITION = [
-        'processId' => [],
-        'rootUri' => [],
+        'processId' => ['required' => true],
+        'rootUri' => ['required' => true],
         'capabilities' => [
             'types' => [ClientCapabilities::class],
             'iterable' => false,
+            'required' => true,
         ],
-        'clientInfo' => ['types' => [ClientInfo::class], 'iterable' => false],
+        'clientInfo' => [
+            'types' => [ClientInfo::class],
+            'iterable' => false,
+            'required' => false,
+        ],
         'locale' => [],
         'rootPath' => [],
         'initializationOptions' => [],
-        'trace' => ['enum' => TraceValue::class, 'iterable' => false],
+        'trace' => [
+            'enum' => TraceValue::class,
+            'iterable' => false,
+            'required' => false,
+        ],
         'workDoneToken' => [],
         'workspaceFolders' => [
             'types' => [WorkspaceFolder::class],
             'iterable' => true,
+            'required' => false,
         ],
     ];
 

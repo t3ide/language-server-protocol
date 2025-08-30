@@ -20,56 +20,69 @@ class WorkspaceClientCapabilities extends LspBaseStructure
         'workspaceEdit' => [
             'types' => [WorkspaceEditClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
         'didChangeConfiguration' => [
             'types' => [DidChangeConfigurationClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
         'didChangeWatchedFiles' => [
             'types' => [DidChangeWatchedFilesClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
         'symbol' => [
             'types' => [WorkspaceSymbolClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
         'executeCommand' => [
             'types' => [ExecuteCommandClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
         'workspaceFolders' => [],
         'configuration' => [],
         'semanticTokens' => [
             'types' => [SemanticTokensWorkspaceClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
         'codeLens' => [
             'types' => [CodeLensWorkspaceClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
         'fileOperations' => [
             'types' => [FileOperationClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
         'inlineValue' => [
             'types' => [InlineValueWorkspaceClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
         'inlayHint' => [
             'types' => [InlayHintWorkspaceClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
         'diagnostics' => [
             'types' => [DiagnosticWorkspaceClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
         'foldingRange' => [
             'types' => [FoldingRangeWorkspaceClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
         'textDocumentContent' => [
             'types' => [TextDocumentContentClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
     ];
 

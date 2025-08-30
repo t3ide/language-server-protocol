@@ -26,6 +26,7 @@ class NotebookCellTextDocumentFilter extends LspBaseStructure
                 NotebookDocumentFilterPattern::class,
             ],
             'iterable' => false,
+            'required' => true,
         ],
         'language' => [],
     ];

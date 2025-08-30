@@ -15,7 +15,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class WorkspaceFolder extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['uri' => [], 'name' => []];
+    public const PROPERTIES_DEFINITION = ['uri' => ['required' => true], 'name' => ['required' => true]];
 
     /**
      * The associated URI for this workspace folder.

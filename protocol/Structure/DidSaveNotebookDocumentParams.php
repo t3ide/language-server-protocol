@@ -21,6 +21,7 @@ class DidSaveNotebookDocumentParams extends LspBaseStructure
         'notebookDocument' => [
             'types' => [NotebookDocumentIdentifier::class],
             'iterable' => false,
+            'required' => true,
         ],
     ];
 

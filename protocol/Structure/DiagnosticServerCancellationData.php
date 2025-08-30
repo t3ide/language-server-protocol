@@ -17,7 +17,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class DiagnosticServerCancellationData extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['retriggerRequest' => []];
+    public const PROPERTIES_DEFINITION = ['retriggerRequest' => ['required' => true]];
 
     /**
      * @var bool

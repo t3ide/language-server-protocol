@@ -18,9 +18,13 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class TextDocumentFilterScheme extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'scheme' => [],
+        'scheme' => ['required' => true],
         'language' => [],
-        'pattern' => ['types' => [RelativePattern::class], 'iterable' => false],
+        'pattern' => [
+            'types' => [RelativePattern::class],
+            'iterable' => false,
+            'required' => false,
+        ],
     ];
 
     /**

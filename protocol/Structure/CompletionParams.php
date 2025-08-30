@@ -19,9 +19,18 @@ class CompletionParams extends TextDocumentPositionParams
         'textDocument' => [
             'types' => [TextDocumentIdentifier::class],
             'iterable' => false,
+            'required' => true,
         ],
-        'position' => ['types' => [Position::class], 'iterable' => false],
-        'context' => ['types' => [CompletionContext::class], 'iterable' => false],
+        'position' => [
+            'types' => [Position::class],
+            'iterable' => false,
+            'required' => true,
+        ],
+        'context' => [
+            'types' => [CompletionContext::class],
+            'iterable' => false,
+            'required' => false,
+        ],
         'workDoneToken' => [],
         'partialResultToken' => [],
     ];

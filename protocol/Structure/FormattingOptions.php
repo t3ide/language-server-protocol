@@ -16,8 +16,8 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class FormattingOptions extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'tabSize' => [],
-        'insertSpaces' => [],
+        'tabSize' => ['required' => true],
+        'insertSpaces' => ['required' => true],
         'trimTrailingWhitespace' => [],
         'insertFinalNewline' => [],
         'trimFinalNewlines' => [],

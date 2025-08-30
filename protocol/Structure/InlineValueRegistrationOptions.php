@@ -26,6 +26,7 @@ class InlineValueRegistrationOptions extends InlineValueOptions
                 NotebookCellTextDocumentFilter::class,
             ],
             'iterable' => true,
+            'required' => true,
         ],
         'id' => [],
         'workDoneProgress' => [],

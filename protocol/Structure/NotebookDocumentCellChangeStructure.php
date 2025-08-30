@@ -21,11 +21,17 @@ class NotebookDocumentCellChangeStructure extends LspBaseStructure
         'array' => [
             'types' => [NotebookCellArrayChange::class],
             'iterable' => false,
+            'required' => true,
         ],
-        'didOpen' => ['types' => [TextDocumentItem::class], 'iterable' => true],
+        'didOpen' => [
+            'types' => [TextDocumentItem::class],
+            'iterable' => true,
+            'required' => false,
+        ],
         'didClose' => [
             'types' => [TextDocumentIdentifier::class],
             'iterable' => true,
+            'required' => false,
         ],
     ];
 

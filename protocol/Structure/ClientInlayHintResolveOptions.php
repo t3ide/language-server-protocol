@@ -15,7 +15,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class ClientInlayHintResolveOptions extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['properties' => []];
+    public const PROPERTIES_DEFINITION = ['properties' => ['required' => true]];
 
     /**
      * The properties that a client can resolve lazily.

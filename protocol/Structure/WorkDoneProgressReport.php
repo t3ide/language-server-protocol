@@ -12,7 +12,12 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 
 class WorkDoneProgressReport extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['kind' => [], 'cancellable' => [], 'message' => [], 'percentage' => []];
+    public const PROPERTIES_DEFINITION = [
+        'kind' => ['required' => true],
+        'cancellable' => [],
+        'message' => [],
+        'percentage' => [],
+    ];
 
     /**
      * @var 'report'

@@ -25,11 +25,13 @@ class CodeActionRegistrationOptions extends TextDocumentRegistrationOptions
                 NotebookCellTextDocumentFilter::class,
             ],
             'iterable' => true,
+            'required' => true,
         ],
         'codeActionKinds' => [],
         'documentation' => [
             'types' => [CodeActionKindDocumentation::class],
             'iterable' => true,
+            'required' => false,
         ],
         'resolveProvider' => [],
         'workDoneProgress' => [],

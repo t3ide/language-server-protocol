@@ -19,9 +19,18 @@ class CodeActionParams extends LspBaseStructure
         'textDocument' => [
             'types' => [TextDocumentIdentifier::class],
             'iterable' => false,
+            'required' => true,
         ],
-        'range' => ['types' => [Range::class], 'iterable' => false],
-        'context' => ['types' => [CodeActionContext::class], 'iterable' => false],
+        'range' => [
+            'types' => [Range::class],
+            'iterable' => false,
+            'required' => true,
+        ],
+        'context' => [
+            'types' => [CodeActionContext::class],
+            'iterable' => false,
+            'required' => true,
+        ],
         'workDoneToken' => [],
         'partialResultToken' => [],
     ];

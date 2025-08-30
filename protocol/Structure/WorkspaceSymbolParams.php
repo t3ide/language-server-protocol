@@ -15,7 +15,11 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class WorkspaceSymbolParams extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['query' => [], 'workDoneToken' => [], 'partialResultToken' => []];
+    public const PROPERTIES_DEFINITION = [
+        'query' => ['required' => true],
+        'workDoneToken' => [],
+        'partialResultToken' => [],
+    ];
 
     /**
      * A query string to filter symbols by. Clients may send an empty

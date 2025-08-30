@@ -24,6 +24,7 @@ class DocumentLinkRegistrationOptions extends TextDocumentRegistrationOptions
                 NotebookCellTextDocumentFilter::class,
             ],
             'iterable' => true,
+            'required' => true,
         ],
         'resolveProvider' => [],
         'workDoneProgress' => [],

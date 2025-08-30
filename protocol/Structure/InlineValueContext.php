@@ -16,8 +16,12 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class InlineValueContext extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'frameId' => [],
-        'stoppedLocation' => ['types' => [Range::class], 'iterable' => false],
+        'frameId' => ['required' => true],
+        'stoppedLocation' => [
+            'types' => [Range::class],
+            'iterable' => false,
+            'required' => true,
+        ],
     ];
 
     /**

@@ -19,8 +19,16 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class DocumentHighlight extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'range' => ['types' => [Range::class], 'iterable' => false],
-        'kind' => ['enum' => DocumentHighlightKind::class, 'iterable' => false],
+        'range' => [
+            'types' => [Range::class],
+            'iterable' => false,
+            'required' => true,
+        ],
+        'kind' => [
+            'enum' => DocumentHighlightKind::class,
+            'iterable' => false,
+            'required' => false,
+        ],
     ];
 
     /**

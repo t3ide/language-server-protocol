@@ -24,6 +24,7 @@ class TextDocumentSaveRegistrationOptions extends TextDocumentRegistrationOption
                 NotebookCellTextDocumentFilter::class,
             ],
             'iterable' => true,
+            'required' => true,
         ],
         'includeText' => [],
     ];

@@ -24,6 +24,7 @@ class DocumentFormattingRegistrationOptions extends TextDocumentRegistrationOpti
                 NotebookCellTextDocumentFilter::class,
             ],
             'iterable' => true,
+            'required' => true,
         ],
         'workDoneProgress' => [],
     ];

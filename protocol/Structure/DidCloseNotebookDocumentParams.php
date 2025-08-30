@@ -21,10 +21,12 @@ class DidCloseNotebookDocumentParams extends LspBaseStructure
         'notebookDocument' => [
             'types' => [NotebookDocumentIdentifier::class],
             'iterable' => false,
+            'required' => true,
         ],
         'cellTextDocuments' => [
             'types' => [TextDocumentIdentifier::class],
             'iterable' => true,
+            'required' => true,
         ],
     ];
 

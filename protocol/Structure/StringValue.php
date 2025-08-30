@@ -27,7 +27,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class StringValue extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['kind' => [], 'value' => []];
+    public const PROPERTIES_DEFINITION = ['kind' => ['required' => true], 'value' => ['required' => true]];
 
     /**
      * The kind of string value.

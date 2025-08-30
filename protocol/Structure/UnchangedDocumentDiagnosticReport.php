@@ -18,7 +18,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class UnchangedDocumentDiagnosticReport extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['kind' => [], 'resultId' => []];
+    public const PROPERTIES_DEFINITION = ['kind' => ['required' => true], 'resultId' => ['required' => true]];
 
     /**
      * A document diagnostic report indicating

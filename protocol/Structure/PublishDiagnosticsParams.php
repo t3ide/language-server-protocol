@@ -16,8 +16,12 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class PublishDiagnosticsParams extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'uri' => [],
-        'diagnostics' => ['types' => [Diagnostic::class], 'iterable' => true],
+        'uri' => ['required' => true],
+        'diagnostics' => [
+            'types' => [Diagnostic::class],
+            'iterable' => true,
+            'required' => true,
+        ],
         'version' => [],
     ];
 

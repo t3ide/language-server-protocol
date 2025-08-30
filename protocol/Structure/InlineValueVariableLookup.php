@@ -20,8 +20,12 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class InlineValueVariableLookup extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'range' => ['types' => [Range::class], 'iterable' => false],
-        'caseSensitiveLookup' => [],
+        'range' => [
+            'types' => [Range::class],
+            'iterable' => false,
+            'required' => true,
+        ],
+        'caseSensitiveLookup' => ['required' => true],
         'variableName' => [],
     ];
 

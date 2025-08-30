@@ -15,10 +15,18 @@ class TextDocumentSyncOptions extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
         'openClose' => [],
-        'change' => ['enum' => TextDocumentSyncKind::class, 'iterable' => false],
+        'change' => [
+            'enum' => TextDocumentSyncKind::class,
+            'iterable' => false,
+            'required' => false,
+        ],
         'willSave' => [],
         'willSaveWaitUntil' => [],
-        'save' => ['types' => [SaveOptions::class], 'iterable' => false],
+        'save' => [
+            'types' => [SaveOptions::class],
+            'iterable' => false,
+            'required' => false,
+        ],
     ];
 
     /**

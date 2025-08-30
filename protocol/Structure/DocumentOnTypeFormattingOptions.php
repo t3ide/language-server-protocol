@@ -15,7 +15,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class DocumentOnTypeFormattingOptions extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['firstTriggerCharacter' => [], 'moreTriggerCharacter' => []];
+    public const PROPERTIES_DEFINITION = ['firstTriggerCharacter' => ['required' => true], 'moreTriggerCharacter' => []];
 
     /**
      * A character on which formatting should be triggered, like `{`.

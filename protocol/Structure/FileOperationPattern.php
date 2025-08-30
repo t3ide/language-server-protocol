@@ -20,14 +20,16 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class FileOperationPattern extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'glob' => [],
+        'glob' => ['required' => true],
         'matches' => [
             'enum' => FileOperationPatternKind::class,
             'iterable' => false,
+            'required' => false,
         ],
         'options' => [
             'types' => [FileOperationPatternOptions::class],
             'iterable' => false,
+            'required' => false,
         ],
     ];
 

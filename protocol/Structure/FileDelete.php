@@ -17,7 +17,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class FileDelete extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['uri' => []];
+    public const PROPERTIES_DEFINITION = ['uri' => ['required' => true]];
 
     /**
      * A file:// URI for the location of the file/folder being deleted.

@@ -12,7 +12,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 
 class LogTraceParams extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['message' => [], 'verbose' => []];
+    public const PROPERTIES_DEFINITION = ['message' => ['required' => true], 'verbose' => []];
 
     /**
      * @var string

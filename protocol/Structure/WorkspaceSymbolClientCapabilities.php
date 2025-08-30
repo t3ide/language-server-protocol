@@ -20,14 +20,17 @@ class WorkspaceSymbolClientCapabilities extends LspBaseStructure
         'symbolKind' => [
             'types' => [ClientSymbolKindOptions::class],
             'iterable' => false,
+            'required' => false,
         ],
         'tagSupport' => [
             'types' => [ClientSymbolTagOptions::class],
             'iterable' => false,
+            'required' => false,
         ],
         'resolveSupport' => [
             'types' => [ClientSymbolResolveOptions::class],
             'iterable' => false,
+            'required' => false,
         ],
     ];
 

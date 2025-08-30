@@ -22,6 +22,7 @@ class FileOperationFilter extends LspBaseStructure
         'pattern' => [
             'types' => [FileOperationPattern::class],
             'iterable' => false,
+            'required' => true,
         ],
         'scheme' => [],
     ];

@@ -23,12 +23,17 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class NotebookCell extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'kind' => ['enum' => NotebookCellKind::class, 'iterable' => false],
-        'document' => [],
+        'kind' => [
+            'enum' => NotebookCellKind::class,
+            'iterable' => false,
+            'required' => true,
+        ],
+        'document' => ['required' => true],
         'metadata' => [],
         'executionSummary' => [
             'types' => [ExecutionSummary::class],
             'iterable' => false,
+            'required' => false,
         ],
     ];
 

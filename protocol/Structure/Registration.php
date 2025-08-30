@@ -15,7 +15,11 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class Registration extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['id' => [], 'method' => [], 'registerOptions' => []];
+    public const PROPERTIES_DEFINITION = [
+        'id' => ['required' => true],
+        'method' => ['required' => true],
+        'registerOptions' => [],
+    ];
 
     /**
      * The id used to register the request. The id can be used to deregister

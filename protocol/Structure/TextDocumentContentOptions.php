@@ -21,7 +21,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class TextDocumentContentOptions extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['schemes' => []];
+    public const PROPERTIES_DEFINITION = ['schemes' => ['required' => true]];
 
     /**
      * The schemes for which the server provides content.

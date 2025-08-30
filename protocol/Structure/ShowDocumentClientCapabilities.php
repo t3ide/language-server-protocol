@@ -17,7 +17,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class ShowDocumentClientCapabilities extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['support' => []];
+    public const PROPERTIES_DEFINITION = ['support' => ['required' => true]];
 
     /**
      * The client has support for the showDocument

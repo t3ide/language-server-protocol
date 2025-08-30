@@ -21,14 +21,30 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class DocumentSymbol extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'name' => [],
-        'kind' => ['enum' => SymbolKind::class, 'iterable' => false],
-        'range' => ['types' => [Range::class], 'iterable' => false],
-        'selectionRange' => ['types' => [Range::class], 'iterable' => false],
+        'name' => ['required' => true],
+        'kind' => [
+            'enum' => SymbolKind::class,
+            'iterable' => false,
+            'required' => true,
+        ],
+        'range' => [
+            'types' => [Range::class],
+            'iterable' => false,
+            'required' => true,
+        ],
+        'selectionRange' => [
+            'types' => [Range::class],
+            'iterable' => false,
+            'required' => true,
+        ],
         'detail' => [],
         'tags' => [],
         'deprecated' => [],
-        'children' => ['types' => [self::class], 'iterable' => true],
+        'children' => [
+            'types' => [self::class],
+            'iterable' => true,
+            'required' => false,
+        ],
     ];
 
     /**

@@ -21,10 +21,12 @@ class DidChangeNotebookDocumentParams extends LspBaseStructure
         'notebookDocument' => [
             'types' => [VersionedNotebookDocumentIdentifier::class],
             'iterable' => false,
+            'required' => true,
         ],
         'change' => [
             'types' => [NotebookDocumentChangeEvent::class],
             'iterable' => false,
+            'required' => true,
         ],
     ];
 

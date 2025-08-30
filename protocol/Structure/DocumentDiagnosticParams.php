@@ -21,6 +21,7 @@ class DocumentDiagnosticParams extends LspBaseStructure
         'textDocument' => [
             'types' => [TextDocumentIdentifier::class],
             'iterable' => false,
+            'required' => true,
         ],
         'identifier' => [],
         'previousResultId' => [],

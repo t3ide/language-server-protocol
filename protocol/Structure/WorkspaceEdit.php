@@ -27,7 +27,11 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class WorkspaceEdit extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'changes' => ['types' => [TextEdit::class], 'iterable' => true],
+        'changes' => [
+            'types' => [TextEdit::class],
+            'iterable' => true,
+            'required' => false,
+        ],
         'documentChanges' => [
             'types' => [
                 TextDocumentEdit::class,
@@ -36,10 +40,12 @@ class WorkspaceEdit extends LspBaseStructure
                 DeleteFile::class,
             ],
             'iterable' => true,
+            'required' => false,
         ],
         'changeAnnotations' => [
             'types' => [ChangeAnnotation::class],
             'iterable' => true,
+            'required' => false,
         ],
     ];
 

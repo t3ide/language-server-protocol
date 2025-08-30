@@ -15,7 +15,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class SemanticTokensLegend extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['tokenTypes' => [], 'tokenModifiers' => []];
+    public const PROPERTIES_DEFINITION = ['tokenTypes' => ['required' => true], 'tokenModifiers' => ['required' => true]];
 
     /**
      * The token types a server uses.

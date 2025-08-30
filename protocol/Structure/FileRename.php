@@ -17,7 +17,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class FileRename extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['oldUri' => [], 'newUri' => []];
+    public const PROPERTIES_DEFINITION = ['oldUri' => ['required' => true], 'newUri' => ['required' => true]];
 
     /**
      * A file:// URI for the original location of the file/folder being renamed.

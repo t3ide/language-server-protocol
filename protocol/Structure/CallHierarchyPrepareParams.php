@@ -21,8 +21,13 @@ class CallHierarchyPrepareParams extends TextDocumentPositionParams
         'textDocument' => [
             'types' => [TextDocumentIdentifier::class],
             'iterable' => false,
+            'required' => true,
         ],
-        'position' => ['types' => [Position::class], 'iterable' => false],
+        'position' => [
+            'types' => [Position::class],
+            'iterable' => false,
+            'required' => true,
+        ],
         'workDoneToken' => [],
     ];
 

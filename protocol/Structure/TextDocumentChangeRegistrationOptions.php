@@ -20,6 +20,7 @@ class TextDocumentChangeRegistrationOptions extends TextDocumentRegistrationOpti
         'syncKind' => [
             'enum' => TextDocumentSyncKind::class,
             'iterable' => false,
+            'required' => true,
         ],
         'documentSelector' => [
             'types' => [
@@ -29,6 +30,7 @@ class TextDocumentChangeRegistrationOptions extends TextDocumentRegistrationOpti
                 NotebookCellTextDocumentFilter::class,
             ],
             'iterable' => true,
+            'required' => true,
         ],
     ];
 

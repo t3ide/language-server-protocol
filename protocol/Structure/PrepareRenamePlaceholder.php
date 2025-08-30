@@ -16,8 +16,12 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class PrepareRenamePlaceholder extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'range' => ['types' => [Range::class], 'iterable' => false],
-        'placeholder' => [],
+        'range' => [
+            'types' => [Range::class],
+            'iterable' => false,
+            'required' => true,
+        ],
+        'placeholder' => ['required' => true],
     ];
 
     /**

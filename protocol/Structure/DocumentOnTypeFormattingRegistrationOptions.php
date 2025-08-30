@@ -24,8 +24,9 @@ class DocumentOnTypeFormattingRegistrationOptions extends TextDocumentRegistrati
                 NotebookCellTextDocumentFilter::class,
             ],
             'iterable' => true,
+            'required' => true,
         ],
-        'firstTriggerCharacter' => [],
+        'firstTriggerCharacter' => ['required' => true],
         'moreTriggerCharacter' => [],
     ];
 

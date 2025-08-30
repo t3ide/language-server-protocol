@@ -17,15 +17,21 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class CompletionList extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'isIncomplete' => [],
-        'items' => ['types' => [CompletionItem::class], 'iterable' => true],
+        'isIncomplete' => ['required' => true],
+        'items' => [
+            'types' => [CompletionItem::class],
+            'iterable' => true,
+            'required' => true,
+        ],
         'itemDefaults' => [
             'types' => [CompletionItemDefaults::class],
             'iterable' => false,
+            'required' => false,
         ],
         'applyKind' => [
             'types' => [CompletionItemApplyKinds::class],
             'iterable' => false,
+            'required' => false,
         ],
     ];
 

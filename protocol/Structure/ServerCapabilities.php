@@ -23,6 +23,7 @@ class ServerCapabilities extends LspBaseStructure
         'textDocumentSync' => [
             'types' => [TextDocumentSyncOptions::class],
             'iterable' => false,
+            'required' => false,
         ],
         'notebookDocumentSync' => [
             'types' => [
@@ -30,15 +31,22 @@ class ServerCapabilities extends LspBaseStructure
                 NotebookDocumentSyncRegistrationOptions::class,
             ],
             'iterable' => false,
+            'required' => false,
         ],
         'completionProvider' => [
             'types' => [CompletionOptions::class],
             'iterable' => false,
+            'required' => false,
         ],
-        'hoverProvider' => ['types' => [HoverOptions::class], 'iterable' => false],
+        'hoverProvider' => [
+            'types' => [HoverOptions::class],
+            'iterable' => false,
+            'required' => false,
+        ],
         'signatureHelpProvider' => [
             'types' => [SignatureHelpOptions::class],
             'iterable' => false,
+            'required' => false,
         ],
         'declarationProvider' => [
             'types' => [
@@ -46,10 +54,12 @@ class ServerCapabilities extends LspBaseStructure
                 DeclarationRegistrationOptions::class,
             ],
             'iterable' => false,
+            'required' => false,
         ],
         'definitionProvider' => [
             'types' => [DefinitionOptions::class],
             'iterable' => false,
+            'required' => false,
         ],
         'typeDefinitionProvider' => [
             'types' => [
@@ -57,6 +67,7 @@ class ServerCapabilities extends LspBaseStructure
                 TypeDefinitionRegistrationOptions::class,
             ],
             'iterable' => false,
+            'required' => false,
         ],
         'implementationProvider' => [
             'types' => [
@@ -64,30 +75,37 @@ class ServerCapabilities extends LspBaseStructure
                 ImplementationRegistrationOptions::class,
             ],
             'iterable' => false,
+            'required' => false,
         ],
         'referencesProvider' => [
             'types' => [ReferenceOptions::class],
             'iterable' => false,
+            'required' => false,
         ],
         'documentHighlightProvider' => [
             'types' => [DocumentHighlightOptions::class],
             'iterable' => false,
+            'required' => false,
         ],
         'documentSymbolProvider' => [
             'types' => [DocumentSymbolOptions::class],
             'iterable' => false,
+            'required' => false,
         ],
         'codeActionProvider' => [
             'types' => [CodeActionOptions::class],
             'iterable' => false,
+            'required' => false,
         ],
         'codeLensProvider' => [
             'types' => [CodeLensOptions::class],
             'iterable' => false,
+            'required' => false,
         ],
         'documentLinkProvider' => [
             'types' => [DocumentLinkOptions::class],
             'iterable' => false,
+            'required' => false,
         ],
         'colorProvider' => [
             'types' => [
@@ -95,26 +113,32 @@ class ServerCapabilities extends LspBaseStructure
                 DocumentColorRegistrationOptions::class,
             ],
             'iterable' => false,
+            'required' => false,
         ],
         'workspaceSymbolProvider' => [
             'types' => [WorkspaceSymbolOptions::class],
             'iterable' => false,
+            'required' => false,
         ],
         'documentFormattingProvider' => [
             'types' => [DocumentFormattingOptions::class],
             'iterable' => false,
+            'required' => false,
         ],
         'documentRangeFormattingProvider' => [
             'types' => [DocumentRangeFormattingOptions::class],
             'iterable' => false,
+            'required' => false,
         ],
         'documentOnTypeFormattingProvider' => [
             'types' => [DocumentOnTypeFormattingOptions::class],
             'iterable' => false,
+            'required' => false,
         ],
         'renameProvider' => [
             'types' => [RenameOptions::class],
             'iterable' => false,
+            'required' => false,
         ],
         'foldingRangeProvider' => [
             'types' => [
@@ -122,6 +146,7 @@ class ServerCapabilities extends LspBaseStructure
                 FoldingRangeRegistrationOptions::class,
             ],
             'iterable' => false,
+            'required' => false,
         ],
         'selectionRangeProvider' => [
             'types' => [
@@ -129,10 +154,12 @@ class ServerCapabilities extends LspBaseStructure
                 SelectionRangeRegistrationOptions::class,
             ],
             'iterable' => false,
+            'required' => false,
         ],
         'executeCommandProvider' => [
             'types' => [ExecuteCommandOptions::class],
             'iterable' => false,
+            'required' => false,
         ],
         'callHierarchyProvider' => [
             'types' => [
@@ -140,6 +167,7 @@ class ServerCapabilities extends LspBaseStructure
                 CallHierarchyRegistrationOptions::class,
             ],
             'iterable' => false,
+            'required' => false,
         ],
         'linkedEditingRangeProvider' => [
             'types' => [
@@ -147,6 +175,7 @@ class ServerCapabilities extends LspBaseStructure
                 LinkedEditingRangeRegistrationOptions::class,
             ],
             'iterable' => false,
+            'required' => false,
         ],
         'semanticTokensProvider' => [
             'types' => [
@@ -154,6 +183,7 @@ class ServerCapabilities extends LspBaseStructure
                 SemanticTokensRegistrationOptions::class,
             ],
             'iterable' => false,
+            'required' => false,
         ],
         'monikerProvider' => [
             'types' => [
@@ -161,6 +191,7 @@ class ServerCapabilities extends LspBaseStructure
                 MonikerRegistrationOptions::class,
             ],
             'iterable' => false,
+            'required' => false,
         ],
         'typeHierarchyProvider' => [
             'types' => [
@@ -168,6 +199,7 @@ class ServerCapabilities extends LspBaseStructure
                 TypeHierarchyRegistrationOptions::class,
             ],
             'iterable' => false,
+            'required' => false,
         ],
         'inlineValueProvider' => [
             'types' => [
@@ -175,6 +207,7 @@ class ServerCapabilities extends LspBaseStructure
                 InlineValueRegistrationOptions::class,
             ],
             'iterable' => false,
+            'required' => false,
         ],
         'inlayHintProvider' => [
             'types' => [
@@ -182,6 +215,7 @@ class ServerCapabilities extends LspBaseStructure
                 InlayHintRegistrationOptions::class,
             ],
             'iterable' => false,
+            'required' => false,
         ],
         'diagnosticProvider' => [
             'types' => [
@@ -189,12 +223,18 @@ class ServerCapabilities extends LspBaseStructure
                 DiagnosticRegistrationOptions::class,
             ],
             'iterable' => false,
+            'required' => false,
         ],
         'inlineCompletionProvider' => [
             'types' => [InlineCompletionOptions::class],
             'iterable' => false,
+            'required' => false,
         ],
-        'workspace' => ['types' => [WorkspaceOptions::class], 'iterable' => false],
+        'workspace' => [
+            'types' => [WorkspaceOptions::class],
+            'iterable' => false,
+            'required' => false,
+        ],
         'experimental' => [],
     ];
 

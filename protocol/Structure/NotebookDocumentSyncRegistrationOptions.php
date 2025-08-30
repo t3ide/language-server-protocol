@@ -24,6 +24,7 @@ class NotebookDocumentSyncRegistrationOptions extends NotebookDocumentSyncOption
                 NotebookDocumentFilterWithCells::class,
             ],
             'iterable' => true,
+            'required' => true,
         ],
         'id' => [],
         'save' => [],

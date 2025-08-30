@@ -16,7 +16,11 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class DidChangeWatchedFilesParams extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'changes' => ['types' => [FileEvent::class], 'iterable' => true],
+        'changes' => [
+            'types' => [FileEvent::class],
+            'iterable' => true,
+            'required' => true,
+        ],
     ];
 
     /**

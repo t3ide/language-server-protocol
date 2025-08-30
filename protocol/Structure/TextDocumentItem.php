@@ -17,7 +17,12 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class TextDocumentItem extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['uri' => [], 'languageId' => [], 'version' => [], 'text' => []];
+    public const PROPERTIES_DEFINITION = [
+        'uri' => ['required' => true],
+        'languageId' => ['required' => true],
+        'version' => ['required' => true],
+        'text' => ['required' => true],
+    ];
 
     /**
      * The text document's uri.

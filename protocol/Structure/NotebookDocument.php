@@ -18,10 +18,14 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class NotebookDocument extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'uri' => [],
-        'notebookType' => [],
-        'version' => [],
-        'cells' => ['types' => [NotebookCell::class], 'iterable' => true],
+        'uri' => ['required' => true],
+        'notebookType' => ['required' => true],
+        'version' => ['required' => true],
+        'cells' => [
+            'types' => [NotebookCell::class],
+            'iterable' => true,
+            'required' => true,
+        ],
         'metadata' => [],
     ];
 

@@ -18,7 +18,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class ClientInfo extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['name' => [], 'version' => []];
+    public const PROPERTIES_DEFINITION = ['name' => ['required' => true], 'version' => []];
 
     /**
      * The name of the client as defined by the client.

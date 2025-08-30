@@ -38,8 +38,12 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class MarkupContent extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'kind' => ['enum' => MarkupKind::class, 'iterable' => false],
-        'value' => [],
+        'kind' => [
+            'enum' => MarkupKind::class,
+            'iterable' => false,
+            'required' => true,
+        ],
+        'value' => ['required' => true],
     ];
 
     /**

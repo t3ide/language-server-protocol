@@ -17,7 +17,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class ChangeAnnotation extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['label' => [], 'needsConfirmation' => [], 'description' => []];
+    public const PROPERTIES_DEFINITION = ['label' => ['required' => true], 'needsConfirmation' => [], 'description' => []];
 
     /**
      * A human-readable string describing the actual change. The string

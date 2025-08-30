@@ -22,6 +22,7 @@ class InlayHintClientCapabilities extends LspBaseStructure
         'resolveSupport' => [
             'types' => [ClientInlayHintResolveOptions::class],
             'iterable' => false,
+            'required' => false,
         ],
     ];
 

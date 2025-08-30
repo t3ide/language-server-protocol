@@ -20,6 +20,7 @@ class CodeActionClientCapabilities extends LspBaseStructure
         'codeActionLiteralSupport' => [
             'types' => [ClientCodeActionLiteralOptions::class],
             'iterable' => false,
+            'required' => false,
         ],
         'isPreferredSupport' => [],
         'disabledSupport' => [],
@@ -27,12 +28,14 @@ class CodeActionClientCapabilities extends LspBaseStructure
         'resolveSupport' => [
             'types' => [ClientCodeActionResolveOptions::class],
             'iterable' => false,
+            'required' => false,
         ],
         'honorsChangeAnnotations' => [],
         'documentationSupport' => [],
         'tagSupport' => [
             'types' => [CodeActionTagOptions::class],
             'iterable' => false,
+            'required' => false,
         ],
     ];
 

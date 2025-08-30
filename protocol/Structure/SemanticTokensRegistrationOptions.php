@@ -24,13 +24,19 @@ class SemanticTokensRegistrationOptions extends TextDocumentRegistrationOptions
                 NotebookCellTextDocumentFilter::class,
             ],
             'iterable' => true,
+            'required' => true,
         ],
-        'legend' => ['types' => [SemanticTokensLegend::class], 'iterable' => false],
+        'legend' => [
+            'types' => [SemanticTokensLegend::class],
+            'iterable' => false,
+            'required' => true,
+        ],
         'id' => [],
         'range' => [],
         'full' => [
             'types' => [SemanticTokensFullDelta::class],
             'iterable' => false,
+            'required' => false,
         ],
         'workDoneProgress' => [],
     ];

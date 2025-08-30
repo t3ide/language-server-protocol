@@ -21,6 +21,7 @@ class WorkspaceDiagnosticParams extends LspBaseStructure
         'previousResultIds' => [
             'types' => [PreviousResultId::class],
             'iterable' => true,
+            'required' => true,
         ],
         'identifier' => [],
         'workDoneToken' => [],

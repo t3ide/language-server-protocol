@@ -23,8 +23,13 @@ class Hover extends LspBaseStructure
                 MarkedStringWithLanguage::class,
             ],
             'iterable' => false,
+            'required' => true,
         ],
-        'range' => ['types' => [Range::class], 'iterable' => false],
+        'range' => [
+            'types' => [Range::class],
+            'iterable' => false,
+            'required' => false,
+        ],
     ];
 
     /**

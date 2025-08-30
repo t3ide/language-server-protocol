@@ -21,6 +21,7 @@ class CodeActionOptions extends LspBaseStructure
         'documentation' => [
             'types' => [CodeActionKindDocumentation::class],
             'iterable' => true,
+            'required' => false,
         ],
         'resolveProvider' => [],
         'workDoneProgress' => [],

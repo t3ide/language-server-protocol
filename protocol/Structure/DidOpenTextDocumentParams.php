@@ -19,6 +19,7 @@ class DidOpenTextDocumentParams extends LspBaseStructure
         'textDocument' => [
             'types' => [TextDocumentItem::class],
             'iterable' => false,
+            'required' => true,
         ],
     ];
 

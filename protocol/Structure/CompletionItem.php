@@ -21,15 +21,24 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class CompletionItem extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'label' => [],
+        'label' => ['required' => true],
         'labelDetails' => [
             'types' => [CompletionItemLabelDetails::class],
             'iterable' => false,
+            'required' => false,
         ],
-        'kind' => ['enum' => CompletionItemKind::class, 'iterable' => false],
+        'kind' => [
+            'enum' => CompletionItemKind::class,
+            'iterable' => false,
+            'required' => false,
+        ],
         'tags' => [],
         'detail' => [],
-        'documentation' => ['types' => [MarkupContent::class], 'iterable' => false],
+        'documentation' => [
+            'types' => [MarkupContent::class],
+            'iterable' => false,
+            'required' => false,
+        ],
         'deprecated' => [],
         'preselect' => [],
         'sortText' => [],
@@ -38,10 +47,12 @@ class CompletionItem extends LspBaseStructure
         'insertTextFormat' => [
             'enum' => InsertTextFormat::class,
             'iterable' => false,
+            'required' => false,
         ],
         'insertTextMode' => [
             'enum' => InsertTextMode::class,
             'iterable' => false,
+            'required' => false,
         ],
         'textEdit' => [
             'types' => [
@@ -49,11 +60,20 @@ class CompletionItem extends LspBaseStructure
                 InsertReplaceEdit::class,
             ],
             'iterable' => false,
+            'required' => false,
         ],
         'textEditText' => [],
-        'additionalTextEdits' => ['types' => [TextEdit::class], 'iterable' => true],
+        'additionalTextEdits' => [
+            'types' => [TextEdit::class],
+            'iterable' => true,
+            'required' => false,
+        ],
         'commitCharacters' => [],
-        'command' => ['types' => [Command::class], 'iterable' => false],
+        'command' => [
+            'types' => [Command::class],
+            'iterable' => false,
+            'required' => false,
+        ],
         'data' => [],
     ];
 

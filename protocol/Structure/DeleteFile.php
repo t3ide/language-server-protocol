@@ -16,9 +16,13 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class DeleteFile extends ResourceOperation
 {
     public const PROPERTIES_DEFINITION = [
-        'kind' => [],
-        'uri' => [],
-        'options' => ['types' => [DeleteFileOptions::class], 'iterable' => false],
+        'kind' => ['required' => true],
+        'uri' => ['required' => true],
+        'options' => [
+            'types' => [DeleteFileOptions::class],
+            'iterable' => false,
+            'required' => false,
+        ],
         'annotationId' => [],
     ];
 

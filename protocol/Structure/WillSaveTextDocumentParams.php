@@ -20,10 +20,12 @@ class WillSaveTextDocumentParams extends LspBaseStructure
         'textDocument' => [
             'types' => [TextDocumentIdentifier::class],
             'iterable' => false,
+            'required' => true,
         ],
         'reason' => [
             'enum' => TextDocumentSaveReason::class,
             'iterable' => false,
+            'required' => true,
         ],
     ];
 

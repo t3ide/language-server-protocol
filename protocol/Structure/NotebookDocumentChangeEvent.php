@@ -22,6 +22,7 @@ class NotebookDocumentChangeEvent extends LspBaseStructure
         'cells' => [
             'types' => [NotebookDocumentCellChanges::class],
             'iterable' => false,
+            'required' => false,
         ],
     ];
 

@@ -15,7 +15,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class OptionalVersionedTextDocumentIdentifier extends TextDocumentIdentifier
 {
-    public const PROPERTIES_DEFINITION = ['version' => [], 'uri' => []];
+    public const PROPERTIES_DEFINITION = ['version' => ['required' => true], 'uri' => ['required' => true]];
 
     /**
      * The version number of this document. If a versioned text document identifier

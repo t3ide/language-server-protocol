@@ -17,7 +17,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class PreviousResultId extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['uri' => [], 'value' => []];
+    public const PROPERTIES_DEFINITION = ['uri' => ['required' => true], 'value' => ['required' => true]];
 
     /**
      * The URI for which the client knowns a

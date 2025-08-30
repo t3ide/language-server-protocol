@@ -16,8 +16,16 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class WorkspaceFoldersChangeEvent extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'added' => ['types' => [WorkspaceFolder::class], 'iterable' => true],
-        'removed' => ['types' => [WorkspaceFolder::class], 'iterable' => true],
+        'added' => [
+            'types' => [WorkspaceFolder::class],
+            'iterable' => true,
+            'required' => true,
+        ],
+        'removed' => [
+            'types' => [WorkspaceFolder::class],
+            'iterable' => true,
+            'required' => true,
+        ],
     ];
 
     /**

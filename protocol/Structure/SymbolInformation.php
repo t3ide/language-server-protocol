@@ -19,9 +19,17 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class SymbolInformation extends BaseSymbolInformation
 {
     public const PROPERTIES_DEFINITION = [
-        'location' => ['types' => [Location::class], 'iterable' => false],
-        'name' => [],
-        'kind' => ['enum' => SymbolKind::class, 'iterable' => false],
+        'location' => [
+            'types' => [Location::class],
+            'iterable' => false,
+            'required' => true,
+        ],
+        'name' => ['required' => true],
+        'kind' => [
+            'enum' => SymbolKind::class,
+            'iterable' => false,
+            'required' => true,
+        ],
         'deprecated' => [],
         'tags' => [],
         'containerName' => [],

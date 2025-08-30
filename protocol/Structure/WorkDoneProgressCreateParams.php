@@ -12,7 +12,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 
 class WorkDoneProgressCreateParams extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['token' => []];
+    public const PROPERTIES_DEFINITION = ['token' => ['required' => true]];
 
     /**
      * The token to be used to report progress.

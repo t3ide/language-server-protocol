@@ -17,7 +17,12 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class WorkspaceUnchangedDocumentDiagnosticReport extends UnchangedDocumentDiagnosticReport
 {
-    public const PROPERTIES_DEFINITION = ['uri' => [], 'version' => [], 'kind' => [], 'resultId' => []];
+    public const PROPERTIES_DEFINITION = [
+        'uri' => ['required' => true],
+        'version' => ['required' => true],
+        'kind' => ['required' => true],
+        'resultId' => ['required' => true],
+    ];
 
     /**
      * The URI for which diagnostic information is reported.

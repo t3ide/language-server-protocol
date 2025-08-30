@@ -19,6 +19,7 @@ class DidChangeTextDocumentParams extends LspBaseStructure
         'textDocument' => [
             'types' => [VersionedTextDocumentIdentifier::class],
             'iterable' => false,
+            'required' => true,
         ],
         'contentChanges' => [
             'types' => [
@@ -26,6 +27,7 @@ class DidChangeTextDocumentParams extends LspBaseStructure
                 TextDocumentContentChangeWholeDocument::class,
             ],
             'iterable' => true,
+            'required' => true,
         ],
     ];
 

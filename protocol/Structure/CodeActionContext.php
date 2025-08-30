@@ -19,11 +19,16 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class CodeActionContext extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'diagnostics' => ['types' => [Diagnostic::class], 'iterable' => true],
+        'diagnostics' => [
+            'types' => [Diagnostic::class],
+            'iterable' => true,
+            'required' => true,
+        ],
         'only' => [],
         'triggerKind' => [
             'enum' => CodeActionTriggerKind::class,
             'iterable' => false,
+            'required' => false,
         ],
     ];
 

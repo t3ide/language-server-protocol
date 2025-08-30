@@ -16,7 +16,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class InitializeError extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['retry' => []];
+    public const PROPERTIES_DEFINITION = ['retry' => ['required' => true]];
 
     /**
      * Indicates whether the client execute the following retry logic:

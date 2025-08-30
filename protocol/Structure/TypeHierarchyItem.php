@@ -18,11 +18,23 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class TypeHierarchyItem extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'name' => [],
-        'kind' => ['enum' => SymbolKind::class, 'iterable' => false],
-        'uri' => [],
-        'range' => ['types' => [Range::class], 'iterable' => false],
-        'selectionRange' => ['types' => [Range::class], 'iterable' => false],
+        'name' => ['required' => true],
+        'kind' => [
+            'enum' => SymbolKind::class,
+            'iterable' => false,
+            'required' => true,
+        ],
+        'uri' => ['required' => true],
+        'range' => [
+            'types' => [Range::class],
+            'iterable' => false,
+            'required' => true,
+        ],
+        'selectionRange' => [
+            'types' => [Range::class],
+            'iterable' => false,
+            'required' => true,
+        ],
         'tags' => [],
         'detail' => [],
         'data' => [],

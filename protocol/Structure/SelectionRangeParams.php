@@ -19,8 +19,13 @@ class SelectionRangeParams extends LspBaseStructure
         'textDocument' => [
             'types' => [TextDocumentIdentifier::class],
             'iterable' => false,
+            'required' => true,
         ],
-        'positions' => ['types' => [Position::class], 'iterable' => true],
+        'positions' => [
+            'types' => [Position::class],
+            'iterable' => true,
+            'required' => true,
+        ],
         'workDoneToken' => [],
         'partialResultToken' => [],
     ];

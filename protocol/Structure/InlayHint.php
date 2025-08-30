@@ -19,11 +19,31 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class InlayHint extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'position' => ['types' => [Position::class], 'iterable' => false],
-        'label' => ['types' => [InlayHintLabelPart::class], 'iterable' => false],
-        'kind' => ['enum' => InlayHintKind::class, 'iterable' => false],
-        'textEdits' => ['types' => [TextEdit::class], 'iterable' => true],
-        'tooltip' => ['types' => [MarkupContent::class], 'iterable' => false],
+        'position' => [
+            'types' => [Position::class],
+            'iterable' => false,
+            'required' => true,
+        ],
+        'label' => [
+            'types' => [InlayHintLabelPart::class],
+            'iterable' => false,
+            'required' => true,
+        ],
+        'kind' => [
+            'enum' => InlayHintKind::class,
+            'iterable' => false,
+            'required' => false,
+        ],
+        'textEdits' => [
+            'types' => [TextEdit::class],
+            'iterable' => true,
+            'required' => false,
+        ],
+        'tooltip' => [
+            'types' => [MarkupContent::class],
+            'iterable' => false,
+            'required' => false,
+        ],
         'paddingLeft' => [],
         'paddingRight' => [],
         'data' => [],

@@ -19,10 +19,12 @@ class FoldingRangeClientCapabilities extends LspBaseStructure
         'foldingRangeKind' => [
             'types' => [ClientFoldingRangeKindOptions::class],
             'iterable' => false,
+            'required' => false,
         ],
         'foldingRange' => [
             'types' => [ClientFoldingRangeOptions::class],
             'iterable' => false,
+            'required' => false,
         ],
     ];
 

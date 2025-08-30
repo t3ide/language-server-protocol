@@ -21,6 +21,7 @@ class NotebookDocumentClientCapabilities extends LspBaseStructure
         'synchronization' => [
             'types' => [NotebookDocumentSyncClientCapabilities::class],
             'iterable' => false,
+            'required' => true,
         ],
     ];
 

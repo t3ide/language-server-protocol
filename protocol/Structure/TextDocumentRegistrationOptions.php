@@ -24,6 +24,7 @@ class TextDocumentRegistrationOptions extends LspBaseStructure
                 NotebookCellTextDocumentFilter::class,
             ],
             'iterable' => true,
+            'required' => true,
         ],
     ];
 

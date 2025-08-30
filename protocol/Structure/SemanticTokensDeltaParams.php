@@ -19,8 +19,9 @@ class SemanticTokensDeltaParams extends LspBaseStructure
         'textDocument' => [
             'types' => [TextDocumentIdentifier::class],
             'iterable' => false,
+            'required' => true,
         ],
-        'previousResultId' => [],
+        'previousResultId' => ['required' => true],
         'workDoneToken' => [],
         'partialResultToken' => [],
     ];

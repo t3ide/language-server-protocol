@@ -16,11 +16,16 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class SemanticTokensOptions extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'legend' => ['types' => [SemanticTokensLegend::class], 'iterable' => false],
+        'legend' => [
+            'types' => [SemanticTokensLegend::class],
+            'iterable' => false,
+            'required' => true,
+        ],
         'range' => [],
         'full' => [
             'types' => [SemanticTokensFullDelta::class],
             'iterable' => false,
+            'required' => false,
         ],
         'workDoneProgress' => [],
     ];

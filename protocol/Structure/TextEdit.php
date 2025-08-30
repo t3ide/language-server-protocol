@@ -16,8 +16,12 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class TextEdit extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'range' => ['types' => [Range::class], 'iterable' => false],
-        'newText' => [],
+        'range' => [
+            'types' => [Range::class],
+            'iterable' => false,
+            'required' => true,
+        ],
+        'newText' => ['required' => true],
     ];
 
     /**

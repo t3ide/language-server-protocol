@@ -16,8 +16,16 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class ColorInformation extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'range' => ['types' => [Range::class], 'iterable' => false],
-        'color' => ['types' => [Color::class], 'iterable' => false],
+        'range' => [
+            'types' => [Range::class],
+            'iterable' => false,
+            'required' => true,
+        ],
+        'color' => [
+            'types' => [Color::class],
+            'iterable' => false,
+            'required' => true,
+        ],
     ];
 
     /**

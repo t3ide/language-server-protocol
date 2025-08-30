@@ -19,6 +19,7 @@ class DocumentColorParams extends LspBaseStructure
         'textDocument' => [
             'types' => [TextDocumentIdentifier::class],
             'iterable' => false,
+            'required' => true,
         ],
         'workDoneToken' => [],
         'partialResultToken' => [],

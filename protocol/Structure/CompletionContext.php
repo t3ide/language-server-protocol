@@ -20,6 +20,7 @@ class CompletionContext extends LspBaseStructure
         'triggerKind' => [
             'enum' => CompletionTriggerKind::class,
             'iterable' => false,
+            'required' => true,
         ],
         'triggerCharacter' => [],
     ];

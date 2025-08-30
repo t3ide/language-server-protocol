@@ -17,7 +17,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class MarkedStringWithLanguage extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['language' => [], 'value' => []];
+    public const PROPERTIES_DEFINITION = ['language' => ['required' => true], 'value' => ['required' => true]];
 
     /**
      * @var string

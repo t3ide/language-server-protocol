@@ -18,8 +18,12 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class BaseSymbolInformation extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'name' => [],
-        'kind' => ['enum' => SymbolKind::class, 'iterable' => false],
+        'name' => ['required' => true],
+        'kind' => [
+            'enum' => SymbolKind::class,
+            'iterable' => false,
+            'required' => true,
+        ],
         'tags' => [],
         'containerName' => [],
     ];

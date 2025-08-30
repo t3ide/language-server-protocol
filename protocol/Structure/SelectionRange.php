@@ -17,8 +17,16 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class SelectionRange extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'range' => ['types' => [Range::class], 'iterable' => false],
-        'parent' => ['types' => [self::class], 'iterable' => false],
+        'range' => [
+            'types' => [Range::class],
+            'iterable' => false,
+            'required' => true,
+        ],
+        'parent' => [
+            'types' => [self::class],
+            'iterable' => false,
+            'required' => false,
+        ],
     ];
 
     /**

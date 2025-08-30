@@ -15,7 +15,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class TextDocumentIdentifier extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['uri' => []];
+    public const PROPERTIES_DEFINITION = ['uri' => ['required' => true]];
 
     /**
      * The text document's uri.

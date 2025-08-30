@@ -19,8 +19,13 @@ class InitializeResult extends LspBaseStructure
         'capabilities' => [
             'types' => [ServerCapabilities::class],
             'iterable' => false,
+            'required' => true,
         ],
-        'serverInfo' => ['types' => [ServerInfo::class], 'iterable' => false],
+        'serverInfo' => [
+            'types' => [ServerInfo::class],
+            'iterable' => false,
+            'required' => false,
+        ],
     ];
 
     /**

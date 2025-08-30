@@ -19,130 +19,162 @@ class TextDocumentClientCapabilities extends LspBaseStructure
         'synchronization' => [
             'types' => [TextDocumentSyncClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
         'filters' => [
             'types' => [TextDocumentFilterClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
         'completion' => [
             'types' => [CompletionClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
         'hover' => [
             'types' => [HoverClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
         'signatureHelp' => [
             'types' => [SignatureHelpClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
         'declaration' => [
             'types' => [DeclarationClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
         'definition' => [
             'types' => [DefinitionClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
         'typeDefinition' => [
             'types' => [TypeDefinitionClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
         'implementation' => [
             'types' => [ImplementationClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
         'references' => [
             'types' => [ReferenceClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
         'documentHighlight' => [
             'types' => [DocumentHighlightClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
         'documentSymbol' => [
             'types' => [DocumentSymbolClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
         'codeAction' => [
             'types' => [CodeActionClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
         'codeLens' => [
             'types' => [CodeLensClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
         'documentLink' => [
             'types' => [DocumentLinkClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
         'colorProvider' => [
             'types' => [DocumentColorClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
         'formatting' => [
             'types' => [DocumentFormattingClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
         'rangeFormatting' => [
             'types' => [DocumentRangeFormattingClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
         'onTypeFormatting' => [
             'types' => [DocumentOnTypeFormattingClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
         'rename' => [
             'types' => [RenameClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
         'foldingRange' => [
             'types' => [FoldingRangeClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
         'selectionRange' => [
             'types' => [SelectionRangeClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
         'publishDiagnostics' => [
             'types' => [PublishDiagnosticsClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
         'callHierarchy' => [
             'types' => [CallHierarchyClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
         'semanticTokens' => [
             'types' => [SemanticTokensClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
         'linkedEditingRange' => [
             'types' => [LinkedEditingRangeClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
         'moniker' => [
             'types' => [MonikerClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
         'typeHierarchy' => [
             'types' => [TypeHierarchyClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
         'inlineValue' => [
             'types' => [InlineValueClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
         'inlayHint' => [
             'types' => [InlayHintClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
         'diagnostic' => [
             'types' => [DiagnosticClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
         'inlineCompletion' => [
             'types' => [InlineCompletionClientCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
     ];
 

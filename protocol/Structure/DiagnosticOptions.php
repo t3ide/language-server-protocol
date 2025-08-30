@@ -18,8 +18,8 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class DiagnosticOptions extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'interFileDependencies' => [],
-        'workspaceDiagnostics' => [],
+        'interFileDependencies' => ['required' => true],
+        'workspaceDiagnostics' => ['required' => true],
         'identifier' => [],
         'workDoneProgress' => [],
     ];

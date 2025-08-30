@@ -21,26 +21,32 @@ class FileOperationOptions extends LspBaseStructure
         'didCreate' => [
             'types' => [FileOperationRegistrationOptions::class],
             'iterable' => false,
+            'required' => false,
         ],
         'willCreate' => [
             'types' => [FileOperationRegistrationOptions::class],
             'iterable' => false,
+            'required' => false,
         ],
         'didRename' => [
             'types' => [FileOperationRegistrationOptions::class],
             'iterable' => false,
+            'required' => false,
         ],
         'willRename' => [
             'types' => [FileOperationRegistrationOptions::class],
             'iterable' => false,
+            'required' => false,
         ],
         'didDelete' => [
             'types' => [FileOperationRegistrationOptions::class],
             'iterable' => false,
+            'required' => false,
         ],
         'willDelete' => [
             'types' => [FileOperationRegistrationOptions::class],
             'iterable' => false,
+            'required' => false,
         ],
     ];
 

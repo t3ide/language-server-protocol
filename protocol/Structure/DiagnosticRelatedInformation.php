@@ -18,8 +18,12 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class DiagnosticRelatedInformation extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'location' => ['types' => [Location::class], 'iterable' => false],
-        'message' => [],
+        'location' => [
+            'types' => [Location::class],
+            'iterable' => false,
+            'required' => true,
+        ],
+        'message' => ['required' => true],
     ];
 
     /**

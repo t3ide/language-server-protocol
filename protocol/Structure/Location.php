@@ -17,8 +17,12 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class Location extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'uri' => [],
-        'range' => ['types' => [Range::class], 'iterable' => false],
+        'uri' => ['required' => true],
+        'range' => [
+            'types' => [Range::class],
+            'iterable' => false,
+            'required' => true,
+        ],
     ];
 
     /**

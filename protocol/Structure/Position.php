@@ -41,7 +41,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class Position extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['line' => [], 'character' => []];
+    public const PROPERTIES_DEFINITION = ['line' => ['required' => true], 'character' => ['required' => true]];
 
     /**
      * Line position in a document (zero-based).

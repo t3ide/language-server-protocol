@@ -19,6 +19,7 @@ class ShowMessageRequestClientCapabilities extends LspBaseStructure
         'messageActionItem' => [
             'types' => [ClientShowMessageActionItemOptions::class],
             'iterable' => false,
+            'required' => false,
         ],
     ];
 

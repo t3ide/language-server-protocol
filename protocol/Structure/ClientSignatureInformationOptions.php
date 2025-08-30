@@ -21,6 +21,7 @@ class ClientSignatureInformationOptions extends LspBaseStructure
         'parameterInformation' => [
             'types' => [ClientSignatureParameterInformationOptions::class],
             'iterable' => false,
+            'required' => false,
         ],
         'activeParameterSupport' => [],
         'noActiveParameterSupport' => [],

@@ -19,8 +19,13 @@ class DocumentFormattingParams extends LspBaseStructure
         'textDocument' => [
             'types' => [TextDocumentIdentifier::class],
             'iterable' => false,
+            'required' => true,
         ],
-        'options' => ['types' => [FormattingOptions::class], 'iterable' => false],
+        'options' => [
+            'types' => [FormattingOptions::class],
+            'iterable' => false,
+            'required' => true,
+        ],
         'workDoneToken' => [],
     ];
 

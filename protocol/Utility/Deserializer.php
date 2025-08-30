@@ -13,6 +13,7 @@ class Deserializer
     public const PROPERTY_CANDIDATES = 'types';
     public const PROPERTY_ENUMERATION = 'enum';
     public const PROPERTY_ITERABLE = 'iterable';
+    public const PROPERTY_REQUIRED = 'required';
 
     /**
      * @template T of object
@@ -199,18 +200,35 @@ class Deserializer
         if (count($candidates) <= 1) {
             return $candidates;
         }
-        $propertiesDefinitions = array_map(fn($className) => constant($className . '::PROPERTIES_DEFINITION'), $candidates);
+        $propertiesDefinitions = [];
+        foreach ($candidates as $className) {
+            $propertiesDefinitions[$className] = constant($className . '::PROPERTIES_DEFINITION');
+        }
         $valid = array_filter($candidates, function ($className) use ($propertiesDefinitions, $object) {
-            return empty(array_diff_key($object, $propertiesDefinitions[$className]));
+            $allObjectKeysAvailable = empty(array_diff_key($object, $propertiesDefinitions[$className]));
+            if (!$allObjectKeysAvailable) {
+                return false;
+            }
+            foreach ($propertiesDefinitions[$className] as $key => $definition) {
+                if (($definition[self::PROPERTY_REQUIRED] ?? false) && !isset($object[$key])) {
+                    return false;
+                }
+            }
+            return true;
         });
         if (count($valid) <= 1) {
             return $valid;
         }
         usort(
             $valid,
-            fn($a, $b) =>
-                count(array_intersect_key($object, $propertiesDefinitions[$a])) -
-                count(array_intersect_key($object, $propertiesDefinitions[$b]))
+            function ($a, $b) use ($propertiesDefinitions, $object) {
+                print_r([
+                    count(array_intersect_key($object, $propertiesDefinitions[$a])),
+                    count(array_intersect_key($object, $propertiesDefinitions[$b])),
+                ]);
+                return count(array_intersect_key($object, $propertiesDefinitions[$a])) -
+                    count(array_intersect_key($object, $propertiesDefinitions[$b]));
+            }
         );
         return $valid;
     }

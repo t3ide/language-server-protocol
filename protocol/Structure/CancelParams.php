@@ -12,7 +12,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 
 class CancelParams extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['id' => []];
+    public const PROPERTIES_DEFINITION = ['id' => ['required' => true]];
 
     /**
      * The request id to cancel.

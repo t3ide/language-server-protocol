@@ -24,6 +24,7 @@ class RenameRegistrationOptions extends TextDocumentRegistrationOptions
                 NotebookCellTextDocumentFilter::class,
             ],
             'iterable' => true,
+            'required' => true,
         ],
         'prepareProvider' => [],
         'workDoneProgress' => [],

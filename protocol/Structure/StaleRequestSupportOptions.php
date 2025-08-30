@@ -15,7 +15,10 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class StaleRequestSupportOptions extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['cancel' => [], 'retryOnContentModified' => []];
+    public const PROPERTIES_DEFINITION = [
+        'cancel' => ['required' => true],
+        'retryOnContentModified' => ['required' => true],
+    ];
 
     /**
      * The client will actively cancel the request.

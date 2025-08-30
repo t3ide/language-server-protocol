@@ -20,6 +20,7 @@ class DiagnosticsCapabilities extends LspBaseStructure
         'tagSupport' => [
             'types' => [ClientDiagnosticsTagOptions::class],
             'iterable' => false,
+            'required' => false,
         ],
         'codeDescriptionSupport' => [],
         'dataSupport' => [],

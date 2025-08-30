@@ -21,6 +21,7 @@ class MonikerRegistrationOptions extends TextDocumentRegistrationOptions
                 NotebookCellTextDocumentFilter::class,
             ],
             'iterable' => true,
+            'required' => true,
         ],
         'workDoneProgress' => [],
     ];

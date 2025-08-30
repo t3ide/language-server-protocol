@@ -21,6 +21,7 @@ class SignatureHelp extends LspBaseStructure
         'signatures' => [
             'types' => [SignatureInformation::class],
             'iterable' => true,
+            'required' => true,
         ],
         'activeSignature' => [],
         'activeParameter' => [],

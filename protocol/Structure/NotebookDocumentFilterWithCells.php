@@ -16,7 +16,11 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class NotebookDocumentFilterWithCells extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'cells' => ['types' => [NotebookCellLanguage::class], 'iterable' => true],
+        'cells' => [
+            'types' => [NotebookCellLanguage::class],
+            'iterable' => true,
+            'required' => true,
+        ],
         'notebook' => [
             'types' => [
                 NotebookDocumentFilterNotebookType::class,
@@ -24,6 +28,7 @@ class NotebookDocumentFilterWithCells extends LspBaseStructure
                 NotebookDocumentFilterPattern::class,
             ],
             'iterable' => false,
+            'required' => false,
         ],
     ];
 

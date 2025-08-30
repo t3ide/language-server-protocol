@@ -24,6 +24,7 @@ class DocumentRangeFormattingRegistrationOptions extends TextDocumentRegistratio
                 NotebookCellTextDocumentFilter::class,
             ],
             'iterable' => true,
+            'required' => true,
         ],
         'rangesSupport' => [],
         'workDoneProgress' => [],

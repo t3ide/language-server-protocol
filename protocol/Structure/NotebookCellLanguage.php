@@ -15,7 +15,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class NotebookCellLanguage extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['language' => []];
+    public const PROPERTIES_DEFINITION = ['language' => ['required' => true]];
 
     /**
      * @var string

@@ -19,6 +19,7 @@ class DidChangeWorkspaceFoldersParams extends LspBaseStructure
         'event' => [
             'types' => [WorkspaceFoldersChangeEvent::class],
             'iterable' => false,
+            'required' => true,
         ],
     ];
 

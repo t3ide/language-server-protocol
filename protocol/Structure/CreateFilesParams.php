@@ -19,7 +19,11 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class CreateFilesParams extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'files' => ['types' => [FileCreate::class], 'iterable' => true],
+        'files' => [
+            'types' => [FileCreate::class],
+            'iterable' => true,
+            'required' => true,
+        ],
     ];
 
     /**

@@ -13,8 +13,8 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class WorkDoneProgressBegin extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'kind' => [],
-        'title' => [],
+        'kind' => ['required' => true],
+        'title' => ['required' => true],
         'cancellable' => [],
         'message' => [],
         'percentage' => [],

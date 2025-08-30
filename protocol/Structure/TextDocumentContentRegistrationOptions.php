@@ -21,7 +21,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class TextDocumentContentRegistrationOptions extends TextDocumentContentOptions
 {
-    public const PROPERTIES_DEFINITION = ['schemes' => [], 'id' => []];
+    public const PROPERTIES_DEFINITION = ['schemes' => ['required' => true], 'id' => []];
 
     /**
      * The schemes for which the server provides content.

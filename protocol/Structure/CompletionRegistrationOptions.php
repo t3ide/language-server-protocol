@@ -24,6 +24,7 @@ class CompletionRegistrationOptions extends TextDocumentRegistrationOptions
                 NotebookCellTextDocumentFilter::class,
             ],
             'iterable' => true,
+            'required' => true,
         ],
         'triggerCharacters' => [],
         'allCommitCharacters' => [],
@@ -31,6 +32,7 @@ class CompletionRegistrationOptions extends TextDocumentRegistrationOptions
         'completionItem' => [
             'types' => [ServerCompletionItemOptions::class],
             'iterable' => false,
+            'required' => false,
         ],
         'workDoneProgress' => [],
     ];

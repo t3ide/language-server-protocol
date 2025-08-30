@@ -21,10 +21,12 @@ class WorkspaceOptions extends LspBaseStructure
         'workspaceFolders' => [
             'types' => [WorkspaceFoldersServerCapabilities::class],
             'iterable' => false,
+            'required' => false,
         ],
         'fileOperations' => [
             'types' => [FileOperationOptions::class],
             'iterable' => false,
+            'required' => false,
         ],
         'textDocumentContent' => [
             'types' => [
@@ -32,6 +34,7 @@ class WorkspaceOptions extends LspBaseStructure
                 TextDocumentContentRegistrationOptions::class,
             ],
             'iterable' => false,
+            'required' => false,
         ],
     ];
 

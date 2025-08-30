@@ -24,6 +24,7 @@ class DocumentHighlightRegistrationOptions extends TextDocumentRegistrationOptio
                 NotebookCellTextDocumentFilter::class,
             ],
             'iterable' => true,
+            'required' => true,
         ],
         'workDoneProgress' => [],
     ];

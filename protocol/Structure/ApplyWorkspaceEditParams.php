@@ -16,11 +16,16 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class ApplyWorkspaceEditParams extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'edit' => ['types' => [WorkspaceEdit::class], 'iterable' => false],
+        'edit' => [
+            'types' => [WorkspaceEdit::class],
+            'iterable' => false,
+            'required' => true,
+        ],
         'label' => [],
         'metadata' => [
             'types' => [WorkspaceEditMetadata::class],
             'iterable' => false,
+            'required' => false,
         ],
     ];
 

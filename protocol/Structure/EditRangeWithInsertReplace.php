@@ -18,8 +18,16 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class EditRangeWithInsertReplace extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'insert' => ['types' => [Range::class], 'iterable' => false],
-        'replace' => ['types' => [Range::class], 'iterable' => false],
+        'insert' => [
+            'types' => [Range::class],
+            'iterable' => false,
+            'required' => true,
+        ],
+        'replace' => [
+            'types' => [Range::class],
+            'iterable' => false,
+            'required' => true,
+        ],
     ];
 
     /**

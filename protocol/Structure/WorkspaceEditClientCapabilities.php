@@ -20,11 +20,13 @@ class WorkspaceEditClientCapabilities extends LspBaseStructure
         'failureHandling' => [
             'enum' => FailureHandlingKind::class,
             'iterable' => false,
+            'required' => false,
         ],
         'normalizesLineEndings' => [],
         'changeAnnotationSupport' => [
             'types' => [ChangeAnnotationsSupportOptions::class],
             'iterable' => false,
+            'required' => false,
         ],
         'metadataSupport' => [],
         'snippetEditSupport' => [],

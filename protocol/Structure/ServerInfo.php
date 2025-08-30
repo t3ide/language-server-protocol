@@ -18,7 +18,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class ServerInfo extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['name' => [], 'version' => []];
+    public const PROPERTIES_DEFINITION = ['name' => ['required' => true], 'version' => []];
 
     /**
      * The name of the server as defined by the server.

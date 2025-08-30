@@ -18,10 +18,14 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class ShowDocumentParams extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'uri' => [],
+        'uri' => ['required' => true],
         'external' => [],
         'takeFocus' => [],
-        'selection' => ['types' => [Range::class], 'iterable' => false],
+        'selection' => [
+            'types' => [Range::class],
+            'iterable' => false,
+            'required' => false,
+        ],
     ];
 
     /**

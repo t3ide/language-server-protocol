@@ -24,6 +24,7 @@ class DefinitionRegistrationOptions extends TextDocumentRegistrationOptions
                 NotebookCellTextDocumentFilter::class,
             ],
             'iterable' => true,
+            'required' => true,
         ],
         'workDoneProgress' => [],
     ];

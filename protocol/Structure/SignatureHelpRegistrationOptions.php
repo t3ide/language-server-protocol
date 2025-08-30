@@ -24,6 +24,7 @@ class SignatureHelpRegistrationOptions extends TextDocumentRegistrationOptions
                 NotebookCellTextDocumentFilter::class,
             ],
             'iterable' => true,
+            'required' => true,
         ],
         'triggerCharacters' => [],
         'retriggerCharacters' => [],

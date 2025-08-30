@@ -21,7 +21,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class TextDocumentContentResult extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['text' => []];
+    public const PROPERTIES_DEFINITION = ['text' => ['required' => true]];
 
     /**
      * The text content of the text document. Please note, that the content of

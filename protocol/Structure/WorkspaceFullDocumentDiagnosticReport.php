@@ -18,10 +18,14 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class WorkspaceFullDocumentDiagnosticReport extends FullDocumentDiagnosticReport
 {
     public const PROPERTIES_DEFINITION = [
-        'uri' => [],
-        'version' => [],
-        'kind' => [],
-        'items' => ['types' => [Diagnostic::class], 'iterable' => true],
+        'uri' => ['required' => true],
+        'version' => ['required' => true],
+        'kind' => ['required' => true],
+        'items' => [
+            'types' => [Diagnostic::class],
+            'iterable' => true,
+            'required' => true,
+        ],
         'resultId' => [],
     ];
 

@@ -16,7 +16,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class ReferenceContext extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['includeDeclaration' => []];
+    public const PROPERTIES_DEFINITION = ['includeDeclaration' => ['required' => true]];
 
     /**
      * Include the declaration of the current symbol.

@@ -20,6 +20,7 @@ class CodeLensClientCapabilities extends LspBaseStructure
         'resolveSupport' => [
             'types' => [ClientCodeLensResolveOptions::class],
             'iterable' => false,
+            'required' => false,
         ],
     ];
 

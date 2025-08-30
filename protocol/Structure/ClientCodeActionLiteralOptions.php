@@ -19,6 +19,7 @@ class ClientCodeActionLiteralOptions extends LspBaseStructure
         'codeActionKind' => [
             'types' => [ClientCodeActionKindOptions::class],
             'iterable' => false,
+            'required' => true,
         ],
     ];
 

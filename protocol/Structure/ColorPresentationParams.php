@@ -19,9 +19,18 @@ class ColorPresentationParams extends LspBaseStructure
         'textDocument' => [
             'types' => [TextDocumentIdentifier::class],
             'iterable' => false,
+            'required' => true,
         ],
-        'color' => ['types' => [Color::class], 'iterable' => false],
-        'range' => ['types' => [Range::class], 'iterable' => false],
+        'color' => [
+            'types' => [Color::class],
+            'iterable' => false,
+            'required' => true,
+        ],
+        'range' => [
+            'types' => [Range::class],
+            'iterable' => false,
+            'required' => true,
+        ],
         'workDoneToken' => [],
         'partialResultToken' => [],
     ];

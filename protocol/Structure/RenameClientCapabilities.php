@@ -19,6 +19,7 @@ class RenameClientCapabilities extends LspBaseStructure
         'prepareSupportDefaultBehavior' => [
             'enum' => PrepareSupportDefaultBehavior::class,
             'iterable' => false,
+            'required' => false,
         ],
         'honorsChangeAnnotations' => [],
     ];

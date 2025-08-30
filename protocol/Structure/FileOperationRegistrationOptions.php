@@ -18,7 +18,11 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class FileOperationRegistrationOptions extends LspBaseStructure
 {
     public const PROPERTIES_DEFINITION = [
-        'filters' => ['types' => [FileOperationFilter::class], 'iterable' => true],
+        'filters' => [
+            'types' => [FileOperationFilter::class],
+            'iterable' => true,
+            'required' => true,
+        ],
     ];
 
     /**

@@ -22,12 +22,14 @@ class SignatureHelpContext extends LspBaseStructure
         'triggerKind' => [
             'enum' => SignatureHelpTriggerKind::class,
             'iterable' => false,
+            'required' => true,
         ],
-        'isRetrigger' => [],
+        'isRetrigger' => ['required' => true],
         'triggerCharacter' => [],
         'activeSignatureHelp' => [
             'types' => [SignatureHelp::class],
             'iterable' => false,
+            'required' => false,
         ],
     ];
 

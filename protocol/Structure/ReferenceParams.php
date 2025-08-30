@@ -16,12 +16,21 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 class ReferenceParams extends TextDocumentPositionParams
 {
     public const PROPERTIES_DEFINITION = [
-        'context' => ['types' => [ReferenceContext::class], 'iterable' => false],
+        'context' => [
+            'types' => [ReferenceContext::class],
+            'iterable' => false,
+            'required' => true,
+        ],
         'textDocument' => [
             'types' => [TextDocumentIdentifier::class],
             'iterable' => false,
+            'required' => true,
         ],
-        'position' => ['types' => [Position::class], 'iterable' => false],
+        'position' => [
+            'types' => [Position::class],
+            'iterable' => false,
+            'required' => true,
+        ],
         'workDoneToken' => [],
         'partialResultToken' => [],
     ];

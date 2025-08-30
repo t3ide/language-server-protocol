@@ -30,6 +30,7 @@ class InlineCompletionRegistrationOptions extends InlineCompletionOptions
                 NotebookCellTextDocumentFilter::class,
             ],
             'iterable' => true,
+            'required' => true,
         ],
         'id' => [],
         'workDoneProgress' => [],
