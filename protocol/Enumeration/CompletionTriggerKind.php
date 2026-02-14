@@ -25,6 +25,8 @@ enum CompletionTriggerKind: int
      */
     case KindTriggerCharacter = 2;
 
-    /** Completion was re-triggered as current completion list is incomplete */
+    /**
+     * Completion was re-triggered as current completion list is incomplete.
+     */
     case KindTriggerForIncompleteCompletions = 3;
 }

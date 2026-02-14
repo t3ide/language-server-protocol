@@ -15,10 +15,14 @@ namespace T3IDE\LanguageServerProtocol\Enumeration;
  */
 enum MonikerKind: string
 {
-    /** The moniker represent a symbol that is imported into a project */
+    /**
+     * The moniker represent a symbol that is imported into a project.
+     */
     case KindImport = 'import';
 
-    /** The moniker represents a symbol that is exported from a project */
+    /**
+     * The moniker represents a symbol that is exported from a project.
+     */
     case KindExport = 'export';
 
     /**

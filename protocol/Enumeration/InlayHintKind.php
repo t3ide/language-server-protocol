@@ -15,9 +15,13 @@ namespace T3IDE\LanguageServerProtocol\Enumeration;
  */
 enum InlayHintKind: int
 {
-    /** An inlay hint that for a type annotation. */
+    /**
+     * An inlay hint that for a type annotation.
+     */
     case KindType = 1;
 
-    /** An inlay hint that is for a parameter. */
+    /**
+     * An inlay hint that is for a parameter.
+     */
     case KindParameter = 2;
 }

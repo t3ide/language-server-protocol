@@ -15,6 +15,8 @@ namespace T3IDE\LanguageServerProtocol\Enumeration;
  */
 enum CodeActionTag: int
 {
-    /** Marks the code action as LLM-generated. */
+    /**
+     * Marks the code action as LLM-generated.
+     */
     case TagLLMGenerated = 1;
 }

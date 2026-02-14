@@ -15,12 +15,18 @@ namespace T3IDE\LanguageServerProtocol\Enumeration;
  */
 enum SignatureHelpTriggerKind: int
 {
-    /** Signature help was invoked manually by the user or by a command. */
+    /**
+     * Signature help was invoked manually by the user or by a command.
+     */
     case KindInvoked = 1;
 
-    /** Signature help was triggered by a trigger character. */
+    /**
+     * Signature help was triggered by a trigger character.
+     */
     case KindTriggerCharacter = 2;
 
-    /** Signature help was triggered by the cursor moving or by the document content changing. */
+    /**
+     * Signature help was triggered by the cursor moving or by the document content changing.
+     */
     case KindContentChange = 3;
 }

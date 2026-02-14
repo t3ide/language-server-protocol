@@ -14,7 +14,9 @@ namespace T3IDE\LanguageServerProtocol\Enumeration;
  */
 enum TextDocumentSyncKind: int
 {
-    /** Documents should not be synced at all. */
+    /**
+     * Documents should not be synced at all.
+     */
     case KindNone = 0;
 
     /**

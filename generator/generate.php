@@ -23,7 +23,7 @@ $generators = [
     new NotificationGenerator(),
 ];
 
-$json = new LspJsonLoader()->getContents();
+$json = (new LspJsonLoader())->getContents();
 
 array_walk($generators, fn(GeneratorInterface $generator) => $generator->load($json));
 array_walk($generators, fn(GeneratorInterface $generator) => $generator->writeContentToFiles());

@@ -13,12 +13,18 @@ namespace T3IDE\LanguageServerProtocol\Enumeration;
  */
 enum DocumentHighlightKind: int
 {
-    /** A textual occurrence. */
+    /**
+     * A textual occurrence.
+     */
     case KindText = 1;
 
-    /** Read-access of a symbol, like reading a variable. */
+    /**
+     * Read-access of a symbol, like reading a variable.
+     */
     case KindRead = 2;
 
-    /** Write-access of a symbol, like writing to a variable. */
+    /**
+     * Write-access of a symbol, like writing to a variable.
+     */
     case KindWrite = 3;
 }

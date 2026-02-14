@@ -45,9 +45,13 @@ enum SemanticTokenTypes: string
     case TypeRegexp = 'regexp';
     case TypeOperator = 'operator';
 
-    /** @since 3.17.0 */
+    /**
+     * @since 3.17.0
+     */
     case TypeDecorator = 'decorator';
 
-    /** @since 3.18.0 */
+    /**
+     * @since 3.18.0
+     */
     case TypeLabel = 'label';
 }

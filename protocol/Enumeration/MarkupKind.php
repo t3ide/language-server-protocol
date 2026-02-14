@@ -17,9 +17,13 @@ namespace T3IDE\LanguageServerProtocol\Enumeration;
  */
 enum MarkupKind: string
 {
-    /** Plain text is supported as a content format */
+    /**
+     * Plain text is supported as a content format.
+     */
     case KindPlainText = 'plaintext';
 
-    /** Markdown is supported as a content format */
+    /**
+     * Markdown is supported as a content format.
+     */
     case KindMarkdown = 'markdown';
 }

@@ -13,12 +13,18 @@ namespace T3IDE\LanguageServerProtocol\Enumeration;
  */
 enum FileChangeType: int
 {
-    /** The file got created. */
+    /**
+     * The file got created.
+     */
     case TypeCreated = 1;
 
-    /** The file got changed. */
+    /**
+     * The file got changed.
+     */
     case TypeChanged = 2;
 
-    /** The file got deleted. */
+    /**
+     * The file got deleted.
+     */
     case TypeDeleted = 3;
 }

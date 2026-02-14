@@ -13,16 +13,24 @@ namespace T3IDE\LanguageServerProtocol\Enumeration;
  */
 enum MessageType: int
 {
-    /** An error message. */
+    /**
+     * An error message.
+     */
     case TypeError = 1;
 
-    /** A warning message. */
+    /**
+     * A warning message.
+     */
     case TypeWarning = 2;
 
-    /** An information message. */
+    /**
+     * An information message.
+     */
     case TypeInfo = 3;
 
-    /** A log message. */
+    /**
+     * A log message.
+     */
     case TypeLog = 4;
 
     /**

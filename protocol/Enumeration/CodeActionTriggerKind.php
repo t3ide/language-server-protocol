@@ -15,7 +15,9 @@ namespace T3IDE\LanguageServerProtocol\Enumeration;
  */
 enum CodeActionTriggerKind: int
 {
-    /** Code actions were explicitly requested by the user or by an extension. */
+    /**
+     * Code actions were explicitly requested by the user or by an extension.
+     */
     case KindInvoked = 1;
 
     /**

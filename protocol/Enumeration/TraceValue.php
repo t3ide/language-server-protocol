@@ -10,12 +10,18 @@ namespace T3IDE\LanguageServerProtocol\Enumeration;
 
 enum TraceValue: string
 {
-    /** Turn tracing off. */
+    /**
+     * Turn tracing off.
+     */
     case ValueOff = 'off';
 
-    /** Trace messages only. */
+    /**
+     * Trace messages only.
+     */
     case ValueMessages = 'messages';
 
-    /** Verbose message tracing. */
+    /**
+     * Verbose message tracing.
+     */
     case ValueVerbose = 'verbose';
 }

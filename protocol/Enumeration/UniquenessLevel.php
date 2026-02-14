@@ -15,18 +15,28 @@ namespace T3IDE\LanguageServerProtocol\Enumeration;
  */
 enum UniquenessLevel: string
 {
-    /** The moniker is only unique inside a document */
+    /**
+     * The moniker is only unique inside a document.
+     */
     case LevelDocument = 'document';
 
-    /** The moniker is unique inside a project for which a dump got created */
+    /**
+     * The moniker is unique inside a project for which a dump got created.
+     */
     case LevelProject = 'project';
 
-    /** The moniker is unique inside the group to which a project belongs */
+    /**
+     * The moniker is unique inside the group to which a project belongs.
+     */
     case LevelGroup = 'group';
 
-    /** The moniker is unique inside the moniker scheme. */
+    /**
+     * The moniker is unique inside the moniker scheme.
+     */
     case LevelScheme = 'scheme';
 
-    /** The moniker is globally unique */
+    /**
+     * The moniker is globally unique.
+     */
     case LevelGlobal = 'global';
 }

@@ -13,13 +13,19 @@ namespace T3IDE\LanguageServerProtocol\Enumeration;
  */
 enum CodeActionKind: string
 {
-    /** Empty kind. */
+    /**
+     * Empty kind.
+     */
     case KindEmpty = '';
 
-    /** Base kind for quickfix actions: 'quickfix' */
+    /**
+     * Base kind for quickfix actions: 'quickfix'.
+     */
     case KindQuickFix = 'quickfix';
 
-    /** Base kind for refactoring actions: 'refactor' */
+    /**
+     * Base kind for refactoring actions: 'refactor'.
+     */
     case KindRefactor = 'refactor';
 
     /**
@@ -86,7 +92,9 @@ enum CodeActionKind: string
      */
     case KindSource = 'source';
 
-    /** Base kind for an organize imports source action: `source.organizeImports` */
+    /**
+     * Base kind for an organize imports source action: `source.organizeImports`.
+     */
     case KindSourceOrganizeImports = 'source.organizeImports';
 
     /**

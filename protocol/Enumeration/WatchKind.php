@@ -10,12 +10,18 @@ namespace T3IDE\LanguageServerProtocol\Enumeration;
 
 enum WatchKind: int
 {
-    /** Interested in create events. */
+    /**
+     * Interested in create events.
+     */
     case KindCreate = 1;
 
-    /** Interested in change events */
+    /**
+     * Interested in change events.
+     */
     case KindChange = 2;
 
-    /** Interested in delete events */
+    /**
+     * Interested in delete events.
+     */
     case KindDelete = 4;
 }

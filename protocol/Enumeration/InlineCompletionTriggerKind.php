@@ -17,9 +17,13 @@ namespace T3IDE\LanguageServerProtocol\Enumeration;
  */
 enum InlineCompletionTriggerKind: int
 {
-    /** Completion was triggered explicitly by a user gesture. */
+    /**
+     * Completion was triggered explicitly by a user gesture.
+     */
     case KindInvoked = 1;
 
-    /** Completion was triggered automatically while editing. */
+    /**
+     * Completion was triggered automatically while editing.
+     */
     case KindAutomatic = 2;
 }

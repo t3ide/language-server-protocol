@@ -13,12 +13,18 @@ namespace T3IDE\LanguageServerProtocol\Enumeration;
  */
 enum FoldingRangeKind: string
 {
-    /** Folding range for a comment */
+    /**
+     * Folding range for a comment.
+     */
     case KindComment = 'comment';
 
-    /** Folding range for an import or include */
+    /**
+     * Folding range for an import or include.
+     */
     case KindImports = 'imports';
 
-    /** Folding range for a region (e.g. `#region`) */
+    /**
+     * Folding range for a region (e.g. `#region`).
+     */
     case KindRegion = 'region';
 }

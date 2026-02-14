@@ -16,6 +16,8 @@ namespace T3IDE\LanguageServerProtocol\Enumeration;
  */
 enum CompletionItemTag: int
 {
-    /** Render a completion as obsolete, usually using a strike-out. */
+    /**
+     * Render a completion as obsolete, usually using a strike-out.
+     */
     case TagDeprecated = 1;
 }

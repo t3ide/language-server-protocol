@@ -13,15 +13,23 @@ namespace T3IDE\LanguageServerProtocol\Enumeration;
  */
 enum DiagnosticSeverity: int
 {
-    /** Reports an error. */
+    /**
+     * Reports an error.
+     */
     case SeverityError = 1;
 
-    /** Reports a warning. */
+    /**
+     * Reports a warning.
+     */
     case SeverityWarning = 2;
 
-    /** Reports an information. */
+    /**
+     * Reports an information.
+     */
     case SeverityInformation = 3;
 
-    /** Reports a hint. */
+    /**
+     * Reports a hint.
+     */
     case SeverityHint = 4;
 }

@@ -15,6 +15,8 @@ namespace T3IDE\LanguageServerProtocol\Enumeration;
  */
 enum SymbolTag: int
 {
-    /** Render a symbol as obsolete, usually using a strike-out. */
+    /**
+     * Render a symbol as obsolete, usually using a strike-out.
+     */
     case TagDeprecated = 1;
 }

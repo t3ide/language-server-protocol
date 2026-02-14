@@ -15,7 +15,9 @@ namespace T3IDE\LanguageServerProtocol\Enumeration;
  */
 enum PositionEncodingKind: string
 {
-    /** Character offsets count UTF-8 code units (e.g. bytes). */
+    /**
+     * Character offsets count UTF-8 code units (e.g. bytes).
+     */
     case KindUTF8 = 'utf-8';
 
     /**

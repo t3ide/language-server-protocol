@@ -19,9 +19,13 @@ enum TextDocumentSaveReason: int
      */
     case ReasonManual = 1;
 
-    /** Automatic after a delay. */
+    /**
+     * Automatic after a delay.
+     */
     case ReasonAfterDelay = 2;
 
-    /** When the editor lost focus. */
+    /**
+     * When the editor lost focus.
+     */
     case ReasonFocusOut = 3;
 }

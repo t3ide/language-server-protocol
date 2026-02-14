@@ -15,9 +15,13 @@ namespace T3IDE\LanguageServerProtocol\Enumeration;
  */
 enum NotebookCellKind: int
 {
-    /** A markup-cell is formatted source that is used for display. */
+    /**
+     * A markup-cell is formatted source that is used for display.
+     */
     case KindMarkup = 1;
 
-    /** A code-cell is source code. */
+    /**
+     * A code-cell is source code.
+     */
     case KindCode = 2;
 }

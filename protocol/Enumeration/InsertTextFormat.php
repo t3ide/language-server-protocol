@@ -14,7 +14,9 @@ namespace T3IDE\LanguageServerProtocol\Enumeration;
  */
 enum InsertTextFormat: int
 {
-    /** The primary text to be inserted is treated as a plain string. */
+    /**
+     * The primary text to be inserted is treated as a plain string.
+     */
     case FormatPlainText = 1;
 
     /**

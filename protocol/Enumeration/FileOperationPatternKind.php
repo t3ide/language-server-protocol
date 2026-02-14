@@ -16,9 +16,13 @@ namespace T3IDE\LanguageServerProtocol\Enumeration;
  */
 enum FileOperationPatternKind: string
 {
-    /** The pattern matches a file only. */
+    /**
+     * The pattern matches a file only.
+     */
     case KindFile = 'file';
 
-    /** The pattern matches a folder only. */
+    /**
+     * The pattern matches a folder only.
+     */
     case KindFolder = 'folder';
 }

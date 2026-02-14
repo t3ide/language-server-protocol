@@ -10,12 +10,18 @@ namespace T3IDE\LanguageServerProtocol\Enumeration;
 
 enum ResourceOperationKind: string
 {
-    /** Supports creating new files and folders. */
+    /**
+     * Supports creating new files and folders.
+     */
     case KindCreate = 'create';
 
-    /** Supports renaming existing files and folders. */
+    /**
+     * Supports renaming existing files and folders.
+     */
     case KindRename = 'rename';
 
-    /** Supports deleting existing files and folders. */
+    /**
+     * Supports deleting existing files and folders.
+     */
     case KindDelete = 'delete';
 }
