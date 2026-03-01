@@ -9,7 +9,6 @@ declare(strict_types=1);
 namespace T3IDE\LanguageServerProtocol\Structure;
 
 use T3IDE\LanguageServerProtocol\Enumeration\CodeActionKind;
-use T3IDE\LanguageServerProtocol\Enumeration\CodeActionTag;
 use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 
 /**
@@ -45,7 +44,6 @@ class CodeAction extends LspBaseStructure
             'required' => false,
         ],
         'data' => [],
-        'tags' => [],
     ];
 
     /**
@@ -132,15 +130,6 @@ class CodeAction extends LspBaseStructure
     public mixed $data;
 
     /**
-     * Tags for this code action.
-     *
-     * @since 3.18.0 - proposed
-     *
-     * @var list<CodeActionTag>|null
-     */
-    public ?array $tags;
-
-    /**
      * @param string $title a short, human-readable, title for this code action
      * @param CodeActionKind|string $kind The kind of the code action.
      *
@@ -178,10 +167,6 @@ class CodeAction extends LspBaseStructure
      *                    a `textDocument/codeAction` and a `codeAction/resolve` request
      *
      * @since 3.16.0
-     *
-     * @param list<CodeActionTag> $tags tags for this code action
-     *
-     * @since 3.18.0 - proposed
      */
     public function __construct(
         string $title,
@@ -192,7 +177,6 @@ class CodeAction extends LspBaseStructure
         ?WorkspaceEdit $edit = null,
         ?Command $command = null,
         mixed $data = null,
-        ?array $tags = null,
     ) {
         $this->title = $title;
         $this->kind = $kind;
@@ -202,7 +186,6 @@ class CodeAction extends LspBaseStructure
         $this->edit = $edit;
         $this->command = $command;
         $this->data = $data;
-        $this->tags = $tags;
     }
 
     /**

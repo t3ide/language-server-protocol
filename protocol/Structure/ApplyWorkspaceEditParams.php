@@ -22,11 +22,6 @@ class ApplyWorkspaceEditParams extends LspBaseStructure
             'required' => true,
         ],
         'label' => [],
-        'metadata' => [
-            'types' => [WorkspaceEditMetadata::class],
-            'iterable' => false,
-            'required' => false,
-        ],
     ];
 
     /**
@@ -46,34 +41,15 @@ class ApplyWorkspaceEditParams extends LspBaseStructure
     public ?string $label;
 
     /**
-     * Additional data about the edit.
-     *
-     * @since 3.18.0
-     *
-     * @proposed
-     *
-     * @todo is proposed and may be changed
-     *
-     * @var WorkspaceEditMetadata|null
-     */
-    public ?WorkspaceEditMetadata $metadata;
-
-    /**
      * @param WorkspaceEdit $edit the edits to apply
      * @param string $label An optional label of the workspace edit. This label is
      *                      presented in the user interface for example on an undo
      *                      stack to undo the workspace edit.
-     * @param WorkspaceEditMetadata $metadata additional data about the edit
-     *
-     * @since 3.18.0
-     *
-     * @proposed
      */
-    public function __construct(WorkspaceEdit $edit, ?string $label = null, ?WorkspaceEditMetadata $metadata = null)
+    public function __construct(WorkspaceEdit $edit, ?string $label = null)
     {
         $this->edit = $edit;
         $this->label = $label;
-        $this->metadata = $metadata;
     }
 
     /**

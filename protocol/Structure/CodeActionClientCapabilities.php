@@ -31,12 +31,6 @@ class CodeActionClientCapabilities extends LspBaseStructure
             'required' => false,
         ],
         'honorsChangeAnnotations' => [],
-        'documentationSupport' => [],
-        'tagSupport' => [
-            'types' => [CodeActionTagOptions::class],
-            'iterable' => false,
-            'required' => false,
-        ],
     ];
 
     /**
@@ -110,30 +104,6 @@ class CodeActionClientCapabilities extends LspBaseStructure
     public ?bool $honorsChangeAnnotations;
 
     /**
-     * Whether the client supports documentation for a class of
-     * code actions.
-     *
-     * @since 3.18.0
-     *
-     * @proposed
-     *
-     * @todo is proposed and may be changed
-     *
-     * @var bool|null
-     */
-    public ?bool $documentationSupport;
-
-    /**
-     * Client supports the tag property on a code action. Clients
-     * supporting tags have to handle unknown tags gracefully.
-     *
-     * @since 3.18.0 - proposed
-     *
-     * @var CodeActionTagOptions|null
-     */
-    public ?CodeActionTagOptions $tagSupport;
-
-    /**
      * @param bool $dynamicRegistration whether code action supports dynamic registration
      * @param ClientCodeActionLiteralOptions $codeActionLiteralSupport The client support code action literals of type `CodeAction` as a valid
      *                                                                 response of the `textDocument/codeAction` request. If the property is not
@@ -167,18 +137,6 @@ class CodeActionClientCapabilities extends LspBaseStructure
      *                                      for confirmation
      *
      * @since 3.16.0
-     *
-     * @param bool $documentationSupport whether the client supports documentation for a class of
-     *                                   code actions
-     *
-     * @since 3.18.0
-     *
-     * @proposed
-     *
-     * @param CodeActionTagOptions $tagSupport Client supports the tag property on a code action. Clients
-     *                                         supporting tags have to handle unknown tags gracefully.
-     *
-     * @since 3.18.0 - proposed
      */
     public function __construct(
         ?bool $dynamicRegistration = null,
@@ -188,8 +146,6 @@ class CodeActionClientCapabilities extends LspBaseStructure
         ?bool $dataSupport = null,
         ?ClientCodeActionResolveOptions $resolveSupport = null,
         ?bool $honorsChangeAnnotations = null,
-        ?bool $documentationSupport = null,
-        ?CodeActionTagOptions $tagSupport = null,
     ) {
         $this->dynamicRegistration = $dynamicRegistration;
         $this->codeActionLiteralSupport = $codeActionLiteralSupport;
@@ -198,8 +154,6 @@ class CodeActionClientCapabilities extends LspBaseStructure
         $this->dataSupport = $dataSupport;
         $this->resolveSupport = $resolveSupport;
         $this->honorsChangeAnnotations = $honorsChangeAnnotations;
-        $this->documentationSupport = $documentationSupport;
-        $this->tagSupport = $tagSupport;
     }
 
     /**

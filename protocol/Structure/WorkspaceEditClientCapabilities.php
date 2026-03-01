@@ -28,8 +28,6 @@ class WorkspaceEditClientCapabilities extends LspBaseStructure
             'iterable' => false,
             'required' => false,
         ],
-        'metadataSupport' => [],
-        'snippetEditSupport' => [],
     ];
 
     /**
@@ -83,32 +81,6 @@ class WorkspaceEditClientCapabilities extends LspBaseStructure
     public ?ChangeAnnotationsSupportOptions $changeAnnotationSupport;
 
     /**
-     * Whether the client supports `WorkspaceEditMetadata` in `WorkspaceEdit`s.
-     *
-     * @since 3.18.0
-     *
-     * @proposed
-     *
-     * @todo is proposed and may be changed
-     *
-     * @var bool|null
-     */
-    public ?bool $metadataSupport;
-
-    /**
-     * Whether the client supports snippets as text edits.
-     *
-     * @since 3.18.0
-     *
-     * @proposed
-     *
-     * @todo is proposed and may be changed
-     *
-     * @var bool|null
-     */
-    public ?bool $snippetEditSupport;
-
-    /**
      * @param bool $documentChanges The client supports versioned document changes in `WorkspaceEdit`s
      * @param list<ResourceOperationKind> $resourceOperations The resource operations the client supports. Clients should at least
      *                                                        support 'create', 'rename' and 'delete' files and folders.
@@ -132,18 +104,6 @@ class WorkspaceEditClientCapabilities extends LspBaseStructure
      *                                                                 create file, rename file and delete file changes
      *
      * @since 3.16.0
-     *
-     * @param bool $metadataSupport whether the client supports `WorkspaceEditMetadata` in `WorkspaceEdit`s
-     *
-     * @since 3.18.0
-     *
-     * @proposed
-     *
-     * @param bool $snippetEditSupport whether the client supports snippets as text edits
-     *
-     * @since 3.18.0
-     *
-     * @proposed
      */
     public function __construct(
         ?bool $documentChanges = null,
@@ -151,16 +111,12 @@ class WorkspaceEditClientCapabilities extends LspBaseStructure
         ?FailureHandlingKind $failureHandling = null,
         ?bool $normalizesLineEndings = null,
         ?ChangeAnnotationsSupportOptions $changeAnnotationSupport = null,
-        ?bool $metadataSupport = null,
-        ?bool $snippetEditSupport = null,
     ) {
         $this->documentChanges = $documentChanges;
         $this->resourceOperations = $resourceOperations;
         $this->failureHandling = $failureHandling;
         $this->normalizesLineEndings = $normalizesLineEndings;
         $this->changeAnnotationSupport = $changeAnnotationSupport;
-        $this->metadataSupport = $metadataSupport;
-        $this->snippetEditSupport = $snippetEditSupport;
     }
 
     /**

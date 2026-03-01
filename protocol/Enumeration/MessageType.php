@@ -32,15 +32,4 @@ enum MessageType: int
      * A log message.
      */
     case TypeLog = 4;
-
-    /**
-     * A debug message.
-     *
-     * @since 3.18.0
-     *
-     * @proposed
-     *
-     * @todo is proposed and may be changed
-     */
-    case TypeDebug = 5;
 }

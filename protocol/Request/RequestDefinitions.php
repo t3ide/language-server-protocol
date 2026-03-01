@@ -50,7 +50,6 @@ use T3IDE\LanguageServerProtocol\Structure\DocumentOnTypeFormattingParams;
 use T3IDE\LanguageServerProtocol\Structure\DocumentOnTypeFormattingRegistrationOptions;
 use T3IDE\LanguageServerProtocol\Structure\DocumentRangeFormattingParams;
 use T3IDE\LanguageServerProtocol\Structure\DocumentRangeFormattingRegistrationOptions;
-use T3IDE\LanguageServerProtocol\Structure\DocumentRangesFormattingParams;
 use T3IDE\LanguageServerProtocol\Structure\DocumentSymbolParams;
 use T3IDE\LanguageServerProtocol\Structure\DocumentSymbolRegistrationOptions;
 use T3IDE\LanguageServerProtocol\Structure\ExecuteCommandParams;
@@ -69,9 +68,6 @@ use T3IDE\LanguageServerProtocol\Structure\InitializeResult;
 use T3IDE\LanguageServerProtocol\Structure\InlayHint;
 use T3IDE\LanguageServerProtocol\Structure\InlayHintParams;
 use T3IDE\LanguageServerProtocol\Structure\InlayHintRegistrationOptions;
-use T3IDE\LanguageServerProtocol\Structure\InlineCompletionList;
-use T3IDE\LanguageServerProtocol\Structure\InlineCompletionParams;
-use T3IDE\LanguageServerProtocol\Structure\InlineCompletionRegistrationOptions;
 use T3IDE\LanguageServerProtocol\Structure\InlineValueParams;
 use T3IDE\LanguageServerProtocol\Structure\InlineValueRegistrationOptions;
 use T3IDE\LanguageServerProtocol\Structure\LinkedEditingRangeParams;
@@ -109,10 +105,6 @@ use T3IDE\LanguageServerProtocol\Structure\ShowMessageRequestParams;
 use T3IDE\LanguageServerProtocol\Structure\SignatureHelp;
 use T3IDE\LanguageServerProtocol\Structure\SignatureHelpParams;
 use T3IDE\LanguageServerProtocol\Structure\SignatureHelpRegistrationOptions;
-use T3IDE\LanguageServerProtocol\Structure\TextDocumentContentParams;
-use T3IDE\LanguageServerProtocol\Structure\TextDocumentContentRefreshParams;
-use T3IDE\LanguageServerProtocol\Structure\TextDocumentContentRegistrationOptions;
-use T3IDE\LanguageServerProtocol\Structure\TextDocumentContentResult;
 use T3IDE\LanguageServerProtocol\Structure\TextDocumentRegistrationOptions;
 use T3IDE\LanguageServerProtocol\Structure\TypeDefinitionParams;
 use T3IDE\LanguageServerProtocol\Structure\TypeDefinitionRegistrationOptions;
@@ -165,7 +157,6 @@ class RequestDefinitions
         RequestMethods::HOVER_REQUEST => self::HOVER_REQUEST,
         RequestMethods::IMPLEMENTATION_REQUEST => self::IMPLEMENTATION_REQUEST,
         RequestMethods::INLAY_HINT_REQUEST => self::INLAY_HINT_REQUEST,
-        RequestMethods::INLINE_COMPLETION_REQUEST => self::INLINE_COMPLETION_REQUEST,
         RequestMethods::INLINE_VALUE_REQUEST => self::INLINE_VALUE_REQUEST,
         RequestMethods::LINKED_EDITING_RANGE_REQUEST => self::LINKED_EDITING_RANGE_REQUEST,
         RequestMethods::MONIKER_REQUEST => self::MONIKER_REQUEST,
@@ -174,7 +165,6 @@ class RequestDefinitions
         RequestMethods::PREPARE_RENAME_REQUEST => self::PREPARE_RENAME_REQUEST,
         RequestMethods::TYPE_HIERARCHY_PREPARE_REQUEST => self::TYPE_HIERARCHY_PREPARE_REQUEST,
         RequestMethods::DOCUMENT_RANGE_FORMATTING_REQUEST => self::DOCUMENT_RANGE_FORMATTING_REQUEST,
-        RequestMethods::DOCUMENT_RANGES_FORMATTING_REQUEST => self::DOCUMENT_RANGES_FORMATTING_REQUEST,
         RequestMethods::REFERENCES_REQUEST => self::REFERENCES_REQUEST,
         RequestMethods::RENAME_REQUEST => self::RENAME_REQUEST,
         RequestMethods::SELECTION_RANGE_REQUEST => self::SELECTION_RANGE_REQUEST,
@@ -195,13 +185,10 @@ class RequestDefinitions
         RequestMethods::WORKSPACE_DIAGNOSTIC_REQUEST => self::WORKSPACE_DIAGNOSTIC_REQUEST,
         RequestMethods::DIAGNOSTIC_REFRESH_REQUEST => self::DIAGNOSTIC_REFRESH_REQUEST,
         RequestMethods::EXECUTE_COMMAND_REQUEST => self::EXECUTE_COMMAND_REQUEST,
-        RequestMethods::FOLDING_RANGE_REFRESH_REQUEST => self::FOLDING_RANGE_REFRESH_REQUEST,
         RequestMethods::INLAY_HINT_REFRESH_REQUEST => self::INLAY_HINT_REFRESH_REQUEST,
         RequestMethods::INLINE_VALUE_REFRESH_REQUEST => self::INLINE_VALUE_REFRESH_REQUEST,
         RequestMethods::SEMANTIC_TOKENS_REFRESH_REQUEST => self::SEMANTIC_TOKENS_REFRESH_REQUEST,
         RequestMethods::WORKSPACE_SYMBOL_REQUEST => self::WORKSPACE_SYMBOL_REQUEST,
-        RequestMethods::TEXT_DOCUMENT_CONTENT_REQUEST => self::TEXT_DOCUMENT_CONTENT_REQUEST,
-        RequestMethods::TEXT_DOCUMENT_CONTENT_REFRESH_REQUEST => self::TEXT_DOCUMENT_CONTENT_REFRESH_REQUEST,
         RequestMethods::WILL_CREATE_FILES_REQUEST => self::WILL_CREATE_FILES_REQUEST,
         RequestMethods::WILL_DELETE_FILES_REQUEST => self::WILL_DELETE_FILES_REQUEST,
         RequestMethods::WILL_RENAME_FILES_REQUEST => self::WILL_RENAME_FILES_REQUEST,
@@ -696,31 +683,6 @@ class RequestDefinitions
     ];
 
     /**
-     * Request "textDocument/inlineCompletion".
-     *
-     * A request to provide inline completions in a document. The request's parameter is of
-     * type {@link InlineCompletionParams}, the response is of type
-     * {@link InlineCompletion InlineCompletion[]} or a Thenable that resolves to such.
-     *
-     * @since 3.18.0
-     *
-     * @proposed
-     *
-     * @todo is proposed and may be changed
-     */
-    public const INLINE_COMPLETION_REQUEST = [
-        'method' => 'textDocument/inlineCompletion',
-        'typeName' => 'InlineCompletionRequest',
-        'clientCapability' => 'textDocument.inlineCompletion',
-        'messageDirection' => MessageDirection::ClientToServer,
-        'partialResult' => 'array',
-        'registrationOptions' => InlineCompletionRegistrationOptions::class,
-        'result' => InlineCompletionList::class . '|array',
-        'serverCapability' => 'inlineCompletionProvider',
-        'params' => InlineCompletionParams::class,
-    ];
-
-    /**
      * Request "textDocument/inlineValue".
      *
      * A request to provide inline values in a document. The request's parameter is of
@@ -863,28 +825,6 @@ class RequestDefinitions
         'result' => 'array',
         'serverCapability' => 'documentRangeFormattingProvider',
         'params' => DocumentRangeFormattingParams::class,
-    ];
-
-    /**
-     * Request "textDocument/rangesFormatting".
-     *
-     * A request to format ranges in a document.
-     *
-     * @since 3.18.0
-     *
-     * @proposed
-     *
-     * @todo is proposed and may be changed
-     */
-    public const DOCUMENT_RANGES_FORMATTING_REQUEST = [
-        'method' => 'textDocument/rangesFormatting',
-        'typeName' => 'DocumentRangesFormattingRequest',
-        'clientCapability' => 'textDocument.rangeFormatting.rangesSupport',
-        'messageDirection' => MessageDirection::ClientToServer,
-        'registrationOptions' => DocumentRangeFormattingRegistrationOptions::class,
-        'result' => 'array',
-        'serverCapability' => 'documentRangeFormattingProvider.rangesSupport',
-        'params' => DocumentRangesFormattingParams::class,
     ];
 
     /**
@@ -1232,23 +1172,6 @@ class RequestDefinitions
     ];
 
     /**
-     * Request "workspace/foldingRange/refresh".
-     *
-     * @since 3.18.0
-     *
-     * @proposed
-     *
-     * @todo is proposed and may be changed
-     */
-    public const FOLDING_RANGE_REFRESH_REQUEST = [
-        'method' => 'workspace/foldingRange/refresh',
-        'typeName' => 'FoldingRangeRefreshRequest',
-        'clientCapability' => 'workspace.foldingRange.refreshSupport',
-        'messageDirection' => MessageDirection::ServerToClient,
-        'result' => 'null',
-    ];
-
-    /**
      * Request "workspace/inlayHint/refresh".
      *
      * @since 3.17.0
@@ -1312,49 +1235,6 @@ class RequestDefinitions
         'result' => 'array',
         'serverCapability' => 'workspaceSymbolProvider',
         'params' => WorkspaceSymbolParams::class,
-    ];
-
-    /**
-     * Request "workspace/textDocumentContent".
-     *
-     * The `workspace/textDocumentContent` request is sent from the client to the
-     * server to request the content of a text document.
-     *
-     * @since 3.18.0
-     *
-     * @proposed
-     *
-     * @todo is proposed and may be changed
-     */
-    public const TEXT_DOCUMENT_CONTENT_REQUEST = [
-        'method' => 'workspace/textDocumentContent',
-        'typeName' => 'TextDocumentContentRequest',
-        'clientCapability' => 'workspace.textDocumentContent',
-        'messageDirection' => MessageDirection::ClientToServer,
-        'registrationOptions' => TextDocumentContentRegistrationOptions::class,
-        'result' => TextDocumentContentResult::class,
-        'serverCapability' => 'workspace.textDocumentContent',
-        'params' => TextDocumentContentParams::class,
-    ];
-
-    /**
-     * Request "workspace/textDocumentContent/refresh".
-     *
-     * The `workspace/textDocumentContent` request is sent from the server to the client to refresh
-     * the content of a specific text document.
-     *
-     * @since 3.18.0
-     *
-     * @proposed
-     *
-     * @todo is proposed and may be changed
-     */
-    public const TEXT_DOCUMENT_CONTENT_REFRESH_REQUEST = [
-        'method' => 'workspace/textDocumentContent/refresh',
-        'typeName' => 'TextDocumentContentRefreshRequest',
-        'messageDirection' => MessageDirection::ServerToClient,
-        'result' => 'null',
-        'params' => TextDocumentContentRefreshParams::class,
     ];
 
     /**

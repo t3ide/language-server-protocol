@@ -74,16 +74,6 @@ class WorkspaceClientCapabilities extends LspBaseStructure
             'iterable' => false,
             'required' => false,
         ],
-        'foldingRange' => [
-            'types' => [FoldingRangeWorkspaceClientCapabilities::class],
-            'iterable' => false,
-            'required' => false,
-        ],
-        'textDocumentContent' => [
-            'types' => [TextDocumentContentClientCapabilities::class],
-            'iterable' => false,
-            'required' => false,
-        ],
     ];
 
     /**
@@ -208,32 +198,6 @@ class WorkspaceClientCapabilities extends LspBaseStructure
     public ?DiagnosticWorkspaceClientCapabilities $diagnostics;
 
     /**
-     * Capabilities specific to the folding range requests scoped to the workspace.
-     *
-     * @since 3.18.0
-     *
-     * @proposed
-     *
-     * @todo is proposed and may be changed
-     *
-     * @var FoldingRangeWorkspaceClientCapabilities|null
-     */
-    public ?FoldingRangeWorkspaceClientCapabilities $foldingRange;
-
-    /**
-     * Capabilities specific to the `workspace/textDocumentContent` request.
-     *
-     * @since 3.18.0
-     *
-     * @proposed
-     *
-     * @todo is proposed and may be changed
-     *
-     * @var TextDocumentContentClientCapabilities|null
-     */
-    public ?TextDocumentContentClientCapabilities $textDocumentContent;
-
-    /**
      * @param bool $applyEdit The client supports applying batch edits
      *                        to the workspace by supporting the request
      *                        'workspace/applyEdit'
@@ -277,18 +241,6 @@ class WorkspaceClientCapabilities extends LspBaseStructure
      *                                                           workspace
      *
      * @since 3.17.0.
-     *
-     * @param FoldingRangeWorkspaceClientCapabilities $foldingRange capabilities specific to the folding range requests scoped to the workspace
-     *
-     * @since 3.18.0
-     *
-     * @proposed
-     *
-     * @param TextDocumentContentClientCapabilities $textDocumentContent capabilities specific to the `workspace/textDocumentContent` request
-     *
-     * @since 3.18.0
-     *
-     * @proposed
      */
     public function __construct(
         ?bool $applyEdit = null,
@@ -305,8 +257,6 @@ class WorkspaceClientCapabilities extends LspBaseStructure
         ?InlineValueWorkspaceClientCapabilities $inlineValue = null,
         ?InlayHintWorkspaceClientCapabilities $inlayHint = null,
         ?DiagnosticWorkspaceClientCapabilities $diagnostics = null,
-        ?FoldingRangeWorkspaceClientCapabilities $foldingRange = null,
-        ?TextDocumentContentClientCapabilities $textDocumentContent = null,
     ) {
         $this->applyEdit = $applyEdit;
         $this->workspaceEdit = $workspaceEdit;
@@ -322,8 +272,6 @@ class WorkspaceClientCapabilities extends LspBaseStructure
         $this->inlineValue = $inlineValue;
         $this->inlayHint = $inlayHint;
         $this->diagnostics = $diagnostics;
-        $this->foldingRange = $foldingRange;
-        $this->textDocumentContent = $textDocumentContent;
     }
 
     /**

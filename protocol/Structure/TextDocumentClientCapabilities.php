@@ -21,11 +21,6 @@ class TextDocumentClientCapabilities extends LspBaseStructure
             'iterable' => false,
             'required' => false,
         ],
-        'filters' => [
-            'types' => [TextDocumentFilterClientCapabilities::class],
-            'iterable' => false,
-            'required' => false,
-        ],
         'completion' => [
             'types' => [CompletionClientCapabilities::class],
             'iterable' => false,
@@ -171,11 +166,6 @@ class TextDocumentClientCapabilities extends LspBaseStructure
             'iterable' => false,
             'required' => false,
         ],
-        'inlineCompletion' => [
-            'types' => [InlineCompletionClientCapabilities::class],
-            'iterable' => false,
-            'required' => false,
-        ],
     ];
 
     /**
@@ -184,15 +174,6 @@ class TextDocumentClientCapabilities extends LspBaseStructure
      * @var TextDocumentSyncClientCapabilities|null
      */
     public ?TextDocumentSyncClientCapabilities $synchronization;
-
-    /**
-     * Defines which filters the client supports.
-     *
-     * @since 3.18.0
-     *
-     * @var TextDocumentFilterClientCapabilities|null
-     */
-    public ?TextDocumentFilterClientCapabilities $filters;
 
     /**
      * Capabilities specific to the `textDocument/completion` request.
@@ -427,24 +408,7 @@ class TextDocumentClientCapabilities extends LspBaseStructure
     public ?DiagnosticClientCapabilities $diagnostic;
 
     /**
-     * Client capabilities specific to inline completions.
-     *
-     * @since 3.18.0
-     *
-     * @proposed
-     *
-     * @todo is proposed and may be changed
-     *
-     * @var InlineCompletionClientCapabilities|null
-     */
-    public ?InlineCompletionClientCapabilities $inlineCompletion;
-
-    /**
      * @param TextDocumentSyncClientCapabilities $synchronization defines which synchronization capabilities the client supports
-     * @param TextDocumentFilterClientCapabilities $filters defines which filters the client supports
-     *
-     * @since 3.18.0
-     *
      * @param CompletionClientCapabilities $completion capabilities specific to the `textDocument/completion` request
      * @param HoverClientCapabilities $hover capabilities specific to the `textDocument/hover` request
      * @param SignatureHelpClientCapabilities $signatureHelp capabilities specific to the `textDocument/signatureHelp` request
@@ -516,16 +480,9 @@ class TextDocumentClientCapabilities extends LspBaseStructure
      * @param DiagnosticClientCapabilities $diagnostic capabilities specific to the diagnostic pull model
      *
      * @since 3.17.0
-     *
-     * @param InlineCompletionClientCapabilities $inlineCompletion client capabilities specific to inline completions
-     *
-     * @since 3.18.0
-     *
-     * @proposed
      */
     public function __construct(
         ?TextDocumentSyncClientCapabilities $synchronization = null,
-        ?TextDocumentFilterClientCapabilities $filters = null,
         ?CompletionClientCapabilities $completion = null,
         ?HoverClientCapabilities $hover = null,
         ?SignatureHelpClientCapabilities $signatureHelp = null,
@@ -555,10 +512,8 @@ class TextDocumentClientCapabilities extends LspBaseStructure
         ?InlineValueClientCapabilities $inlineValue = null,
         ?InlayHintClientCapabilities $inlayHint = null,
         ?DiagnosticClientCapabilities $diagnostic = null,
-        ?InlineCompletionClientCapabilities $inlineCompletion = null,
     ) {
         $this->synchronization = $synchronization;
-        $this->filters = $filters;
         $this->completion = $completion;
         $this->hover = $hover;
         $this->signatureHelp = $signatureHelp;
@@ -588,7 +543,6 @@ class TextDocumentClientCapabilities extends LspBaseStructure
         $this->inlineValue = $inlineValue;
         $this->inlayHint = $inlayHint;
         $this->diagnostic = $diagnostic;
-        $this->inlineCompletion = $inlineCompletion;
     }
 
     /**

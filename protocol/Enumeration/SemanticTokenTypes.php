@@ -49,9 +49,4 @@ enum SemanticTokenTypes: string
      * @since 3.17.0
      */
     case TypeDecorator = 'decorator';
-
-    /**
-     * @since 3.18.0
-     */
-    case TypeLabel = 'label';
 }

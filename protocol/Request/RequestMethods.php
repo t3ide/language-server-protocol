@@ -262,21 +262,6 @@ class RequestMethods
     public const INLAY_HINT_REQUEST = 'textDocument/inlayHint';
 
     /**
-     * InlineCompletionRequest "textDocument/inlineCompletion".
-     *
-     * A request to provide inline completions in a document. The request's parameter is of
-     * type {@link InlineCompletionParams}, the response is of type
-     * {@link InlineCompletion InlineCompletion[]} or a Thenable that resolves to such.
-     *
-     * @since 3.18.0
-     *
-     * @proposed
-     *
-     * @todo is proposed and may be changed
-     */
-    public const INLINE_COMPLETION_REQUEST = 'textDocument/inlineCompletion';
-
-    /**
      * InlineValueRequest "textDocument/inlineValue".
      *
      * A request to provide inline values in a document. The request's parameter is of
@@ -347,19 +332,6 @@ class RequestMethods
      * A request to format a range in a document.
      */
     public const DOCUMENT_RANGE_FORMATTING_REQUEST = 'textDocument/rangeFormatting';
-
-    /**
-     * DocumentRangesFormattingRequest "textDocument/rangesFormatting".
-     *
-     * A request to format ranges in a document.
-     *
-     * @since 3.18.0
-     *
-     * @proposed
-     *
-     * @todo is proposed and may be changed
-     */
-    public const DOCUMENT_RANGES_FORMATTING_REQUEST = 'textDocument/rangesFormatting';
 
     /**
      * ReferencesRequest "textDocument/references".
@@ -537,17 +509,6 @@ class RequestMethods
     public const EXECUTE_COMMAND_REQUEST = 'workspace/executeCommand';
 
     /**
-     * FoldingRangeRefreshRequest "workspace/foldingRange/refresh".
-     *
-     * @since 3.18.0
-     *
-     * @proposed
-     *
-     * @todo is proposed and may be changed
-     */
-    public const FOLDING_RANGE_REFRESH_REQUEST = 'workspace/foldingRange/refresh';
-
-    /**
      * InlayHintRefreshRequest "workspace/inlayHint/refresh".
      *
      * @since 3.17.0
@@ -584,34 +545,6 @@ class RequestMethods
      * `workspace.symbol.resolveSupport`.
      */
     public const WORKSPACE_SYMBOL_REQUEST = 'workspace/symbol';
-
-    /**
-     * TextDocumentContentRequest "workspace/textDocumentContent".
-     *
-     * The `workspace/textDocumentContent` request is sent from the client to the
-     * server to request the content of a text document.
-     *
-     * @since 3.18.0
-     *
-     * @proposed
-     *
-     * @todo is proposed and may be changed
-     */
-    public const TEXT_DOCUMENT_CONTENT_REQUEST = 'workspace/textDocumentContent';
-
-    /**
-     * TextDocumentContentRefreshRequest "workspace/textDocumentContent/refresh".
-     *
-     * The `workspace/textDocumentContent` request is sent from the server to the client to refresh
-     * the content of a specific text document.
-     *
-     * @since 3.18.0
-     *
-     * @proposed
-     *
-     * @todo is proposed and may be changed
-     */
-    public const TEXT_DOCUMENT_CONTENT_REFRESH_REQUEST = 'workspace/textDocumentContent/refresh';
 
     /**
      * WillCreateFilesRequest "workspace/willCreateFiles".

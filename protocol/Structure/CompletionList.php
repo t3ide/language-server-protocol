@@ -28,11 +28,6 @@ class CompletionList extends LspBaseStructure
             'iterable' => false,
             'required' => false,
         ],
-        'applyKind' => [
-            'types' => [CompletionItemApplyKinds::class],
-            'iterable' => false,
-            'required' => false,
-        ],
     ];
 
     /**
@@ -74,29 +69,6 @@ class CompletionList extends LspBaseStructure
     public ?CompletionItemDefaults $itemDefaults;
 
     /**
-     * Specifies how fields from a completion item should be combined with those
-     * from `completionList.itemDefaults`.
-     *
-     * If unspecified, all fields will be treated as ApplyKind.Replace.
-     *
-     * If a field's value is ApplyKind.Replace, the value from a completion item
-     * (if provided and not `null`) will always be used instead of the value
-     * from `completionItem.itemDefaults`.
-     *
-     * If a field's value is ApplyKind.Merge, the values will be merged using
-     * the rules defined against each field below.
-     *
-     * Servers are only allowed to return `applyKind` if the client
-     * signals support for this via the `completionList.applyKindSupport`
-     * capability.
-     *
-     * @since 3.18.0
-     *
-     * @var CompletionItemApplyKinds|null
-     */
-    public ?CompletionItemApplyKinds $applyKind;
-
-    /**
      * @param bool $isIncomplete This list it not complete. Further typing results in recomputing this list.
      *
      * Recomputed lists have all their items replaced (not appended) in the
@@ -117,35 +89,12 @@ class CompletionList extends LspBaseStructure
      * capability.
      *
      * @since 3.17.0
-     *
-     * @param CompletionItemApplyKinds $applyKind Specifies how fields from a completion item should be combined with those
-     *                                            from `completionList.itemDefaults`.
-     *
-     * If unspecified, all fields will be treated as ApplyKind.Replace.
-     *
-     * If a field's value is ApplyKind.Replace, the value from a completion item
-     * (if provided and not `null`) will always be used instead of the value
-     * from `completionItem.itemDefaults`.
-     *
-     * If a field's value is ApplyKind.Merge, the values will be merged using
-     * the rules defined against each field below.
-     *
-     * Servers are only allowed to return `applyKind` if the client
-     * signals support for this via the `completionList.applyKindSupport`
-     * capability.
-     *
-     * @since 3.18.0
      */
-    public function __construct(
-        bool $isIncomplete,
-        array $items,
-        ?CompletionItemDefaults $itemDefaults = null,
-        ?CompletionItemApplyKinds $applyKind = null,
-    ) {
+    public function __construct(bool $isIncomplete, array $items, ?CompletionItemDefaults $itemDefaults = null)
+    {
         $this->isIncomplete = $isIncomplete;
         $this->items = $items;
         $this->itemDefaults = $itemDefaults;
-        $this->applyKind = $applyKind;
     }
 
     /**

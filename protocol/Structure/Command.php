@@ -21,7 +21,6 @@ class Command extends LspBaseStructure
     public const PROPERTIES_DEFINITION = [
         'title' => ['required' => true],
         'command' => ['required' => true],
-        'tooltip' => [],
         'arguments' => [],
     ];
 
@@ -40,19 +39,6 @@ class Command extends LspBaseStructure
     public string $command;
 
     /**
-     * An optional tooltip.
-     *
-     * @since 3.18.0
-     *
-     * @proposed
-     *
-     * @todo is proposed and may be changed
-     *
-     * @var string|null
-     */
-    public ?string $tooltip;
-
-    /**
      * Arguments that the command handler should be
      * invoked with.
      *
@@ -63,20 +49,13 @@ class Command extends LspBaseStructure
     /**
      * @param string $title title of the command, like `save`
      * @param string $command the identifier of the actual command handler
-     * @param string $tooltip an optional tooltip
-     *
-     * @since 3.18.0
-     *
-     * @proposed
-     *
      * @param list<mixed> $arguments arguments that the command handler should be
      *                               invoked with
      */
-    public function __construct(string $title, string $command, ?string $tooltip = null, ?array $arguments = null)
+    public function __construct(string $title, string $command, ?array $arguments = null)
     {
         $this->title = $title;
         $this->command = $command;
-        $this->tooltip = $tooltip;
         $this->arguments = $arguments;
     }
 

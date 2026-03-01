@@ -26,7 +26,6 @@ class DocumentRangeFormattingRegistrationOptions extends TextDocumentRegistratio
             'iterable' => true,
             'required' => true,
         ],
-        'rangesSupport' => [],
         'workDoneProgress' => [],
     ];
 
@@ -39,19 +38,6 @@ class DocumentRangeFormattingRegistrationOptions extends TextDocumentRegistratio
     public array $documentSelector;
 
     /**
-     * Whether the server supports formatting multiple ranges at once.
-     *
-     * @since 3.18.0
-     *
-     * @proposed
-     *
-     * @todo is proposed and may be changed
-     *
-     * @var bool|null
-     */
-    public ?bool $rangesSupport;
-
-    /**
      * @var bool|null
      */
     public ?bool $workDoneProgress;
@@ -59,18 +45,11 @@ class DocumentRangeFormattingRegistrationOptions extends TextDocumentRegistratio
     /**
      * @param list<NotebookCellTextDocumentFilter|TextDocumentFilterLanguage|TextDocumentFilterPattern|TextDocumentFilterScheme> $documentSelector A document selector to identify the scope of the registration. If set to null
      *                                                                                                                                             the document selector provided on the client side will be used.
-     * @param bool $rangesSupport whether the server supports formatting multiple ranges at once
-     *
-     * @since 3.18.0
-     *
-     * @proposed
-     *
      * @param bool $workDoneProgress
      */
-    public function __construct(array $documentSelector, ?bool $rangesSupport = null, ?bool $workDoneProgress = null)
+    public function __construct(array $documentSelector, ?bool $workDoneProgress = null)
     {
         $this->documentSelector = $documentSelector;
-        $this->rangesSupport = $rangesSupport;
         $this->workDoneProgress = $workDoneProgress;
     }
 

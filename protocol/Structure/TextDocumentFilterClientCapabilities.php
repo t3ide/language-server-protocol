@@ -12,25 +12,10 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
 
 class TextDocumentFilterClientCapabilities extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['relativePatternSupport' => []];
+    public const PROPERTIES_DEFINITION = [];
 
-    /**
-     * The client supports Relative Patterns.
-     *
-     * @since 3.18.0
-     *
-     * @var bool|null
-     */
-    public ?bool $relativePatternSupport;
-
-    /**
-     * @param bool $relativePatternSupport the client supports Relative Patterns
-     *
-     * @since 3.18.0
-     */
-    public function __construct(?bool $relativePatternSupport = null)
+    public function __construct()
     {
-        $this->relativePatternSupport = $relativePatternSupport;
     }
 
     /**

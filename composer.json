@@ -47,7 +47,7 @@
         "fix": "@php vendor/bin/php-cs-fixer fix protocol",
         "generate": [
             "rm -Rf ./protocol/Structure ./protocol/Enumeration",
-            "@php generator/generate.php"
+            "@php generator/generate.php --max-version=3.17"
         ],
         "integrate": [
             "./vendor/bin/phpunit",

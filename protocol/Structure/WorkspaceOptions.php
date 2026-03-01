@@ -28,14 +28,6 @@ class WorkspaceOptions extends LspBaseStructure
             'iterable' => false,
             'required' => false,
         ],
-        'textDocumentContent' => [
-            'types' => [
-                TextDocumentContentOptions::class,
-                TextDocumentContentRegistrationOptions::class,
-            ],
-            'iterable' => false,
-            'required' => false,
-        ],
     ];
 
     /**
@@ -57,19 +49,6 @@ class WorkspaceOptions extends LspBaseStructure
     public ?FileOperationOptions $fileOperations;
 
     /**
-     * The server supports the `workspace/textDocumentContent` request.
-     *
-     * @since 3.18.0
-     *
-     * @proposed
-     *
-     * @todo is proposed and may be changed
-     *
-     * @var TextDocumentContentOptions|TextDocumentContentRegistrationOptions|null
-     */
-    public TextDocumentContentOptions|TextDocumentContentRegistrationOptions|null $textDocumentContent;
-
-    /**
      * @param WorkspaceFoldersServerCapabilities $workspaceFolders the server supports workspace folder
      *
      * @since 3.6.0
@@ -77,21 +56,13 @@ class WorkspaceOptions extends LspBaseStructure
      * @param FileOperationOptions $fileOperations the server is interested in notifications/requests for operations on files
      *
      * @since 3.16.0
-     *
-     * @param TextDocumentContentOptions|TextDocumentContentRegistrationOptions $textDocumentContent the server supports the `workspace/textDocumentContent` request
-     *
-     * @since 3.18.0
-     *
-     * @proposed
      */
     public function __construct(
         ?WorkspaceFoldersServerCapabilities $workspaceFolders = null,
         ?FileOperationOptions $fileOperations = null,
-        TextDocumentContentOptions|TextDocumentContentRegistrationOptions|null $textDocumentContent = null,
     ) {
         $this->workspaceFolders = $workspaceFolders;
         $this->fileOperations = $fileOperations;
-        $this->textDocumentContent = $textDocumentContent;
     }
 
     /**

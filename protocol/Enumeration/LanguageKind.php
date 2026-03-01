@@ -24,24 +24,6 @@ enum LanguageKind: string
     case KindCPP = 'cpp';
     case KindCSharp = 'csharp';
     case KindCSS = 'css';
-
-    /**
-     * @since 3.18.0
-     *
-     * @proposed
-     *
-     * @todo is proposed and may be changed
-     */
-    case KindD = 'd';
-
-    /**
-     * @since 3.18.0
-     *
-     * @proposed
-     *
-     * @todo is proposed and may be changed
-     */
-    case KindDelphi = 'pascal';
     case KindDiff = 'diff';
     case KindDart = 'dart';
     case KindDockerfile = 'dockerfile';

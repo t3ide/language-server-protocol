@@ -54,24 +54,6 @@ enum CodeActionKind: string
     case KindRefactorInline = 'refactor.inline';
 
     /**
-     * Base kind for refactoring move actions: `refactor.move`.
-     *
-     * Example move actions:
-     *
-     * - Move a function to a new file
-     * - Move a property between classes
-     * - Move method to base class
-     * - ...
-     *
-     * @since 3.18.0
-     *
-     * @proposed
-     *
-     * @todo is proposed and may be changed
-     */
-    case KindRefactorMove = 'refactor.move';
-
-    /**
      * Base kind for refactoring rewrite actions: 'refactor.rewrite'.
      *
      * Example rewrite actions:
@@ -106,12 +88,4 @@ enum CodeActionKind: string
      * @since 3.15.0
      */
     case KindSourceFixAll = 'source.fixAll';
-
-    /**
-     * Base kind for all code actions applying to the entire notebook's scope. CodeActionKinds using
-     * this should always begin with `notebook.`.
-     *
-     * @since 3.18.0
-     */
-    case KindNotebook = 'notebook';
 }

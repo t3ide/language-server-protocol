@@ -225,11 +225,6 @@ class ServerCapabilities extends LspBaseStructure
             'iterable' => false,
             'required' => false,
         ],
-        'inlineCompletionProvider' => [
-            'types' => [InlineCompletionOptions::class],
-            'iterable' => false,
-            'required' => false,
-        ],
         'workspace' => [
             'types' => [WorkspaceOptions::class],
             'iterable' => false,
@@ -502,19 +497,6 @@ class ServerCapabilities extends LspBaseStructure
     public DiagnosticOptions|DiagnosticRegistrationOptions|null $diagnosticProvider;
 
     /**
-     * Inline completion options used during static registration.
-     *
-     * @since 3.18.0
-     *
-     * @proposed
-     *
-     * @todo is proposed and may be changed
-     *
-     * @var bool|InlineCompletionOptions|null
-     */
-    public bool|InlineCompletionOptions|null $inlineCompletionProvider;
-
-    /**
      * Workspace specific server capabilities.
      *
      * @var WorkspaceOptions|null
@@ -604,12 +586,6 @@ class ServerCapabilities extends LspBaseStructure
      *
      * @since 3.17.0
      *
-     * @param bool|InlineCompletionOptions $inlineCompletionProvider inline completion options used during static registration
-     *
-     * @since 3.18.0
-     *
-     * @proposed
-     *
      * @param WorkspaceOptions $workspace workspace specific server capabilities
      * @param mixed $experimental experimental server capabilities
      */
@@ -647,7 +623,6 @@ class ServerCapabilities extends LspBaseStructure
         bool|InlineValueOptions|InlineValueRegistrationOptions|null $inlineValueProvider = null,
         bool|InlayHintOptions|InlayHintRegistrationOptions|null $inlayHintProvider = null,
         DiagnosticOptions|DiagnosticRegistrationOptions|null $diagnosticProvider = null,
-        bool|InlineCompletionOptions|null $inlineCompletionProvider = null,
         ?WorkspaceOptions $workspace = null,
         mixed $experimental = null,
     ) {
@@ -684,7 +659,6 @@ class ServerCapabilities extends LspBaseStructure
         $this->inlineValueProvider = $inlineValueProvider;
         $this->inlayHintProvider = $inlayHintProvider;
         $this->diagnosticProvider = $diagnosticProvider;
-        $this->inlineCompletionProvider = $inlineCompletionProvider;
         $this->workspace = $workspace;
         $this->experimental = $experimental;
     }

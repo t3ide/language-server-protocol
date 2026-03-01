@@ -15,20 +15,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class DocumentRangeFormattingOptions extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['rangesSupport' => [], 'workDoneProgress' => []];
-
-    /**
-     * Whether the server supports formatting multiple ranges at once.
-     *
-     * @since 3.18.0
-     *
-     * @proposed
-     *
-     * @todo is proposed and may be changed
-     *
-     * @var bool|null
-     */
-    public ?bool $rangesSupport;
+    public const PROPERTIES_DEFINITION = ['workDoneProgress' => []];
 
     /**
      * @var bool|null
@@ -36,17 +23,10 @@ class DocumentRangeFormattingOptions extends LspBaseStructure
     public ?bool $workDoneProgress;
 
     /**
-     * @param bool $rangesSupport whether the server supports formatting multiple ranges at once
-     *
-     * @since 3.18.0
-     *
-     * @proposed
-     *
      * @param bool $workDoneProgress
      */
-    public function __construct(?bool $rangesSupport = null, ?bool $workDoneProgress = null)
+    public function __construct(?bool $workDoneProgress = null)
     {
-        $this->rangesSupport = $rangesSupport;
         $this->workDoneProgress = $workDoneProgress;
     }
 

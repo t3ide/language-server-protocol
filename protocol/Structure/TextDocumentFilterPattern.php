@@ -17,26 +17,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class TextDocumentFilterPattern extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = [
-        'pattern' => [
-            'types' => [RelativePattern::class],
-            'iterable' => false,
-            'required' => true,
-        ],
-        'language' => [],
-        'scheme' => [],
-    ];
-
-    /**
-     * A glob pattern, like **​/*.{ts,js}. See TextDocumentFilter for examples.
-     *
-     * @since 3.18.0 - support for relative patterns. Whether clients support
-     * relative patterns depends on the client capability
-     * `textDocuments.filters.relativePatternSupport`.
-     *
-     * @var RelativePattern|string
-     */
-    public string|RelativePattern $pattern;
+    public const PROPERTIES_DEFINITION = ['language' => [], 'scheme' => []];
 
     /**
      * A language id, like `typescript`.
@@ -53,18 +34,11 @@ class TextDocumentFilterPattern extends LspBaseStructure
     public ?string $scheme;
 
     /**
-     * @param RelativePattern|string $pattern A glob pattern, like **​/*.{ts,js}. See TextDocumentFilter for examples.
-     *
-     * @since 3.18.0 - support for relative patterns. Whether clients support
-     * relative patterns depends on the client capability
-     * `textDocuments.filters.relativePatternSupport`.
-     *
      * @param string $language a language id, like `typescript`
      * @param string $scheme A Uri {@link Uri.scheme scheme}, like `file` or `untitled`.
      */
-    public function __construct(string|RelativePattern $pattern, ?string $language = null, ?string $scheme = null)
+    public function __construct(?string $language = null, ?string $scheme = null)
     {
-        $this->pattern = $pattern;
         $this->language = $language;
         $this->scheme = $scheme;
     }

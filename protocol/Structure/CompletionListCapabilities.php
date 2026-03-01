@@ -18,7 +18,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class CompletionListCapabilities extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['itemDefaults' => [], 'applyKindSupport' => []];
+    public const PROPERTIES_DEFINITION = ['itemDefaults' => []];
 
     /**
      * The client supports the following itemDefaults on
@@ -35,23 +35,6 @@ class CompletionListCapabilities extends LspBaseStructure
     public ?array $itemDefaults;
 
     /**
-     * Specifies whether the client supports `CompletionList.applyKind` to
-     * indicate how supported values from `completionList.itemDefaults`
-     * and `completion` will be combined.
-     *
-     * If a client supports `applyKind` it must support it for all fields
-     * that it supports that are listed in `CompletionList.applyKind`. This
-     * means when clients add support for new/future fields in completion
-     * items the MUST also support merge for them if those fields are
-     * defined in `CompletionList.applyKind`.
-     *
-     * @since 3.18.0
-     *
-     * @var bool|null
-     */
-    public ?bool $applyKindSupport;
-
-    /**
      * @param list<string> $itemDefaults The client supports the following itemDefaults on
      *                                   a completion list.
      *
@@ -60,23 +43,10 @@ class CompletionListCapabilities extends LspBaseStructure
      * no properties are supported.
      *
      * @since 3.17.0
-     *
-     * @param bool $applyKindSupport Specifies whether the client supports `CompletionList.applyKind` to
-     *                               indicate how supported values from `completionList.itemDefaults`
-     *                               and `completion` will be combined.
-     *
-     * If a client supports `applyKind` it must support it for all fields
-     * that it supports that are listed in `CompletionList.applyKind`. This
-     * means when clients add support for new/future fields in completion
-     * items the MUST also support merge for them if those fields are
-     * defined in `CompletionList.applyKind`.
-     *
-     * @since 3.18.0
      */
-    public function __construct(?array $itemDefaults = null, ?bool $applyKindSupport = null)
+    public function __construct(?array $itemDefaults = null)
     {
         $this->itemDefaults = $itemDefaults;
-        $this->applyKindSupport = $applyKindSupport;
     }
 
     /**

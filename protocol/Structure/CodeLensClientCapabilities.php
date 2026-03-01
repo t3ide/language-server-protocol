@@ -15,14 +15,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class CodeLensClientCapabilities extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = [
-        'dynamicRegistration' => [],
-        'resolveSupport' => [
-            'types' => [ClientCodeLensResolveOptions::class],
-            'iterable' => false,
-            'required' => false,
-        ],
-    ];
+    public const PROPERTIES_DEFINITION = ['dynamicRegistration' => []];
 
     /**
      * Whether code lens supports dynamic registration.
@@ -32,26 +25,11 @@ class CodeLensClientCapabilities extends LspBaseStructure
     public ?bool $dynamicRegistration;
 
     /**
-     * Whether the client supports resolving additional code lens
-     * properties via a separate `codeLens/resolve` request.
-     *
-     * @since 3.18.0
-     *
-     * @var ClientCodeLensResolveOptions|null
-     */
-    public ?ClientCodeLensResolveOptions $resolveSupport;
-
-    /**
      * @param bool $dynamicRegistration whether code lens supports dynamic registration
-     * @param ClientCodeLensResolveOptions $resolveSupport whether the client supports resolving additional code lens
-     *                                                     properties via a separate `codeLens/resolve` request
-     *
-     * @since 3.18.0
      */
-    public function __construct(?bool $dynamicRegistration = null, ?ClientCodeLensResolveOptions $resolveSupport = null)
+    public function __construct(?bool $dynamicRegistration = null)
     {
         $this->dynamicRegistration = $dynamicRegistration;
-        $this->resolveSupport = $resolveSupport;
     }
 
     /**

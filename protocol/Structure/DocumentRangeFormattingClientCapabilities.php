@@ -15,7 +15,7 @@ use T3IDE\LanguageServerProtocol\Utility\Deserializer;
  */
 class DocumentRangeFormattingClientCapabilities extends LspBaseStructure
 {
-    public const PROPERTIES_DEFINITION = ['dynamicRegistration' => [], 'rangesSupport' => []];
+    public const PROPERTIES_DEFINITION = ['dynamicRegistration' => []];
 
     /**
      * Whether range formatting supports dynamic registration.
@@ -25,30 +25,11 @@ class DocumentRangeFormattingClientCapabilities extends LspBaseStructure
     public ?bool $dynamicRegistration;
 
     /**
-     * Whether the client supports formatting multiple ranges at once.
-     *
-     * @since 3.18.0
-     *
-     * @proposed
-     *
-     * @todo is proposed and may be changed
-     *
-     * @var bool|null
-     */
-    public ?bool $rangesSupport;
-
-    /**
      * @param bool $dynamicRegistration whether range formatting supports dynamic registration
-     * @param bool $rangesSupport whether the client supports formatting multiple ranges at once
-     *
-     * @since 3.18.0
-     *
-     * @proposed
      */
-    public function __construct(?bool $dynamicRegistration = null, ?bool $rangesSupport = null)
+    public function __construct(?bool $dynamicRegistration = null)
     {
         $this->dynamicRegistration = $dynamicRegistration;
-        $this->rangesSupport = $rangesSupport;
     }
 
     /**

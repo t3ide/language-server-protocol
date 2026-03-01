@@ -24,7 +24,6 @@ class ClientSignatureInformationOptions extends LspBaseStructure
             'required' => false,
         ],
         'activeParameterSupport' => [],
-        'noActiveParameterSupport' => [],
     ];
 
     /**
@@ -53,21 +52,6 @@ class ClientSignatureInformationOptions extends LspBaseStructure
     public ?bool $activeParameterSupport;
 
     /**
-     * The client supports the `activeParameter` property on
-     * `SignatureHelp`/`SignatureInformation` being set to `null` to
-     * indicate that no parameter should be active.
-     *
-     * @since 3.18.0
-     *
-     * @proposed
-     *
-     * @todo is proposed and may be changed
-     *
-     * @var bool|null
-     */
-    public ?bool $noActiveParameterSupport;
-
-    /**
      * @param list<MarkupKind> $documentationFormat Client supports the following content formats for the documentation
      *                                              property. The order describes the preferred format of the client.
      * @param ClientSignatureParameterInformationOptions $parameterInformation client capabilities specific to parameter information
@@ -75,25 +59,15 @@ class ClientSignatureInformationOptions extends LspBaseStructure
      *                                     literal
      *
      * @since 3.16.0
-     *
-     * @param bool $noActiveParameterSupport the client supports the `activeParameter` property on
-     *                                       `SignatureHelp`/`SignatureInformation` being set to `null` to
-     *                                       indicate that no parameter should be active
-     *
-     * @since 3.18.0
-     *
-     * @proposed
      */
     public function __construct(
         ?array $documentationFormat = null,
         ?ClientSignatureParameterInformationOptions $parameterInformation = null,
         ?bool $activeParameterSupport = null,
-        ?bool $noActiveParameterSupport = null,
     ) {
         $this->documentationFormat = $documentationFormat;
         $this->parameterInformation = $parameterInformation;
         $this->activeParameterSupport = $activeParameterSupport;
-        $this->noActiveParameterSupport = $noActiveParameterSupport;
     }
 
     /**
