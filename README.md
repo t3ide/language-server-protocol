@@ -10,11 +10,13 @@ classes are more complete.
 
 Allthough the `lsp.json` states, that the version of the LSP is a specific
 version, there are some code parts, which are "proposed" or from future
-versions. As this is part of the official protocol definition, part of the
+versions. Allthough this is part of the official protocol definition, part of the
 official code generator inside the `microsoft/lsprotocol` project and also part
-of the official `vscode-language-server-protocol` project, they are included in
-the code.
-Be careful when using such code parts.
+of the official `vscode-language-server-protocol` project, we filter those parts
+out in the default build. You can build your own set of classes including those
+future parts of the specification, but you need to be careful when using them
+
+This Library will stick to the current official set of features.
 
 ## Generation
 
