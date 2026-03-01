@@ -6,8 +6,11 @@
     bootstrap="vendor/autoload.php"
 >
     <testsuites>
-        <testsuite name="LSP">
-            <directory>./tests</directory>
+        <testsuite name="Protocol">
+            <directory>./tests/Unit/Protocol</directory>
+        </testsuite>
+        <testsuite name="Generator">
+            <directory>./tests/Unit/Generator</directory>
         </testsuite>
     </testsuites>
 </phpunit>

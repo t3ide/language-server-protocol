@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace T3IDE\LanguageServerProtocol\Tests\Unit;
+namespace T3IDE\LanguageServerProtocol\Tests\Unit\Protocol;
 
 use PHPUnit\Framework\TestCase;
 use T3IDE\LanguageServerProtocol\Structure\CompletionItem;
