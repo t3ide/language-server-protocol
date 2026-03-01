@@ -22,6 +22,14 @@ Generating the code:
 
 - `composer build`
 
+Generate a specific protocol subset (for example only features up to 3.17.0):
+
+- `php generator/generate.php --max-version=3.17.0`
+
+The version filter keeps referenced types even if they are marked with a newer
+`since` value (for example type renames with older `sinceTags`) so generation
+stays consistent.
+
 Running the PHP tests:
 
 - `composer integrate`

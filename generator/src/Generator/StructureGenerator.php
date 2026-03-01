@@ -260,7 +260,7 @@ class StructureGenerator implements GeneratorInterface
 
             $definition[$property->name] = empty($candidates) ? (
                 $property->optional ? [] : [
-                    Deserializer::PROPERTY_REQUIRED => !$property->optional,
+                    Deserializer::PROPERTY_REQUIRED => true,
                 ]
             ) : [
                 $candidateKey => $candidates,
