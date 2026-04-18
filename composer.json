@@ -1,6 +1,6 @@
 {
     "name": "t3ide/language-server-protocol",
-    "description": "Langauge Server Protocol for PHP (transpiled)",
+    "description": "Language Server Protocol for PHP (transpiled)",
     "license": "MIT",
     "authors": [
         {
